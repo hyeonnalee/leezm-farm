@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리즘 목장에 한마디</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --ink:#1F1F22; --muted:#6B6B72; --red:#D7262F; --on-red:#FFFFFF;
+  --input:#F4F4F6; --bubble:#FFFFFF; --bubble-ink:#1F1F22;
+  --sky:#BEE3F1; --cloud:#FFFFFF; --field:#93C83E; --field-ink:#1F2A12;
+  --leaf:#2F7D3A; --leaf-dark:#24662E; --trunk:#7A5236; --wood:#B5835A;
+  --barn:#D7262F; --barn-trim:#FFFFFF; --roof:#1F1F22;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#161618; --ink:#EDEDEF; --muted:#A0A0A8; --red:#E0353E; --on-red:#FFFFFF;
+    --input:#212124; --bubble:#F4F1EC; --bubble-ink:#1F1F22;
+    --sky:#1C2B3A; --cloud:#34475B; --field:#3D5A1F; --field-ink:#EDEDEF;
+    --leaf:#1F5A28; --leaf-dark:#184A20; --trunk:#5E4029; --wood:#7A5E45;
+    --barn:#B42A33; --barn-trim:#EDE6DF; --roof:#0E0E10;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161618; --ink:#EDEDEF; --muted:#A0A0A8; --red:#E0353E; --on-red:#FFFFFF;
+  --input:#212124; --bubble:#F4F1EC; --bubble-ink:#1F1F22;
+  --sky:#1C2B3A; --cloud:#34475B; --field:#3D5A1F; --field-ink:#EDEDEF;
+  --leaf:#1F5A28; --leaf-dark:#184A20; --trunk:#5E4029; --wood:#7A5E45;
+  --barn:#B42A33; --barn-trim:#EDE6DF; --roof:#0E0E10;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:17px; line-height:1.7; word-break:keep-all;
+}
+[hidden]{display:none !important}
+h1{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; line-height:1.12}
+a{color:inherit}
+
+/* 양 공통 */
+.sheep-svg{display:block; width:100%; height:auto; overflow:visible}
+.sheep-svg .leg{stroke:#141414; stroke-width:6; stroke-linecap:round; fill:none; transform-box:fill-box; transform-origin:50% 0}
+.sheep-svg .head,.sheep-svg .ear{fill:#141414}
+.sheep-svg .eye{fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round}
+.walking .leg-a,.marching .leg-a{animation:legA .5s ease-in-out infinite}
+.walking .leg-b,.marching .leg-b{animation:legB .5s ease-in-out infinite}
+@keyframes legA{0%,100%{transform:rotate(16deg)} 50%{transform:rotate(-16deg)}}
+@keyframes legB{0%,100%{transform:rotate(-16deg)} 50%{transform:rotate(16deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes hop{0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)}}
+
+/* 입력 페이지 */
+.hero{background:var(--red); color:#FFFFFF; overflow:hidden; position:relative}
+.hero-inner{max-width:620px; margin:0 auto; padding:56px 22px 0}
+.hero .kicker{margin:0 0 12px; font-size:16px; opacity:.85; letter-spacing:.02em}
+.hero h1{font-size:clamp(40px,8.5vw,66px); margin:0 0 14px}
+.hero .lead{margin:0; opacity:.92; max-width:30em}
+.march{position:relative; height:clamp(110px,22vw,170px); margin-top:28px}
+.march-track{position:absolute; left:0; bottom:-6px; display:flex; gap:clamp(40px,8vw,110px); width:max-content; animation:march 38s linear infinite}
+.march-track .one{width:clamp(130px,22vw,200px)}
+.march-track .one svg{animation:hop .5s ease-in-out infinite}
+@keyframes march{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+.write{max-width:620px; margin:0 auto; padding:36px 22px 64px}
+.compose{display:grid; gap:12px}
+.compose label{font-size:14px; color:var(--muted); display:block; margin:0 0 4px}
+.compose input,.compose textarea{
+  width:100%; font:inherit; color:var(--ink); background:var(--input);
+  border:0; border-radius:12px; padding:12px 14px;
+}
+.compose textarea{resize:none; min-height:96px}
+.compose input:focus-visible,.compose textarea:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+.compose input:disabled,.compose textarea:disabled{opacity:.6}
+.row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.len{font-size:13px; color:var(--muted)}
+.send{
+  appearance:none; background:var(--red); color:var(--on-red); border:0; border-radius:999px;
+  padding:12px 26px; font:inherit; font-weight:700; cursor:pointer;
+}
+.send:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.send:disabled{opacity:.45; cursor:default}
+.status{min-height:1.6em; margin:0; font-size:15px; color:var(--muted)}
+.note{margin:0; font-size:15px; color:var(--red)}
+.to-farm{display:inline-block; margin-top:28px; color:var(--red); text-underline-offset:4px}
+
+/* 목장 페이지 */
+.farm{padding:20px 20px 24px}
+.farm-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; max-width:1400px; margin:0 auto 14px}
+.farm-bar h1{font-size:clamp(28px,5vw,44px); margin:0; color:var(--red)}
+.farm-bar .count{margin:0; color:var(--muted)}
+.farm-bar .count b{color:var(--red); font-family:"Black Han Sans",sans-serif; font-weight:400; font-size:1.3em}
+.farm-bar a{color:var(--red); text-underline-offset:4px}
+.bar-links{display:flex; gap:16px; align-items:center}
+.admin-link{appearance:none; background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--muted); cursor:pointer; text-decoration:underline; text-underline-offset:4px}
+.admin-link:focus-visible{outline:2px solid var(--red)}
+.pop input{width:100%; font:inherit; color:var(--ink); background:var(--input); border:0; border-radius:12px; padding:12px 14px; margin:0 0 10px}
+.pop input:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+.field{
+  position:relative; overflow:hidden; max-width:1400px; margin:0 auto;
+  background:var(--field); border-radius:24px;
+  height:max(460px, calc(100vh - 140px)); height:max(460px, calc(100dvh - 140px));
+}
+.empty{position:absolute; inset:0; display:grid; place-items:center; margin:0; color:var(--field-ink); text-align:center; padding:20px; z-index:1}
+
+.scenery{position:absolute; inset:0; pointer-events:none; z-index:0}
+.scenery .sky{position:absolute; left:0; right:0; top:0; height:30%; background:var(--sky)}
+.scenery .cloud{fill:var(--cloud)}
+.scenery .fence{
+  position:absolute; left:0; right:0; top:calc(30% - 26px); height:30px;
+  background:
+    linear-gradient(var(--wood),var(--wood)) 0 7px/100% 5px no-repeat,
+    linear-gradient(var(--wood),var(--wood)) 0 18px/100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--wood) 0 6px, transparent 6px 64px);
+}
+.scenery svg{position:absolute; display:block; height:auto}
+.scenery .barn{left:5%; bottom:calc(70% - 2px); width:clamp(110px,15vw,210px)}
+.scenery .tree{width:max(56px,var(--s))}
+.tree .leaf{fill:var(--leaf)}
+.tree .leaf-dark{fill:var(--leaf-dark)}
+.tree .trunk{fill:var(--trunk)}
+.tree .ball{fill:var(--red)}
+.tree .ball2{fill:#F5ECD7}
+.tree .star{fill:#F2C230}
+.barn .wall{fill:var(--barn)}
+.barn .roof{fill:var(--roof)}
+.barn .trim{fill:none; stroke:var(--barn-trim); stroke-width:3}
+.barn .loft{fill:var(--barn-trim)}
+
+.walker{
+  position:absolute; left:0; top:0; width:160px;
+  display:flex; flex-direction:column; align-items:center;
+  will-change:transform; cursor:pointer;
+}
+.bubble{
+  position:relative; background:var(--bubble); color:var(--bubble-ink); border-radius:16px;
+  padding:8px 12px; margin:0 0 10px; font-size:14.5px; line-height:1.45;
+  max-width:100%; text-align:center; overflow-wrap:anywhere; white-space:pre-line;
+}
+.bubble .btext{display:block}
+.bubble .heart{
+  appearance:none; border:0; background:none; display:block; margin:2px auto -2px; padding:0 10px;
+  border-radius:999px; font:inherit; font-size:13px; line-height:1.7; color:#9A9AA2; cursor:pointer;
+}
+.bubble .heart.on{color:#D7262F}
+.bubble .heart:focus-visible{outline:2px solid #D7262F}
+.float-heart{position:absolute; z-index:30000; color:#D7262F; font-size:24px; line-height:1; pointer-events:none; animation:floatUp .9s ease-out forwards}
+@keyframes floatUp{to{transform:translateY(-56px) scale(1.5); opacity:0}}
+.wolf-art{width:130px; margin:0 auto 10px}
+.wolf-msg{font-size:21px; text-align:center}
+.bubble::after{
+  content:""; position:absolute; left:50%; bottom:-7px; transform:translateX(-50%);
+  border:7px solid transparent; border-top-color:var(--bubble); border-bottom:0;
+}
+.body{width:var(--w,90px); transform:scaleX(-1)}
+.body.face-left{transform:none}
+.walker:not(.walking) .sheep-svg{animation:bob 3.2s ease-in-out infinite}
+.walker.walking .sheep-svg{animation:hop .5s ease-in-out infinite}
+.who{margin:4px 0 0; font-size:13.5px; line-height:1.6; color:#FFFFFF; background:var(--red); border-radius:999px; padding:0 10px; max-width:100%; text-align:center; overflow-wrap:anywhere}
+
+.walker{touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab}
+.walker.held{cursor:grabbing}
+.walker.held .sheep-svg{animation:struggle .22s ease-in-out infinite !important}
+.walker.held .leg-a{animation:legA .16s linear infinite}
+.walker.held .leg-b{animation:legB .16s linear infinite}
+@keyframes struggle{0%,100%{transform:rotate(-10deg) translateY(-6px)} 50%{transform:rotate(10deg) translateY(-2px)}}
+.farm-bar .hint{margin:2px 0 0; font-size:14px; color:var(--muted)}
+
+dialog.pop{
+  border:0; border-radius:20px; padding:26px 24px 22px; width:min(92vw,380px);
+  background:var(--bg); color:var(--ink);
+}
+dialog.pop::backdrop{background:rgba(0,0,0,.42)}
+.pop-who{margin:0 0 6px; font-size:14px; color:var(--red)}
+.pop-msg{margin:0 0 20px; font-size:18px; line-height:1.55; white-space:pre-line; overflow-wrap:anywhere}
+.pop textarea{
+  width:100%; font:inherit; color:var(--ink); background:var(--input); border:0; border-radius:12px;
+  padding:12px 14px; resize:none; min-height:96px;
+}
+.pop textarea:focus-visible{outline:2px solid var(--red); outline-offset:1px}
+.pop-len{display:block; text-align:right; font-size:13px; color:var(--muted); margin:4px 0 14px}
+.pop-q{margin:0 0 20px}
+.pop-actions{display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap}
+.pop button.btn{
+  appearance:none; border:0; border-radius:999px; padding:10px 18px; font:inherit; font-size:15px; cursor:pointer;
+  background:var(--input); color:var(--ink);
+}
+.pop button.btn.primary{background:var(--red); color:var(--on-red); font-weight:700}
+.pop button.btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.pop button.btn:disabled{opacity:.5; cursor:default}
+.pop-close{
+  position:absolute; top:10px; right:12px; appearance:none; background:none; border:0;
+  font-size:22px; line-height:1; color:var(--muted); cursor:pointer; padding:6px;
+}
+.pop-status{margin:12px 0 0; min-height:1.4em; font-size:14px; color:var(--red)}
+@media (prefers-reduced-motion:reduce){
+  .sheep-svg,.sheep-svg .leg,.march-track,.march-track .one svg{animation:none !important}
+}
+.sheep-svg .crown{display:none}
+.boss .sheep-svg .crown{display:inline}
+.walker.boss{width:220px}
+.boss .body{width:calc(var(--w,90px) * 2)}
+.boss .who{font-weight:700}
+@media (max-width:560px){
+  .walker.boss{width:170px}
+  .boss .body{width:calc(var(--w,90px) * 1.5)}
+  .walker{width:124px}
+  .body{width:calc(var(--w,90px) * .75)}
+  .bubble{font-size:13px; padding:6px 10px}
+  .farm{padding:14px 10px 16px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="w-stripe" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#F5ECD7"/><rect width="10" height="4" fill="#D7262F"/></pattern>
+    <pattern id="w-gingham" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#FFFFFF"/><rect width="5" height="10" fill="#D7262F" opacity=".45"/><rect width="10" height="5" fill="#D7262F" opacity=".45"/></pattern>
+    <pattern id="w-dot" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#D7262F"/><circle cx="2.5" cy="2.5" r="1.8" fill="#FFFFFF"/><circle cx="7.5" cy="7.5" r="1.8" fill="#FFFFFF"/></pattern>
+    <pattern id="w-chevron" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#B01E27"/><path d="M0 6 L6 2 L12 6" fill="none" stroke="#86141B" stroke-width="2"/></pattern>
+    <pattern id="w-cross" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#F5ECD7"/><path d="M7 3.5v7M3.5 7h7" stroke="#D7262F" stroke-width="2"/></pattern>
+    <pattern id="w-check" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#D7262F"/><rect x="2" y="2" width="4" height="4" fill="#A81E26"/><rect x="8" y="8" width="3" height="3" fill="#A81E26"/></pattern>
+  </defs>
+</svg>
+
+<div id="view-write">
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker">2026 리즘 송년회</p>
+      <h1>리즘 목장에 한마디</h1>
+      <p class="lead">이름과 메시지를 남기면 양 한 마리가 목장에 들어가요. 남긴 메시지는 목장 페이지에서 모두에게 바로 보여요.</p>
+    </div>
+    <div class="march" aria-hidden="true"><div class="march-track" id="march"></div></div>
+  </header>
+
+  <main class="write">
+    <div class="compose">
+      <div>
+        <label for="name">이름</label>
+        <input id="name" type="text" maxlength="12" autocomplete="off" placeholder="이름 또는 닉네임">
+      </div>
+      <div>
+        <label for="msg">메시지</label>
+        <textarea id="msg" maxlength="80" placeholder="올해 고마웠던 마음, 내년 덕담 무엇이든 좋아요"></textarea>
+      </div>
+      <div class="row">
+        <span class="len" id="len">0 / 80</span>
+        <button type="button" class="send" id="send">양 풀어놓기</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">목장 문을 여는 중…</p>
+      <p class="note" id="note" hidden></p>
+    </div>
+    <a class="to-farm" href="#farm" id="to-farm">목장 구경하기</a>
+  </main>
+</div>
+
+<main class="farm" id="view-farm" hidden>
+  <div class="farm-bar">
+    <div>
+      <h1>리즘 목장</h1>
+      <p class="count" id="count">양 <b>0</b>마리가 놀고 있어요</p>
+      <p class="hint">양을 끌어서 옮길 수 있어요. 내가 남긴 양을 누르면 메시지를 고칠 수 있어요.</p>
+    </div>
+    <div class="bar-links"><a href="#write">메시지 남기기</a><button type="button" class="admin-link" id="admin-link">관리자</button></div>
+  </div>
+  <div class="field" id="field">
+    <div class="scenery" aria-hidden="true">
+      <div class="sky"></div>
+      <svg style="left:14%; top:4%; width:clamp(90px,12vw,170px)" viewBox="0 0 120 50"><g class="cloud"><circle cx="30" cy="32" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="76" cy="26" r="17"/><circle cx="94" cy="34" r="13"/><rect x="24" y="30" width="76" height="18" rx="9"/></g></svg>
+      <svg style="left:62%; top:2%; width:clamp(110px,15vw,210px)" viewBox="0 0 120 50"><g class="cloud"><circle cx="30" cy="32" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="76" cy="26" r="17"/><circle cx="94" cy="34" r="13"/><rect x="24" y="30" width="76" height="18" rx="9"/></g></svg>
+      <svg style="left:38%; top:12%; width:clamp(70px,8vw,120px)" viewBox="0 0 120 50"><g class="cloud"><circle cx="30" cy="32" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="76" cy="26" r="17"/><circle cx="94" cy="34" r="13"/><rect x="24" y="30" width="76" height="18" rx="9"/></g></svg>
+      <svg class="tree" style="--s:7%; left:26%; bottom:calc(70% + 8px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <svg class="tree" style="--s:10%; left:47%; bottom:calc(70% + 6px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <svg class="tree" style="--s:6%; left:58%; bottom:calc(70% + 10px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <svg class="tree" style="--s:8%; left:76%; bottom:calc(70% + 8px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <svg class="tree" style="--s:9%; left:89%; bottom:calc(70% + 4px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <div class="fence"></div>
+      <svg class="barn" viewBox="0 0 120 100"><polygon class="wall" points="12,42 60,12 108,42 108,100 12,100"/><polygon class="roof" points="2,44 60,4 118,44 110,48 60,14 10,48"/><rect class="loft" x="52" y="28" width="16" height="13" rx="2"/><rect class="trim" x="40" y="58" width="40" height="42"/><path class="trim" d="M40 58 L80 100 M80 58 L40 100"/></svg>
+      <svg class="tree" style="--s:9%; left:-2%; bottom:6%" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+      <svg class="tree" style="--s:8%; left:93%; bottom:24%" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+    </div>
+    <p class="empty" id="empty" hidden>아직 목장이 비어 있어요. 첫 번째 양을 풀어주세요!</p>
+  </div>
+</main>
+
+<dialog class="pop" id="pop" aria-labelledby="pop-who">
+  <button type="button" class="pop-close" id="pop-close" aria-label="닫기">×</button>
+  <p class="pop-who" id="pop-who"></p>
+  <div id="pop-view">
+    <p class="pop-msg" id="pop-msg"></p>
+    <div class="pop-actions">
+      <button type="button" class="btn" id="pop-remove">양 내보내기</button>
+      <button type="button" class="btn primary" id="pop-edit">메시지 수정하기</button>
+    </div>
+  </div>
+  <div id="pop-editing" hidden>
+    <label for="pop-text" class="pop-who" style="display:block; color:var(--muted)">메시지</label>
+    <textarea id="pop-text" maxlength="80"></textarea>
+    <span class="pop-len" id="pop-len">0 / 80</span>
+    <div class="pop-actions">
+      <button type="button" class="btn" id="pop-edit-cancel">취소</button>
+      <button type="button" class="btn primary" id="pop-save">저장하기</button>
+    </div>
+  </div>
+  <div id="pop-removing" hidden>
+    <p class="pop-q">이 양을 목장에서 내보낼까요? 메시지도 함께 사라져요.</p>
+    <div class="pop-actions">
+      <button type="button" class="btn" id="pop-remove-cancel">취소</button>
+      <button type="button" class="btn primary" id="pop-remove-ok">내보내기</button>
+    </div>
+  </div>
+  <p class="pop-status" id="pop-status" aria-live="polite"></p>
+</dialog>
+
+<dialog class="pop" id="wolf-pop" aria-labelledby="wolf-msg">
+  <div class="wolf-art" id="wolf-art" aria-hidden="true"></div>
+  <p class="pop-msg wolf-msg" id="wolf-msg">어라..당신은..? 양이 아니잖아요?</p>
+  <div class="pop-actions" style="justify-content:center">
+    <button type="button" class="btn primary" id="wolf-ok">목장으로 가기</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var viewWrite = $('#view-write'), viewFarm = $('#view-farm');
+  var field = $('#field'), emptyEl = $('#empty'), countEl = $('#count'), toFarm = $('#to-farm');
+  var statusEl = $('#status'), noteEl = $('#note');
+  var nameIn = $('#name'), msgIn = $('#msg'), sendBtn = $('#send'), lenEl = $('#len');
+
+  var WOOLS = ['#FFFFFF', 'url(#w-stripe)', '#F5ECD7', 'url(#w-gingham)', 'url(#w-dot)', '#FFFFFF', 'url(#w-chevron)', 'url(#w-cross)', '#D8CAAE', 'url(#w-check)'];
+  var BUMPS = [[36,22],[52,17],[68,15],[84,17],[100,22],[107,36],[107,52],[100,66],[84,69],[68,70],[52,69],[38,66],[30,54]];
+  function sheepSVG(fill, wolf){
+    var wool = BUMPS.map(function(p){ return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11"/>'; }).join('');
+    var legs = '<path class="leg leg-a" d="M44 64 L42 90"/><path class="leg leg-b" d="M56 66 L56 91"/>' +
+      '<path class="leg leg-b" d="M84 66 L84 91"/><path class="leg leg-a" d="M96 64 L98 89"/>';
+    if (wolf){
+      return '<svg class="sheep-svg" viewBox="0 0 124 96" aria-hidden="true">' +
+        '<path d="M104 40 Q130 30 120 8 Q116 24 100 32 Z" fill="#6E737D"/>' + legs +
+        '<g fill="#8E939C">' + wool + '<rect x="30" y="20" width="78" height="50" rx="22"/></g>' +
+        '<polygon points="18,38 22,18 31,34" fill="#5B6170"/><polygon points="30,34 38,17 41,38" fill="#5B6170"/>' +
+        '<ellipse cx="28" cy="46" rx="15" ry="13" fill="#5B6170" transform="rotate(-18 28 46)"/>' +
+        '<ellipse cx="12" cy="52" rx="11" ry="6.5" fill="#5B6170" transform="rotate(-10 12 52)"/>' +
+        '<circle cx="3" cy="51" r="3" fill="#141414"/>' +
+        '<circle cx="22" cy="42" r="2.6" fill="#F2C230"/>' +
+        '<path d="M6 57 q6 3 12 0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' +
+      '</svg>';
+    }
+    return '<svg class="sheep-svg" viewBox="0 0 124 96" aria-hidden="true">' + legs +
+      '<g fill="' + fill + '">' + wool + '<rect x="30" y="20" width="78" height="50" rx="22"/></g>' +
+      '<ellipse class="head" cx="26" cy="46" rx="16" ry="13" transform="rotate(-18 26 46)"/>' +
+      '<ellipse class="ear" cx="38" cy="40" rx="9" ry="4" transform="rotate(32 38 40)"/>' +
+      '<path class="eye" d="M15 43 q4 3 8 0"/>' +
+      '<circle cx="33" cy="30" r="9" fill="' + fill + '"/>' +
+      '<g class="crown" transform="rotate(-14 27 24)"><polygon points="13,31 15,14 21,22 27,9 33,22 39,14 41,31" fill="#F2C230" stroke="#C99A12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="27" cy="26" r="2.6" fill="#D7262F"/><circle cx="19" cy="27" r="1.8" fill="#D7262F"/><circle cx="35" cy="27" r="1.8" fill="#D7262F"/></g>' +
+    '</svg>';
+  }
+  function isBoss(nm){ return /창훈/.test(nm || '') || /^사장(님)?$/.test(nm || ''); }
+  var TOTAL = 38;
+  $('#wolf-art').innerHTML = sheepSVG('#8E939C', true);
+
+  (function buildMarch(){
+    var track = $('#march'), html = '';
+    var picks = ['#FFFFFF', 'url(#w-stripe)', '#FFFFFF', '#F5ECD7', 'url(#w-gingham)'];
+    for (var k = 0; k < 2; k++){
+      for (var i = 0; i < picks.length; i++){ html += '<div class="one marching">' + sheepSVG(picks[i]) + '</div>'; }
+    }
+    track.innerHTML = html;
+  })();
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var db = null, user = null, myId = null, isOwner = false;
+  var docs = [], walkers = new Map(), loaded = false, readOnly = false, prefilled = false;
+  var renderSeq = 0, loadTimer = null, farmActive = false, rafId = 0, lastT = 0;
+
+  /* ---------- 화면 전환 ---------- */
+  function route(){
+    var farm = location.hash === '#farm';
+    viewWrite.hidden = farm; viewFarm.hidden = !farm;
+    farmActive = farm;
+    window.scrollTo(0, 0);
+    if (farm){ measureAll(); startLoop(); } else { stopLoop(); }
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- 입력 ---------- */
+  function setStatus(t){ statusEl.textContent = t; }
+  function setNote(t){ noteEl.textContent = t; noteEl.hidden = !t; }
+  function lockCompose(reason){
+    readOnly = true;
+    nameIn.disabled = true; msgIn.disabled = true; sendBtn.disabled = true;
+    setNote(reason);
+  }
+  function updateLen(){ lenEl.textContent = msgIn.value.length + ' / 80'; }
+  msgIn.addEventListener('input', updateLen);
+
+  function prefillMine(){
+    if (prefilled || !myId) return;
+    var mine = docs.find(function(d){ return d.id === myId; });
+    if (mine){
+      var data = mine.data() || {};
+      if (!msgIn.value) msgIn.value = String(data.text || '');
+      if (typeof data.name === 'string' && data.name) nameIn.value = data.name;
+      sendBtn.textContent = '메시지 수정하기';
+      updateLen();
+    }
+    prefilled = true;
+  }
+
+  async function writeMine(body){
+    var ref = db.collection('messages').doc(myId);
+    try { await ref.set(body); }
+    catch (e){
+      if (e && e.code === 'unavailable'){
+        await new Promise(function(r){ setTimeout(r, 600 + Math.random() * 900); });
+        await ref.set(body);
+      } else { throw e; }
+    }
+  }
+
+  async function send(){
+    if (readOnly || !db || !myId) return;
+    var text = msgIn.value.trim();
+    if (!nameIn.value.trim()){ setStatus('이름을 입력해 주세요.'); nameIn.focus(); return; }
+    if (!text){ setStatus('메시지를 입력해 주세요.'); msgIn.focus(); return; }
+    var mine = docs.find(function(d){ return d.id === myId; });
+    var createdAt = (mine && (mine.data() || {}).createdAt) || Date.now();
+    var body = { author: myId, name: nameIn.value.trim().slice(0, 12), text: text.slice(0, 80), createdAt: createdAt, updatedAt: Date.now() };
+    body.wolf = mine ? !!(mine.data() || {}).wolf : decideWolf(body.name || meName);
+    sendBtn.disabled = true;
+    setStatus('양을 목장으로 보내는 중…');
+    try {
+      await writeMine(body);
+      setStatus(mine ? '메시지를 고쳤어요. 목장으로 이동할게요.' : '양이 목장으로 출발했어요!');
+      sendBtn.textContent = '메시지 수정하기';
+      if (!mine && body.wolf){ showWolf(); }
+      else { setTimeout(function(){ location.hash = 'farm'; }, 900); }
+    } catch (e){
+      var code = e && e.code;
+      if (code === 'invalid_argument'){
+        lockCompose('저장 권한이 없어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+        setStatus('');
+      } else if (code === 'quota_exceeded'){
+        setStatus('목장이 가득 차서 더 들어갈 수 없어요. 운영진에게 알려주세요.');
+      } else if (code === 'revoked'){
+        lockCompose('이 페이지에 대한 접근이 바뀌어 더 이상 메시지를 남길 수 없어요.');
+      } else {
+        setStatus('잠시 문제가 생겼어요. 조금 뒤에 다시 눌러주세요.');
+      }
+    } finally {
+      if (!readOnly) sendBtn.disabled = false;
+    }
+  }
+  sendBtn.addEventListener('click', send);
+
+  /* ---------- 목장 ---------- */
+  function hash(s){ var h = 0; for (var i = 0; i < s.length; i++){ h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
+
+  function makeWalker(id, entering){
+    var el = document.createElement('div');
+    el.className = 'walker';
+    var bubble = document.createElement('div'); bubble.className = 'bubble';
+    var btext = document.createElement('span'); btext.className = 'btext';
+    var heart = document.createElement('button'); heart.type = 'button'; heart.className = 'heart'; heart.textContent = '♥';
+    bubble.appendChild(btext); bubble.appendChild(heart);
+    heart.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    heart.addEventListener('click', function(e){ e.stopPropagation(); toggleHeart(id, heart); });
+    var hh = hash(id); var wool = WOOLS[hh % WOOLS.length];
+    var body = document.createElement('div'); body.className = 'body'; body.innerHTML = sheepSVG(wool); body.style.setProperty('--w', (80 + (hh % 5) * 7) + 'px');
+    var who = document.createElement('p'); who.className = 'who';
+    el.appendChild(bubble); el.appendChild(body); el.appendChild(who);
+    var w = {
+      id: id, el: el, bubble: bubble, body: body, who: who,
+      x: null, y: null, tx: 0, ty: 0, w: 160, h: 160,
+      speed: 22 + (hash(id) % 20), pauseUntil: 0, walking: false, left: false,
+      entering: entering, frontUntil: 0
+    };
+    el.addEventListener('pointerdown', function(e){
+      if (e.button !== undefined && e.button !== 0) return;
+      if (w.x === null) return;
+      e.preventDefault();
+      var r = field.getBoundingClientRect();
+      w.press = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - r.left - w.x, oy: e.clientY - r.top - w.y, moved: false };
+      w.frontUntil = performance.now() + 6000;
+      try { el.setPointerCapture(e.pointerId); } catch (_){}
+    });
+    el.addEventListener('pointermove', function(e){
+      var p = w.press; if (!p || p.id !== e.pointerId) return;
+      if (!p.moved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 6) return;
+      if (!p.moved){
+        p.moved = true; w.held = true;
+        el.classList.add('held'); el.classList.remove('walking'); w.walking = false;
+      }
+      var r = field.getBoundingClientRect(), b = bounds(w);
+      w.x = Math.min(Math.max(e.clientX - r.left - p.ox, -w.w * 0.3), b.maxX + w.w * 0.3);
+      w.y = Math.min(Math.max(e.clientY - r.top - p.oy, 0), b.maxY);
+    });
+    function release(e){
+      var p = w.press; if (!p || p.id !== e.pointerId) return;
+      w.press = null;
+      if (p.moved){
+        w.held = false; el.classList.remove('held');
+        var b = bounds(w);
+        w.x = Math.min(Math.max(w.x, 0), b.maxX);
+        w.pauseUntil = performance.now() + 1500; pickTarget(w);
+        w.frontUntil = performance.now() + 4000;
+      } else if (e.type === 'pointerup'){
+        openPop(w);
+      }
+    }
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+    w.btext = btext; w.heart = heart; w.wool = wool; w.isWolf = false;
+    field.appendChild(el);
+    return w;
+  }
+
+  function bounds(w){
+    var fh = field.clientHeight;
+    var maxY = Math.max(0, fh - w.h);
+    var minY = Math.min(maxY, Math.max(0, fh * 0.30 + 35 - w.h));
+    return { maxX: Math.max(0, field.clientWidth - w.w), minY: minY, maxY: maxY };
+  }
+  function pickTarget(w){
+    var b = bounds(w);
+    w.tx = Math.random() * b.maxX; w.ty = b.minY + Math.random() * (b.maxY - b.minY);
+  }
+  function measure(w){ w.w = w.el.offsetWidth || w.w; w.h = w.el.offsetHeight || w.h; }
+  function measureAll(){ walkers.forEach(measure); }
+
+  function place(w, now){
+    measure(w);
+    var b = bounds(w);
+    if (w.entering){
+      w.x = -w.w; w.y = b.minY + Math.random() * (b.maxY - b.minY);
+      w.tx = 20 + Math.random() * Math.max(0, b.maxX * 0.5); w.ty = w.y;
+      w.entering = false;
+    } else {
+      w.x = Math.random() * b.maxX; w.y = b.minY + Math.random() * (b.maxY - b.minY);
+      w.pauseUntil = now + Math.random() * 3000;
+      pickTarget(w);
+    }
+  }
+
+  function tick(t){
+    if (!farmActive){ rafId = 0; return; }
+    var dt = lastT ? Math.min(60, t - lastT) / 1000 : 0; lastT = t;
+    if (field.clientWidth > 0){
+      walkers.forEach(function(w){
+        if (w.x === null) place(w, t);
+        var b = bounds(w);
+        if (w.held){
+          w.el.style.transform = 'translate3d(' + w.x.toFixed(1) + 'px,' + w.y.toFixed(1) + 'px,0)';
+          w.el.style.zIndex = '20000';
+          return;
+        }
+        if (reduceMotion){
+          w.x = Math.min(Math.max(w.x, 0), b.maxX);
+        } else if (t < w.pauseUntil){
+          if (w.walking){ w.walking = false; w.el.classList.remove('walking'); }
+        } else {
+          var dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy);
+          if (d < 2){
+            w.pauseUntil = t + 1500 + Math.random() * 4500;
+            pickTarget(w);
+          } else {
+            var s = Math.min(d, w.speed * dt);
+            w.x += dx / d * s; w.y += dy / d * s;
+            if (!w.walking){ w.walking = true; w.el.classList.add('walking'); }
+            if (Math.abs(dx) > 1){
+              var left = dx < 0;
+              if (left !== w.left){ w.left = left; w.body.classList.toggle('face-left', left); }
+            }
+          }
+        }
+        if (w.y > b.maxY) w.y = b.maxY;
+        if (w.y < b.minY) w.y = reduceMotion ? b.minY : Math.min(b.minY, w.y + 520 * dt);
+        if (w.x > b.maxX) w.x = b.maxX;
+        w.el.style.transform = 'translate3d(' + w.x.toFixed(1) + 'px,' + w.y.toFixed(1) + 'px,0)';
+        w.el.style.zIndex = String(Math.round(w.y + w.h) + (t < w.frontUntil ? 10000 : 0));
+      });
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+  function startLoop(){ if (!rafId){ lastT = 0; rafId = requestAnimationFrame(tick); } }
+  function stopLoop(){ if (rafId){ cancelAnimationFrame(rafId); rafId = 0; } }
+  window.addEventListener('resize', function(){ measureAll(); walkers.forEach(pickTarget); });
+
+  async function render(){
+    var seq = ++renderSeq;
+    var ordered = docs.slice().sort(function(a, b){
+      return ((a.data() || {}).createdAt || 0) - ((b.data() || {}).createdAt || 0);
+    });
+    var authorIds = ordered.map(function(d){ var a = (d.data() || {}).author; return typeof a === 'string' ? a : d.id; });
+    var ps = {};
+    if (user && authorIds.length){ ps = await user.profiles(authorIds); }
+    if (seq !== renderSeq) return;
+
+    var live = new Set(ordered.map(function(d){ return d.id; }));
+    walkers.forEach(function(w, id){ if (!live.has(id)){ w.el.remove(); walkers.delete(id); if (popId === id) closePop(); } });
+
+    ordered.forEach(function(d, i){
+      var data = d.data() || {};
+      var w = walkers.get(d.id);
+      if (!w){ w = makeWalker(d.id, loaded); walkers.set(d.id, w); }
+      w.author = authorIds[i]; w.nameShown = '';
+      var text = String(data.text || '');
+      if (w.btext.textContent !== text){ w.btext.textContent = text; measure(w); }
+      var prof = ps[authorIds[i]];
+      var typed = typeof data.name === 'string' ? data.name.trim() : '';
+      var nm = typed || (prof && prof.name) || '리즘인';
+      var mine = !!myId && authorIds[i] === myId;
+      w.who.textContent = nm;
+      w.nameShown = nm;
+      var boss = isBoss(nm);
+      var wolf = !!data.wolf && !boss;
+      if (w.isWolf !== wolf){ w.isWolf = wolf; w.body.innerHTML = sheepSVG(w.wool, wolf); w.el.classList.toggle('wolf', wolf); }
+      var hc = heartCount[d.id] || 0, on = !!myHearts[d.id];
+      w.heart.textContent = hc ? '♥ ' + hc : '♥';
+      w.heart.classList.toggle('on', on);
+      w.heart.setAttribute('aria-pressed', on ? 'true' : 'false');
+      w.heart.setAttribute('aria-label', '하트 ' + hc + '개');
+      if (w.el.classList.contains('boss') !== boss){ w.el.classList.toggle('boss', boss); measure(w); }
+      w.el.classList.toggle('mine', mine);
+      w.el.setAttribute('aria-label', nm + ': ' + text);
+    });
+
+    var n = ordered.length;
+    countEl.replaceChildren('양 ', Object.assign(document.createElement('b'), { textContent: String(n) }), '마리가 놀고 있어요');
+    toFarm.textContent = n ? '목장 구경하기 (양 ' + n + '마리)' : '목장 구경하기';
+    emptyEl.hidden = n > 0;
+    loaded = true;
+  }
+
+  var pop = $('#pop'), popWho = $('#pop-who'), popMsg = $('#pop-msg'), popStatus = $('#pop-status');
+  var popView = $('#pop-view'), popEditing = $('#pop-editing'), popRemoving = $('#pop-removing');
+  var popEditBtn = $('#pop-edit'), popText = $('#pop-text'), popLen = $('#pop-len'), popSave = $('#pop-save'), popRemoveOk = $('#pop-remove-ok');
+  var popId = null;
+
+  /* ---------- 하트 ---------- */
+  var heartDocs = [], heartCount = {}, myHearts = {}, heartBusy = false, meName = '';
+  function recountHearts(){
+    heartCount = {}; myHearts = {};
+    heartDocs.forEach(function(d){
+      var ids = (d.data() || {}).ids || {};
+      Object.keys(ids).forEach(function(k){ if (ids[k]) heartCount[k] = (heartCount[k] || 0) + 1; });
+      if (d.id === myId) myHearts = Object.assign({}, ids);
+    });
+  }
+  function floatHeart(btn){
+    var r = field.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    if (!r.width) return;
+    var f = document.createElement('span'); f.className = 'float-heart'; f.textContent = '♥';
+    f.style.left = (b.left - r.left + b.width / 2 - 10) + 'px'; f.style.top = (b.top - r.top - 10) + 'px';
+    field.appendChild(f);
+    setTimeout(function(){ f.remove(); }, 950);
+  }
+  async function toggleHeart(id, btn){
+    if (!db || !myId || heartBusy) return;
+    heartBusy = true;
+    var next = Object.assign({}, myHearts);
+    var on = !next[id];
+    if (on){ next[id] = true; floatHeart(btn); } else { delete next[id]; }
+    try { await db.collection('hearts').doc(myId).set({ ids: next, updatedAt: Date.now() }); }
+    catch (e){}
+    finally { heartBusy = false; }
+  }
+
+  /* ---------- 늑대 ---------- */
+  function decideWolf(nm){
+    if (isBoss(nm)) return false;
+    var hasWolf = docs.some(function(d){ var x = d.data() || {}; return !!x.wolf && !isBoss(x.name || ''); });
+    if (hasWolf) return false;
+    var bossIn = false;
+    walkers.forEach(function(w){ if (isBoss(w.nameShown || '')) bossIn = true; });
+    var slots = TOTAL - docs.length - (bossIn ? 0 : 1);
+    return Math.random() < 1 / Math.max(1, slots);
+  }
+  var wolfPop = $('#wolf-pop');
+  function showWolf(){
+    if (typeof wolfPop.showModal === 'function') wolfPop.showModal(); else wolfPop.setAttribute('open', '');
+  }
+  $('#wolf-ok').addEventListener('click', function(){ if (typeof wolfPop.close === 'function') wolfPop.close(); else { wolfPop.removeAttribute('open'); location.hash = 'farm'; } });
+  wolfPop.addEventListener('close', function(){ location.hash = 'farm'; });
+
+
+  function popMode(m){
+    popView.hidden = m !== 'view'; popEditing.hidden = m !== 'edit'; popRemoving.hidden = m !== 'remove';
+    popStatus.textContent = '';
+  }
+  function openPop(w){
+    var mine = !!myId && w.author === myId && (w.id === myId || isOwner);
+    if (!mine && !isOwner) return;
+    var d = docs.find(function(x){ return x.id === w.id; });
+    if (!d || !db) return;
+    popId = w.id;
+    popWho.textContent = w.nameShown || '리즘인';
+    popMsg.textContent = String((d.data() || {}).text || '');
+    popEditBtn.hidden = !mine;
+    $('#pop-remove').hidden = !isOwner;
+    popMode('view');
+    if (typeof pop.showModal === 'function'){ pop.showModal(); } else { pop.setAttribute('open', ''); }
+  }
+  function closePop(){
+    popId = null;
+    if (pop.open){ if (typeof pop.close === 'function') pop.close(); else pop.removeAttribute('open'); }
+  }
+  pop.addEventListener('close', function(){ popId = null; });
+  pop.addEventListener('click', function(e){
+    if (e.target !== pop) return;
+    var r = pop.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closePop();
+  });
+  $('#pop-close').addEventListener('click', closePop);
+  popEditBtn.addEventListener('click', function(){
+    popText.value = popMsg.textContent; popLen.textContent = popText.value.length + ' / 80';
+    popMode('edit'); popText.focus();
+  });
+  popText.addEventListener('input', function(){ popLen.textContent = popText.value.length + ' / 80'; });
+  $('#pop-edit-cancel').addEventListener('click', function(){ popMode('view'); });
+  $('#pop-remove').addEventListener('click', function(){ popMode('remove'); });
+  $('#pop-remove-cancel').addEventListener('click', function(){ popMode('view'); });
+
+  function popError(e){
+    var code = e && e.code;
+    popStatus.textContent = code === 'invalid_argument' ? '이 양은 고칠 수 없어요.' :
+      code === 'revoked' ? '이 페이지에 대한 접근이 바뀌었어요.' : '잠시 문제가 생겼어요. 다시 시도해 주세요.';
+  }
+  popSave.addEventListener('click', async function(){
+    var text = popText.value.trim();
+    if (!text){ popStatus.textContent = '메시지를 입력해 주세요.'; return; }
+    if (!popId) return;
+    popSave.disabled = true;
+    try {
+      await db.collection('messages').doc(popId).update({ text: text.slice(0, 80), updatedAt: Date.now() });
+      closePop();
+    } catch (e){ popError(e); }
+    finally { popSave.disabled = false; }
+  });
+  popRemoveOk.addEventListener('click', async function(){
+    if (!popId) return;
+    popRemoveOk.disabled = true;
+    try { await db.collection('messages').doc(popId).delete(); closePop(); }
+    catch (e){ popError(e); }
+    finally { popRemoveOk.disabled = false; }
+  });
+
+  /* ---------- 시작 ---------- */
+  async function init(){
+    route();
+    if (!window.claude || typeof window.claude.use !== 'function'){
+      setStatus('');
+      lockCompose(window.__farmError || '목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
+      emptyEl.hidden = false;
+      return;
+    }
+    var got = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    db = got[0]; user = got[1];
+    if (!db){
+      setStatus('');
+      lockCompose('목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
+      emptyEl.hidden = false;
+      return;
+    }
+    if (user){
+      var me = await user.me();
+      myId = me.id; isOwner = !!me.isOwner; meName = me.name || '';
+      if (me.name && !nameIn.value) nameIn.value = me.name.slice(0, 12);
+      var can = await user.can('data.write');
+      if (can === false) lockCompose('저장 권한이 없어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+    }
+    if (!myId && !readOnly) lockCompose('목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
+
+    loadTimer = setTimeout(function(){
+      setStatus(loaded ? '최신 목장 소식이 아닐 수 있어요. 네트워크를 확인해 주세요.' : '목장 소식을 아직 불러오지 못했어요. 네트워크를 확인해 주세요.');
+    }, 10000);
+
+    db.collection('messages').onSnapshot(function(snap){
+      docs = snap.docs.filter(function(d){ return d.exists; });
+      if (!snap.metadata.fromCache){
+        if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+        if (statusEl.textContent === '목장 문을 여는 중…' || /네트워크/.test(statusEl.textContent)) setStatus('');
+        prefillMine();
+      }
+      render();
+    }, function(){
+      if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
+      setStatus('목장 소식을 불러올 수 없어요. 페이지를 다시 열어주세요.');
+    });
+    db.collection('hearts').onSnapshot(function(snap){
+      heartDocs = snap.docs.filter(function(d){ return d.exists; });
+      recountHearts();
+      render();
+    }, function(){});
+  }
+  window.__startFarm = init;
+})();
+</script>
+<dialog class="pop" id="admin-pop" aria-labelledby="admin-title">
+  <button type="button" class="pop-close" id="admin-close" aria-label="닫기">×</button>
+  <p class="pop-who" id="admin-title">관리자</p>
+  <div id="admin-in">
+    <input id="admin-email" type="email" autocomplete="username" placeholder="관리자 이메일">
+    <input id="admin-pw" type="password" autocomplete="current-password" placeholder="비밀번호">
+    <div class="pop-actions"><button type="button" class="btn primary" id="admin-login">로그인</button></div>
+  </div>
+  <div id="admin-out" hidden>
+    <p class="pop-q">관리자로 로그인되어 있어요. 모든 양을 눌러 내보낼 수 있어요.</p>
+    <div class="pop-actions"><button type="button" class="btn" id="admin-logout">로그아웃</button></div>
+  </div>
+  <p class="pop-status" id="admin-status" aria-live="polite"></p>
+</dialog>
+
+<script type="module">
+/* =========================================================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "tiw3E60T1UgMK9L4ciPhiz4PTT63";
+    }
+
+    match /messages/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && (request.auth.uid == uid || isAdmin())
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 80
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 12;
+      allow delete: if isAdmin();
+    }
+
+    match /hearts/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+
+const V = "10.12.2";
+function mapErr(e){
+  const table = { "permission-denied": "invalid_argument", "unauthenticated": "invalid_argument", "unavailable": "unavailable", "resource-exhausted": "quota_exceeded" };
+  const err = new Error(e && e.message); err.code = table[e && e.code] || (e && e.code) || "unknown"; return err;
+}
+const wrap = (p) => p.catch((e) => { throw mapErr(e); });
+
+async function boot(){
+  if (!firebaseConfig.apiKey || !firebaseConfig.projectId){
+    window.__farmError = "목장 연결 설정이 아직 안 되어 있어요. index.html의 Firebase 설정을 채워주세요.";
+    window.__startFarm(); return;
+  }
+  const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+  const { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const fs = getFirestore(app);
+
+  const uid = await new Promise((resolve, reject) => {
+    const off = onAuthStateChanged(auth, async (u) => {
+      if (u){ off(); resolve(u.uid); return; }
+      try { await signInAnonymously(auth); } catch (e){ off(); reject(e); }
+    });
+  });
+  const isAdmin = !!ADMIN_UID && uid === ADMIN_UID;
+
+  const dbA = {
+    collection(path){
+      return {
+        doc(id){
+          const r = doc(fs, path, id);
+          return { set: (d) => wrap(setDoc(r, d)), update: (d) => wrap(updateDoc(r, d)), delete: () => wrap(deleteDoc(r)) };
+        },
+        onSnapshot(cb, onErr){
+          return onSnapshot(collection(fs, path), (s) => cb({
+            docs: s.docs.map((d) => ({ id: d.id, exists: true, data: () => d.data() })),
+            metadata: { fromCache: s.metadata.fromCache }
+          }), (e) => { if (onErr) onErr(mapErr(e)); });
+        }
+      };
+    }
+  };
+  const userA = {
+    me: async () => ({ id: uid, name: "", isOwner: isAdmin }),
+    can: async () => true,
+    profiles: async () => ({})
+  };
+  window.claude = { use: async (n) => (n === "db" ? dbA : n === "user" ? userA : null) };
+  window.__startFarm();
+
+  /* 관리자 로그인 */
+  const pop = document.getElementById("admin-pop");
+  const st = document.getElementById("admin-status");
+  document.getElementById("admin-link").addEventListener("click", () => {
+    document.getElementById("admin-in").hidden = isAdmin;
+    document.getElementById("admin-out").hidden = !isAdmin;
+    st.textContent = "";
+    pop.showModal();
+  });
+  document.getElementById("admin-close").addEventListener("click", () => pop.close());
+  document.getElementById("admin-login").addEventListener("click", async () => {
+    const email = document.getElementById("admin-email").value.trim();
+    const pw = document.getElementById("admin-pw").value;
+    if (!email || !pw){ st.textContent = "이메일과 비밀번호를 입력해 주세요."; return; }
+    try { await signInWithEmailAndPassword(auth, email, pw); location.reload(); }
+    catch (e){ st.textContent = "로그인하지 못했어요. 이메일과 비밀번호를 확인해 주세요."; }
+  });
+  document.getElementById("admin-logout").addEventListener("click", async () => {
+    await signOut(auth); location.reload();
+  });
+}
+boot().catch(() => {
+  window.__farmError = "목장에 연결하지 못했어요. 네트워크를 확인하고 새로고침해 주세요.";
+  if (!window.claude) window.__startFarm();
+});
+</script>
+</body>
+</html>

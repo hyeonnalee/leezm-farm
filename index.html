@@ -822,12 +822,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <p class="pop-status" id="admin-status" aria-live="polite"></p>
 </dialog>
 
-<script type="module">
-/* =========================================================
-   ▼▼ Firebase 설정: 이 두 곳만 채워주세요 ▼▼
-   ========================================================= */
-const firebaseConfig = {
-  apiKey: "// Import the functions you need from the SDKs you need
+<!-- =========================================================
+     ▼▼ Firebase 설정 붙여넣는 곳 ▼▼
+     Firebase 콘솔의 "SDK 설정 및 구성" 코드를 아래 두 줄 사이에 통째로 붙여넣으세요.
+     (import, getAnalytics 줄이 같이 들어가도 괜찮아요. apiKey 등 값만 자동으로 읽어요)
+     ========================================================= -->
+<script type="text/plain" id="firebase-config">
+// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
 // TODO: Add SDKs for Firebase products that you want to use
@@ -847,15 +848,25 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);",   // ← 여기에만 apiKey 값을 붙여넣으세요 (따옴표 안에)
-  authDomain: "leezmfarm.firebaseapp.com",
-  projectId: "leezmfarm",
-  storageBucket: "leezmfarm.firebasestorage.app",
-  messagingSenderId: "90484673274",
-  appId: "1:90484673274:web:d3ef723d60f4b0df6d1743"
+const analytics = getAnalytics(app);
+</script>
+<!-- ▲▲ 여기까지 ▲▲ -->
+
+<script type="module">
+const RAW = document.getElementById("firebase-config").textContent;
+const pick = (k, fallback) => {
+  const m = RAW.match(new RegExp(k + "\\s*:\\s*[\"']([^\"']+)[\"']"));
+  return m ? m[1].trim() : fallback;
+};
+const firebaseConfig = {
+  apiKey: pick("apiKey", ""),
+  authDomain: pick("authDomain", "leezmfarm.firebaseapp.com"),
+  projectId: pick("projectId", "leezmfarm"),
+  storageBucket: pick("storageBucket", "leezmfarm.firebasestorage.app"),
+  messagingSenderId: pick("messagingSenderId", "90484673274"),
+  appId: pick("appId", "1:90484673274:web:d3ef723d60f4b0df6d1743")
 };
 const ADMIN_UID = "tiw3E60T1UgMK9L4ciPhiz4PTT63";
-/* ▲▲ 여기까지 ▲▲ */
 
 const V = "10.12.2";
 function mapErr(e){

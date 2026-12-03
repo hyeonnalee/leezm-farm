@@ -208,17 +208,112 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   font-size:22px; line-height:1; color:var(--muted); cursor:pointer; padding:6px;
 }
 .pop-status{margin:12px 0 0; min-height:1.4em; font-size:14px; color:var(--red)}
+/* 사이즈 · 희귀 양 */
+.body{position:relative}
+.rare-gold .body{animation:goldGlow 2.4s ease-in-out infinite}
+@keyframes goldGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(242,194,48,.6))} 50%{filter:drop-shadow(0 0 11px rgba(255,214,80,.95))}}
+.rare-gold .body::after{content:"✦"; position:absolute; top:-8px; left:14%; color:#FFD84D; font-size:16px; line-height:1; animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2; transform:scale(.6)} 50%{opacity:1; transform:scale(1.1)}}
+.rare-rainbow .body{animation:rainbowShift 6s linear infinite}
+@keyframes rainbowShift{to{filter:hue-rotate(360deg)}}
+.rare-gold .who{background:#C99A12}
+.rare-rainbow .who{background:linear-gradient(90deg,#FF6B6B,#FFA94D,#E6B800,#40C057,#339AF0,#845EF7)}
+
+/* 마당의 뽑기 기계 */
+.yard-machine{position:absolute; left:79%; bottom:4%; width:clamp(70px,8vw,112px); z-index:2; display:flex; flex-direction:column; align-items:center; text-decoration:none; color:inherit; cursor:pointer}
+.yard-machine svg{display:block; width:100%; height:auto; overflow:visible; transition:transform .2s}
+.yard-machine:hover svg{transform:translateY(-4px) rotate(-3deg)}
+.yard-machine:focus-visible{outline:3px solid var(--red); outline-offset:4px; border-radius:12px}
+.yard-machine .ym-tag{margin-top:4px; background:#F2C230; color:#1F1F22; font-size:13px; font-weight:700; line-height:1.7; padding:0 10px; border-radius:999px; white-space:nowrap}
+.ym-red{fill:var(--red)}
+.ym-green{fill:var(--leaf)}
+
+/* 랜덤 양 뽑기 */
+.gacha{min-height:100vh; min-height:100dvh; background:var(--field); display:flex; flex-direction:column}
+.g-sky{position:relative; background:var(--sky); padding:18px 20px 0; display:flex; flex-direction:column; align-items:center; overflow-x:clip}
+.g-sky > svg.g-deco{position:absolute; display:block; height:auto}
+.g-sky .cloud{fill:var(--cloud)}
+.g-fence{
+  position:absolute; left:0; right:0; bottom:-14px; height:30px; z-index:2;
+  background:
+    linear-gradient(var(--wood),var(--wood)) 0 7px/100% 5px no-repeat,
+    linear-gradient(var(--wood),var(--wood)) 0 18px/100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--wood) 0 6px, transparent 6px 64px);
+}
+.gacha-bar{width:100%; max-width:720px; display:flex; justify-content:space-between; align-items:center; gap:12px; position:relative; z-index:3}
+.gacha-bar a{color:var(--red); text-underline-offset:4px}
+.g-count{margin:0; background:#1F1F22; color:#FFFFFF; border-radius:999px; padding:2px 14px; font-size:15px}
+.g-count b{color:#F2C230}
+.gacha-head{text-align:center; margin:14px 0 4px; position:relative; z-index:3}
+.gacha-head .kicker{margin:0 0 6px; color:var(--red); font-size:16px}
+.gacha-head h1{margin:0; font-size:clamp(40px,9vw,64px); color:var(--red)}
+.gacha-head .lead{margin:8px 0 0; color:var(--ink); opacity:.78; font-size:15.5px}
+
+.machine{position:relative; z-index:3; width:min(80vw,340px); margin:16px auto -30px; display:flex; flex-direction:column; align-items:center}
+.m-cap{width:46%; height:22px; background:var(--red); border-radius:14px 14px 6px 6px; margin-bottom:-9px; position:relative; z-index:3}
+.m-globe{position:relative; width:100%; aspect-ratio:1; border-radius:50%; background:rgba(255,255,255,.38); box-shadow:inset 0 0 0 6px rgba(255,255,255,.85); overflow:hidden; z-index:2}
+.m-shine{position:absolute; left:13%; top:10%; width:26%; height:15%; border-radius:50%; background:rgba(255,255,255,.75); transform:rotate(-32deg); z-index:5; pointer-events:none}
+.m-rim{width:80%; height:22px; background:var(--leaf); border-radius:12px; margin-top:-16px; position:relative; z-index:3}
+.m-foot{position:relative; width:72%; margin-top:-3px; z-index:1}
+.m-base{display:block; width:100%; height:auto; overflow:visible}
+.m-base .b-body{fill:var(--red)}
+.m-base .b-shade{fill:#000000; fill-opacity:.14}
+.m-base .b-dark{fill:#1F1F22}
+.m-knob{transform-box:fill-box; transform-origin:center; transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
+.m-capsule{position:absolute; left:42%; bottom:10%; width:16%; aspect-ratio:1; border-radius:50%; background:linear-gradient(180deg,var(--red) 50%,#FFFFFF 50%); box-shadow:inset 0 0 0 2px rgba(0,0,0,.12); opacity:0; transform:translateY(-14px) scale(.4); pointer-events:none}
+.m-capsule.pop{animation:capPop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes capPop{to{opacity:1; transform:translateY(0) scale(1)}}
+.machine.shaking .m-globe{animation:mShake .18s linear infinite}
+@keyframes mShake{0%,100%{transform:rotate(0)} 25%{transform:rotate(-2.5deg) translateX(-3px)} 75%{transform:rotate(2.5deg) translateX(3px)}}
+
+.g-sheep{position:absolute; transform:rotate(var(--r0,0deg)); animation:gBob 2.8s ease-in-out var(--d,0s) infinite}
+.g-sheep.flip .sheep-svg{transform:scaleX(-1)}
+@keyframes gBob{50%{translate:0 -3px}}
+.machine.shaking .g-sheep{animation:gJumble .16s ease-in-out infinite alternate}
+@keyframes gJumble{from{transform:rotate(var(--r0,0deg))} to{transform:translate(var(--jx,4px),var(--jy,-6px)) rotate(var(--jr,8deg))}}
+.g-sheep.leaving{animation:gLeave .55s ease-in forwards}
+@keyframes gLeave{to{transform:translateY(160%) scale(.5); opacity:0}}
+.g-sheep.rare-gold{filter:drop-shadow(0 0 4px rgba(242,194,48,.95))}
+
+.g-yard{position:relative; z-index:1; flex:1; background:var(--field); padding:52px 20px 40px; display:flex; flex-direction:column; align-items:center; color:var(--field-ink)}
+.g-draw{appearance:none; border:0; width:min(90vw,420px); border-radius:16px; background:#F2C230; color:#1F1F22; font:inherit; font-weight:700; font-size:19px; padding:16px; cursor:pointer; box-shadow:0 4px 0 #C99A12}
+.g-draw:active{transform:translateY(2px); box-shadow:0 2px 0 #C99A12}
+.g-draw:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.g-draw:disabled{opacity:.5; cursor:default; transform:none}
+.g-note{min-height:1.5em; margin:10px 0 0; font-size:14px; text-align:center}
+.g-history{width:min(92vw,720px); margin:26px 0 0}
+.g-history h2{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:22px; margin:0 0 10px}
+.g-list{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px}
+.g-list li{background:var(--red); color:#FFFFFF; border-radius:999px; padding:2px 12px; font-size:14px}
+.g-list li b{font-weight:400; opacity:.75}
+.g-empty{margin:0; font-size:14px}
+.g-reset{appearance:none; background:none; border:0; padding:0; margin-top:14px; font:inherit; font-size:14px; color:var(--field-ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.g-reset:focus-visible{outline:2px solid var(--red)}
+
+.g-result{text-align:center; width:min(92vw,360px); overflow:hidden}
+.g-r-kicker{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:26px; color:var(--red); margin:4px 0 10px}
+.g-r-art{width:150px; margin:0 auto 8px}
+.g-r-art .sheep-svg{transform:scaleX(-1); animation:hop .5s ease-in-out infinite}
+.g-result.rare-gold .g-r-art{filter:drop-shadow(0 0 10px rgba(242,194,48,.9))}
+.g-result.rare-rainbow .g-r-art{animation:rainbowShift 6s linear infinite}
+.g-r-name{display:inline-block; font-size:16px; padding:2px 14px; margin:0 0 12px}
+.g-r-msg{margin:0 0 20px}
+.g-confetti{position:absolute; top:-14px; width:8px; height:12px; border-radius:2px; pointer-events:none; animation:conf 1.5s ease-in forwards}
+@keyframes conf{to{transform:translate(var(--cx,0px),460px) rotate(540deg); opacity:0}}
+.admin-clear-box{margin:0 0 16px}
+
 @media (prefers-reduced-motion:reduce){
-  .sheep-svg,.sheep-svg .leg,.sheep-svg .eye-open,.sheep-svg .eye-shut,.march-track,.march-track .one svg{animation:none !important}
+  .sheep-svg,.sheep-svg .leg,.sheep-svg .eye-open,.sheep-svg .eye-shut,.march-track,.march-track .one svg,.body,.rare-gold .body::after,.g-sheep,.m-globe,.m-capsule,.g-r-art,.g-r-art .sheep-svg{animation:none !important}
+  .m-capsule.pop{opacity:1; transform:none}
 }
 .sheep-svg .crown{display:none}
 .boss .sheep-svg .crown{display:inline}
 .walker.boss{width:220px}
-.boss .body{width:calc(var(--w,90px) * 2)}
+.boss .body{width:190px}
 .boss .who{font-weight:700}
 @media (max-width:560px){
   .walker.boss{width:170px}
-  .boss .body{width:calc(var(--w,90px) * 1.5)}
+  .boss .body{width:142px}
   .walker{width:124px}
   .body{width:calc(var(--w,90px) * .75)}
   .bubble{font-size:13px; padding:6px 10px}
@@ -236,6 +331,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <pattern id="w-chevron" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#B01E27"/><path d="M0 6 L6 2 L12 6" fill="none" stroke="#86141B" stroke-width="2"/></pattern>
     <pattern id="w-cross" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#F5ECD7"/><path d="M7 3.5v7M3.5 7h7" stroke="#D7262F" stroke-width="2"/></pattern>
     <pattern id="w-check" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#D7262F"/><rect x="2" y="2" width="4" height="4" fill="#A81E26"/><rect x="8" y="8" width="3" height="3" fill="#A81E26"/></pattern>
+    <linearGradient id="w-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3BF"/><stop offset=".45" stop-color="#F5C842"/><stop offset="1" stop-color="#D4961C"/></linearGradient>
+    <linearGradient id="w-rainbow" x1="0" y1="12" x2="0" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF8787"/><stop offset=".17" stop-color="#FF8787"/><stop offset=".17" stop-color="#FFC078"/><stop offset=".34" stop-color="#FFC078"/><stop offset=".34" stop-color="#FFE066"/><stop offset=".5" stop-color="#FFE066"/><stop offset=".5" stop-color="#8CE99A"/><stop offset=".67" stop-color="#8CE99A"/><stop offset=".67" stop-color="#74C0FC"/><stop offset=".84" stop-color="#74C0FC"/><stop offset=".84" stop-color="#B197FC"/><stop offset="1" stop-color="#B197FC"/></linearGradient>
   </defs>
 </svg>
 
@@ -275,7 +372,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div>
       <h1>리즘 목장</h1>
       <p class="count" id="count">양 <b>0</b>마리가 놀고 있어요</p>
-      <p class="hint">양을 끌어서 옮길 수 있어요. 내가 남긴 양을 누르면 메시지를 고칠 수 있어요.</p>
+      <p class="hint">양을 끌어서 옮길 수 있어요. 내가 남긴 양을 누르면 메시지를 고칠 수 있어요. 마당의 뽑기 기계를 누르면 행운의 양을 뽑아요.</p>
     </div>
     <div class="bar-links"><a href="#write">메시지 남기기</a><button type="button" class="admin-link" id="admin-link">관리자</button></div>
   </div>
@@ -297,8 +394,66 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <svg class="tree" style="--s:8%; left:93%; bottom:24%" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
     </div>
     <p class="empty" id="empty" hidden>아직 목장이 비어 있어요. 첫 번째 양을 풀어주세요!</p>
+    <a class="yard-machine" href="#gacha" aria-label="랜덤 양 뽑기 기계로 가기">
+      <svg viewBox="0 0 100 130" aria-hidden="true"><rect class="ym-red" x="32" y="4" width="36" height="11" rx="5"/><circle cx="50" cy="48" r="38" fill="#FFFFFF" fill-opacity=".45" stroke="#FFFFFF" stroke-width="4"/><g transform="translate(32 70)"><circle cx="-3" cy="0" r="6" fill="#FFFFFF"/><circle cx="3" cy="-2" r="6" fill="#FFFFFF"/><circle cx="4" cy="3" r="5" fill="#FFFFFF"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><g transform="translate(52 72)"><circle cx="-3" cy="0" r="6" fill="url(#w-gold)"/><circle cx="3" cy="-2" r="6" fill="url(#w-gold)"/><circle cx="4" cy="3" r="5" fill="url(#w-gold)"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><g transform="translate(70 66)"><circle cx="-3" cy="0" r="6" fill="#FFFFFF"/><circle cx="3" cy="-2" r="6" fill="#FFFFFF"/><circle cx="4" cy="3" r="5" fill="#FFFFFF"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><g transform="translate(40 55)"><circle cx="-3" cy="0" r="6" fill="url(#w-dot)"/><circle cx="3" cy="-2" r="6" fill="url(#w-dot)"/><circle cx="4" cy="3" r="5" fill="url(#w-dot)"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><g transform="translate(62 52)"><circle cx="-3" cy="0" r="6" fill="#F5ECD7"/><circle cx="3" cy="-2" r="6" fill="#F5ECD7"/><circle cx="4" cy="3" r="5" fill="#F5ECD7"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><g transform="translate(50 38)"><circle cx="-3" cy="0" r="6" fill="url(#w-rainbow)"/><circle cx="3" cy="-2" r="6" fill="url(#w-rainbow)"/><circle cx="4" cy="3" r="5" fill="url(#w-rainbow)"/><ellipse cx="-8" cy="1" rx="3.6" ry="3.2" fill="#141414"/></g><ellipse cx="34" cy="26" rx="9" ry="5" fill="#FFFFFF" fill-opacity=".8" transform="rotate(-30 34 26)"/><rect class="ym-green" x="18" y="82" width="64" height="9" rx="4.5"/><path class="ym-red" d="M24 90 H76 L82 126 H18 Z"/><circle cx="50" cy="104" r="8" fill="#F2C230"/><rect x="46.5" y="98" width="7" height="12" rx="2" fill="#FFFFFF" transform="rotate(45 50 104)"/><rect x="40" y="114" width="20" height="9" rx="3" fill="#1F1F22"/></svg>
+      <span class="ym-tag">양 뽑기</span>
+    </a>
   </div>
 </main>
+
+<main class="gacha" id="view-gacha" hidden>
+  <div class="g-sky">
+    <svg class="g-deco" style="left:6%; top:20%; width:clamp(80px,12vw,150px)" viewBox="0 0 120 50"><g class="cloud"><circle cx="30" cy="32" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="76" cy="26" r="17"/><circle cx="94" cy="34" r="13"/><rect x="24" y="30" width="76" height="18" rx="9"/></g></svg>
+    <svg class="g-deco" style="right:5%; top:9%; width:clamp(100px,15vw,190px)" viewBox="0 0 120 50"><g class="cloud"><circle cx="30" cy="32" r="16"/><circle cx="52" cy="22" r="20"/><circle cx="76" cy="26" r="17"/><circle cx="94" cy="34" r="13"/><rect x="24" y="30" width="76" height="18" rx="9"/></g></svg>
+    <svg class="g-deco tree" style="left:3%; bottom:2px; width:clamp(64px,9vw,120px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+    <svg class="g-deco tree" style="right:3%; bottom:2px; width:clamp(56px,7vw,100px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
+    <div class="g-fence"></div>
+    <div class="gacha-bar">
+      <a href="#farm">목장으로 돌아가기</a>
+      <p class="g-count">남은 양 <b id="g-left">0</b>마리</p>
+    </div>
+    <header class="gacha-head">
+      <p class="kicker">꽝 없이 100% 양 당첨!</p>
+      <h1>행운의 양 뽑기</h1>
+      <p class="lead">마당에 있는 양 중 한 마리가 뽑혀요. 한 번 뽑힌 양은 다시 나오지 않아요.</p>
+    </header>
+    <div class="machine" id="machine">
+      <div class="m-cap"></div>
+      <div class="m-globe" id="globe"><div class="m-shine"></div></div>
+      <div class="m-rim"></div>
+      <div class="m-foot">
+        <svg class="m-base" viewBox="0 0 240 160" aria-hidden="true">
+          <path class="b-body" d="M34 0 H206 L232 160 H8 Z"/>
+          <path class="b-shade" d="M10 146 H230 L232 160 H8 Z"/>
+          <g class="m-knob" id="m-knob"><circle cx="120" cy="58" r="30" fill="#F2C230"/><circle cx="120" cy="58" r="22" fill="#FFD84D"/><rect x="112" y="34" width="16" height="48" rx="6" fill="#FFFFFF"/></g>
+          <rect class="b-dark" x="92" y="106" width="56" height="36" rx="10"/>
+        </svg>
+        <div class="m-capsule" id="capsule"></div>
+      </div>
+    </div>
+  </div>
+  <div class="g-yard">
+    <button type="button" class="g-draw" id="g-draw">행운의 양 뽑기</button>
+    <p class="g-note" id="g-note" aria-live="polite">뽑기 기록은 이 기기에만 저장돼요.</p>
+    <section class="g-history" aria-labelledby="g-history-title">
+      <h2 id="g-history-title">뽑힌 양</h2>
+      <p class="g-empty" id="g-empty">아직 뽑힌 양이 없어요.</p>
+      <ol class="g-list" id="g-list"></ol>
+      <button type="button" class="g-reset" id="g-reset" hidden>처음부터 다시 뽑기</button>
+    </section>
+  </div>
+</main>
+
+<dialog class="pop g-result" id="g-result" aria-labelledby="g-r-kicker">
+  <p class="g-r-kicker" id="g-r-kicker">오늘의 행운 양!</p>
+  <div class="g-r-art" id="g-r-art" aria-hidden="true"></div>
+  <p class="who g-r-name" id="g-r-name"></p>
+  <p class="pop-msg g-r-msg" id="g-r-msg"></p>
+  <div class="pop-actions" style="justify-content:center">
+    <button type="button" class="btn" id="g-r-close">닫기</button>
+    <button type="button" class="btn primary" id="g-r-again">한 번 더 뽑기</button>
+  </div>
+</dialog>
 
 <dialog class="pop" id="pop" aria-labelledby="pop-who">
   <button type="button" class="pop-close" id="pop-close" aria-label="닫기">×</button>
@@ -345,6 +500,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   var statusEl = $('#status'), noteEl = $('#note');
   var nameIn = $('#name'), msgIn = $('#msg'), sendBtn = $('#send'), lenEl = $('#len');
 
+  var SIZES = [{ k: 's', w: 62 }, { k: 'm', w: 86 }, { k: 'l', w: 112 }];
   var WOOLS = ['#FFFFFF', 'url(#w-stripe)', '#F5ECD7', 'url(#w-gingham)', 'url(#w-dot)', '#FFFFFF', 'url(#w-chevron)', 'url(#w-cross)', '#D8CAAE', 'url(#w-check)'];
   var BUMPS = [[36,22],[52,17],[68,15],[84,17],[100,22],[107,36],[107,52],[100,66],[84,69],[68,70],[52,69],[38,66],[30,54]];
   function sheepSVG(fill, wolf){
@@ -380,7 +536,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   (function buildMarch(){
     var track = $('#march'), html = '';
-    var picks = ['#FFFFFF', 'url(#w-stripe)', '#FFFFFF', '#F5ECD7', 'url(#w-gingham)'];
+    var picks = ['#FFFFFF', 'url(#w-stripe)', 'url(#w-gold)', '#F5ECD7', 'url(#w-rainbow)'];
     for (var k = 0; k < 2; k++){
       for (var i = 0; i < picks.length; i++){ html += '<div class="one marching">' + sheepSVG(picks[i]) + '</div>'; }
     }
@@ -394,11 +550,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 화면 전환 ---------- */
   function route(){
-    var farm = location.hash === '#farm';
-    viewWrite.hidden = farm; viewFarm.hidden = !farm;
-    farmActive = farm;
+    var h = location.hash, farm = h === '#farm', gacha = h === '#gacha';
+    viewWrite.hidden = farm || gacha; viewFarm.hidden = !farm; viewGacha.hidden = !gacha;
+    farmActive = farm; gachaActive = gacha;
     window.scrollTo(0, 0);
     if (farm){ measureAll(); startLoop(); } else { stopLoop(); }
+    if (gacha){ globeKey = null; renderGacha(); }
   }
   window.addEventListener('hashchange', route);
 
@@ -483,9 +640,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var heart = document.createElement('button'); heart.type = 'button'; heart.className = 'heart'; heart.textContent = '♥';
     bubble.appendChild(btext); bubble.appendChild(heart);
     heart.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
-    heart.addEventListener('click', function(e){ e.stopPropagation(); toggleHeart(id, heart); });
+    heart.addEventListener('click', function(e){ e.stopPropagation(); toggleHeart(w.hk || id, heart); });
     var hh = hash(id); var wool = WOOLS[hh % WOOLS.length];
-    var body = document.createElement('div'); body.className = 'body'; body.innerHTML = sheepSVG(wool); body.style.setProperty('--w', (80 + (hh % 5) * 7) + 'px'); body.style.setProperty('--blink', (3.4 + (hh % 7) * 0.4) + 's'); body.style.setProperty('--blink-delay', ((hh % 40) / 10) + 's');
+    var rr = hash(id + '#rare') % 19, rare = rr === 0 ? 'gold' : (rr === 1 ? 'rainbow' : '');
+    if (rare === 'gold') wool = 'url(#w-gold)'; else if (rare === 'rainbow') wool = 'url(#w-rainbow)';
+    var size = SIZES[hash(id + '#size') % SIZES.length];
+    var body = document.createElement('div'); body.className = 'body'; body.innerHTML = sheepSVG(wool); body.style.setProperty('--w', size.w + 'px'); body.style.setProperty('--blink', (3.4 + (hh % 7) * 0.4) + 's'); body.style.setProperty('--blink-delay', ((hh % 40) / 10) + 's');
     var who = document.createElement('p'); who.className = 'who';
     el.appendChild(bubble); el.appendChild(body); el.appendChild(who);
     var w = {
@@ -529,7 +689,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     }
     el.addEventListener('pointerup', release);
     el.addEventListener('pointercancel', release);
-    w.btext = btext; w.heart = heart; w.wool = wool; w.isWolf = false;
+    w.btext = btext; w.heart = heart; w.wool = wool; w.isWolf = false; w.rare = rare; w.size = size.k;
+    el.classList.add('size-' + size.k); if (rare) el.classList.add('rare-' + rare);
     field.appendChild(el);
     return w;
   }
@@ -634,7 +795,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       var boss = isBoss(nm);
       var wolf = !!data.wolf && !boss;
       if (w.isWolf !== wolf){ w.isWolf = wolf; w.body.innerHTML = sheepSVG(w.wool, wolf); w.el.classList.toggle('wolf', wolf); }
-      var hc = heartCount[d.id] || 0, on = !!myHearts[d.id];
+      w.hk = d.id + '_' + (data.createdAt || 0);
+      var hc = heartCount[w.hk] || 0, on = !!myHearts[w.hk];
       w.heart.textContent = hc ? '♥ ' + hc : '♥';
       w.heart.classList.toggle('on', on);
       w.heart.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -649,6 +811,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     toFarm.textContent = n ? '목장 구경하기 (양 ' + n + '마리)' : '목장 구경하기';
     emptyEl.hidden = n > 0;
     loaded = true;
+    if (gachaActive) renderGacha();
   }
 
   var pop = $('#pop'), popWho = $('#pop-who'), popMsg = $('#pop-msg'), popStatus = $('#pop-status');
@@ -764,6 +927,198 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     finally { popRemoveOk.disabled = false; }
   });
 
+  /* ---------- 랜덤 양 뽑기 ---------- */
+  var viewGacha = $('#view-gacha'), gachaActive = false;
+  var globe = $('#globe'), machine = $('#machine'), knob = $('#m-knob'), capsule = $('#capsule');
+  var gDraw = $('#g-draw'), gLeft = $('#g-left'), gList = $('#g-list'), gEmpty = $('#g-empty'), gReset = $('#g-reset'), gNote = $('#g-note');
+  var gResult = $('#g-result'), gArt = $('#g-r-art'), gName = $('#g-r-name'), gMsg = $('#g-r-msg'), gKicker = $('#g-r-kicker');
+  var G_KEY = 'leezm-gacha-v1', drawn = loadDrawn(), globeKey = null, drawing = false, knobTurn = 0;
+
+  function loadDrawn(){
+    try { var a = JSON.parse(localStorage.getItem(G_KEY) || '[]'); return Array.isArray(a) ? a.filter(function(x){ return x && typeof x.id === 'string'; }) : []; }
+    catch (e){ return []; }
+  }
+  function saveDrawn(a){ try { localStorage.setItem(G_KEY, JSON.stringify(a)); } catch (e){} }
+  function randInt(n){
+    try { var u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; }
+    catch (e){ return Math.floor(Math.random() * n); }
+  }
+  function isBossW(w){ return w.el.classList.contains('boss'); }
+  function gachaPool(){
+    var seen = {}; drawn.forEach(function(r){ seen[r.id] = 1; });
+    var out = []; walkers.forEach(function(w){ if (w.hk && !seen[w.hk]) out.push(w); });
+    return out;
+  }
+
+  function buildGlobe(pool){
+    globe.querySelectorAll('.g-sheep').forEach(function(e){ e.remove(); });
+    var n = pool.length; if (!n) return;
+    var gw = n <= 6 ? 26 : n <= 12 ? 21 : n <= 20 ? 17.5 : n <= 30 ? 15 : 13;
+    var spots = [];
+    for (var tries = 0; tries < 8; tries++){
+      spots = [];
+      var gh = gw * 0.78, sx = gw * 0.86, sy = gh * 0.8, R = 46;
+      for (var row = 0; row < 60; row++){
+        var y = 94 - gh - row * sy; if (y < 4) break;
+        var off = (row % 2) * sx / 2;
+        for (var x = 4 + off; x + gw <= 96; x += sx){
+          var inside = [[x, y], [x + gw, y], [x, y + gh], [x + gw, y + gh]].every(function(p){ return Math.hypot(p[0] - 50, p[1] - 50) <= R; });
+          if (inside) spots.push({ x: x, y: y });
+        }
+      }
+      if (spots.length >= n) break;
+      gw *= 0.9;
+    }
+    spots.sort(function(a, b){ return (b.y - a.y) || (Math.abs(a.x - 50 + gw / 2) - Math.abs(b.x - 50 + gw / 2)); });
+    var order = pool.slice();
+    for (var i = order.length - 1; i > 0; i--){ var j = randInt(i + 1); var t = order[i]; order[i] = order[j]; order[j] = t; }
+    order.forEach(function(w, k){
+      var s = spots[k] || { x: 50 - gw / 2, y: 40 };
+      var el = document.createElement('div');
+      el.className = 'g-sheep' + (w.rare ? ' rare-' + w.rare : '') + (isBossW(w) ? ' boss' : '');
+      el.dataset.hk = w.hk;
+      el.style.left = s.x + '%'; el.style.top = s.y + '%'; el.style.width = gw + '%';
+      var h = hash(w.hk);
+      el.style.setProperty('--d', ((h % 30) / 10) + 's');
+      el.style.setProperty('--r0', ((h % 21) - 10) + 'deg');
+      el.style.setProperty('--jx', ((h % 13) - 6) + 'px');
+      el.style.setProperty('--jy', (-4 - (h % 9)) + 'px');
+      el.style.setProperty('--jr', ((h % 31) - 15) + 'deg');
+      el.style.setProperty('--blink', (3.4 + (h % 7) * 0.4) + 's');
+      el.style.setProperty('--blink-delay', ((h % 40) / 10) + 's');
+      if (h % 2) el.classList.add('flip');
+      el.innerHTML = sheepSVG(w.wool, w.isWolf);
+      globe.appendChild(el);
+    });
+  }
+
+  function renderHistory(){
+    gList.replaceChildren();
+    drawn.forEach(function(r, i){
+      var li = document.createElement('li');
+      var b = document.createElement('b'); b.textContent = (i + 1) + '.';
+      li.appendChild(b); li.appendChild(document.createTextNode(' ' + (r.name || '리즘인')));
+      gList.appendChild(li);
+    });
+    gEmpty.hidden = drawn.length > 0;
+    gReset.hidden = drawn.length === 0;
+  }
+  function renderGacha(){
+    if (!viewGacha) return;
+    var pool = gachaPool();
+    gLeft.textContent = String(pool.length);
+    var key = pool.map(function(w){ return w.hk + (w.isWolf ? 'w' : '') + (isBossW(w) ? 'b' : ''); }).join('|');
+    if (!drawing && key !== globeKey){ globeKey = key; buildGlobe(pool); }
+    gDraw.disabled = drawing || pool.length === 0;
+    gDraw.textContent = pool.length ? '행운의 양 뽑기' : (walkers.size ? '모든 양을 뽑았어요' : '마당에 양이 없어요');
+    renderHistory();
+  }
+
+  function draw(){
+    if (drawing) return;
+    var pool = gachaPool(); if (!pool.length) return;
+    var w = pool[randInt(pool.length)];
+    var rec = { id: w.hk, name: w.nameShown || '리즘인', at: Date.now() };
+    drawn.push(rec); saveDrawn(drawn);
+    drawing = true; gDraw.disabled = true; gNote.textContent = '';
+    capsule.classList.remove('pop');
+    var slow = !reduceMotion;
+    machine.classList.add('shaking');
+    knobTurn += 360; knob.style.transform = 'rotate(' + knobTurn + 'deg)';
+    setTimeout(function(){
+      machine.classList.remove('shaking');
+      var sel = (window.CSS && CSS.escape) ? CSS.escape(w.hk) : w.hk;
+      var el = globe.querySelector('.g-sheep[data-hk="' + sel + '"]');
+      if (el) el.classList.add('leaving');
+      void capsule.offsetWidth; capsule.classList.add('pop');
+    }, slow ? 1500 : 30);
+    setTimeout(function(){
+      drawing = false;
+      showResult(w, rec);
+      globeKey = null; renderGacha();
+    }, slow ? 2200 : 80);
+  }
+
+  function showResult(w, rec){
+    gResult.classList.remove('rare-gold', 'rare-rainbow', 'boss');
+    if (w.rare) gResult.classList.add('rare-' + w.rare);
+    if (isBossW(w)) gResult.classList.add('boss');
+    gArt.innerHTML = sheepSVG(w.wool, w.isWolf);
+    gName.textContent = rec.name;
+    gMsg.textContent = w.btext.textContent || '';
+    gKicker.textContent = w.isWolf ? '앗, 늑대가 뽑혔어요!' : (w.rare === 'gold' ? '황금양 당첨!' : (w.rare === 'rainbow' ? '무지개양 당첨!' : '오늘의 행운 양!'));
+    if (typeof gResult.showModal === 'function') gResult.showModal(); else gResult.setAttribute('open', '');
+    confetti();
+  }
+  function closeResult(){
+    if (gResult.open){ if (typeof gResult.close === 'function') gResult.close(); else gResult.removeAttribute('open'); }
+  }
+  function confetti(){
+    if (reduceMotion) return;
+    var colors = ['#D7262F', '#F2C230', '#2F7D3A', '#74C0FC', '#FFA94D'];
+    for (var i = 0; i < 26; i++){
+      var c = document.createElement('i'); c.className = 'g-confetti';
+      c.style.left = (Math.random() * 100) + '%';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random() * 0.3) + 's';
+      c.style.setProperty('--cx', (Math.random() * 80 - 40) + 'px');
+      gResult.appendChild(c);
+      setTimeout(function(node){ return function(){ node.remove(); }; }(c), 1900);
+    }
+  }
+
+  gDraw.addEventListener('click', draw);
+  $('#g-r-close').addEventListener('click', closeResult);
+  $('#g-r-again').addEventListener('click', function(){ closeResult(); setTimeout(draw, 250); });
+  gResult.addEventListener('click', function(e){
+    if (e.target !== gResult) return;
+    var r = gResult.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeResult();
+  });
+  gReset.addEventListener('click', function(){
+    if (gReset.dataset.armed !== '1'){
+      gReset.dataset.armed = '1'; gReset.textContent = '한 번 더 누르면 뽑기 기록이 초기화돼요';
+      setTimeout(function(){ gReset.dataset.armed = ''; gReset.textContent = '처음부터 다시 뽑기'; }, 4000);
+      return;
+    }
+    gReset.dataset.armed = ''; gReset.textContent = '처음부터 다시 뽑기';
+    drawn = []; saveDrawn(drawn); globeKey = null;
+    capsule.classList.remove('pop');
+    renderGacha();
+    gNote.textContent = '뽑기 기록을 지웠어요. 모든 양이 다시 기계에 들어갔어요.';
+  });
+
+  /* ---------- 관리자: 양 모두 내보내기 ---------- */
+  function bindAdminClear(){
+    var btn = document.getElementById('admin-clear');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    var box = document.getElementById('admin-clear-box'), conf = document.getElementById('admin-clear-confirm');
+    var nEl = document.getElementById('admin-clear-n'), ok = document.getElementById('admin-clear-ok'), st = document.getElementById('admin-status');
+    function reset(){ box.hidden = false; conf.hidden = true; }
+    var link = document.getElementById('admin-link'); if (link) link.addEventListener('click', reset);
+    btn.addEventListener('click', function(){
+      if (!docs.length){ st.textContent = '목장에 내보낼 양이 없어요.'; return; }
+      nEl.textContent = String(docs.length);
+      box.hidden = true; conf.hidden = false; st.textContent = '';
+    });
+    document.getElementById('admin-clear-cancel').addEventListener('click', reset);
+    ok.addEventListener('click', async function(){
+      if (!isOwner || !db){ st.textContent = '관리자로 로그인해야 할 수 있어요.'; return; }
+      ok.disabled = true;
+      var ids = docs.map(function(d){ return d.id; }), done = 0, failed = 0;
+      st.textContent = '양을 내보내는 중… (0/' + ids.length + ')';
+      for (var i = 0; i < ids.length; i += 8){
+        var res = await Promise.allSettled(ids.slice(i, i + 8).map(function(id){ return db.collection('messages').doc(id).delete(); }));
+        res.forEach(function(r){ if (r.status === 'fulfilled') done++; else failed++; });
+        st.textContent = '양을 내보내는 중… (' + (done + failed) + '/' + ids.length + ')';
+      }
+      drawn = []; saveDrawn(drawn); globeKey = null;
+      st.textContent = failed ? ('양 ' + done + '마리를 내보냈어요. ' + failed + '마리는 실패했으니 다시 시도해 주세요.') : ('양 ' + done + '마리를 모두 내보냈어요.');
+      ok.disabled = false; reset();
+    });
+  }
+
   /* ---------- 시작 ---------- */
   async function init(){
     route();
@@ -789,6 +1144,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       if (can === false) lockCompose('저장 권한이 없어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
     }
     if (!myId && !readOnly) lockCompose('목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
+    bindAdminClear();
 
     loadTimer = setTimeout(function(){
       setStatus(loaded ? '최신 목장 소식이 아닐 수 있어요. 네트워크를 확인해 주세요.' : '목장 소식을 아직 불러오지 못했어요. 네트워크를 확인해 주세요.');
@@ -825,6 +1181,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   </div>
   <div id="admin-out" hidden>
     <p class="pop-q">관리자로 로그인되어 있어요. 모든 양을 눌러 내보낼 수 있어요.</p>
+    <div class="admin-clear-box" id="admin-clear-box">
+      <button type="button" class="btn" id="admin-clear">양 모두 내보내기</button>
+    </div>
+    <div id="admin-clear-confirm" hidden>
+      <p class="pop-q">목장의 양 <b id="admin-clear-n">0</b>마리를 모두 내보낼까요? 메시지와 하트도 함께 사라지고 되돌릴 수 없어요.</p>
+      <div class="pop-actions"><button type="button" class="btn" id="admin-clear-cancel">취소</button><button type="button" class="btn primary" id="admin-clear-ok">모두 내보내기</button></div>
+    </div>
     <div class="pop-actions"><button type="button" class="btn" id="admin-logout">로그아웃</button></div>
   </div>
   <p class="pop-status" id="admin-status" aria-live="polite"></p>

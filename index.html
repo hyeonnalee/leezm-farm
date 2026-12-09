@@ -364,12 +364,11 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 }
 .sheep-svg .crown{display:none}
 .boss .sheep-svg .crown{display:inline}
-.walker.boss{width:220px}
-.boss .body{width:190px}
+.boss .body{width:84px}
+.boss .who{background:#C99A12}
 .boss .who{font-weight:700}
 @media (max-width:560px){
-  .walker.boss{width:170px}
-  .boss .body{width:142px}
+  .boss .body{width:64px}
   .walker{width:124px}
   .body{width:calc(var(--w,90px) * .75)}
   .bubble{font-size:13px; padding:6px 10px}
@@ -621,7 +620,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function normName(nm){ return String(nm || '').replace(/\s+/g, '').replace(/[()（）]/g, '').replace(/님$/, ''); }
   function teamOf(nm){ return TEAMS[normName(nm)] || 0; }
   function isShepherd(nm){ return SHEPHERDS.indexOf(normName(nm)) >= 0; }
-  function charOf(w){ return w.isShep ? SHEPHERD_SVG : sheepSVG(w.wool, w.isWolf); }
+  var OWNER_SVG = '<svg class="sheep-svg owner-svg" viewBox="0 0 100 120" aria-hidden="true"><g class="leg leg-a"><path d="M43 88 L42 107" style="stroke:#1E5A2A;stroke-width:10;stroke-linecap:round;fill:none"/><ellipse cx="40" cy="111" rx="6.5" ry="3.4" style="fill:#5E4029;stroke:none"/></g><g class="leg leg-b"><path d="M57 88 L58 107" style="stroke:#1E5A2A;stroke-width:10;stroke-linecap:round;fill:none"/><ellipse cx="60" cy="111" rx="6.5" ry="3.4" style="fill:#5E4029;stroke:none"/></g><path d="M66 56 Q75 66 66 75" fill="none" stroke="#EDB892" stroke-width="7" stroke-linecap="round"/><path d="M34 51 Q50 45 66 51 L68 80 L32 80 Z" fill="#FFF6D8"/><path d="M66 51 Q73 55 72 63 L65 62 Z" fill="#FFF6D8"/><path d="M31 76 H69 L67 93 H33 Z" fill="#1E5A2A"/><rect x="40" y="59" width="20" height="19" rx="2" fill="#1E5A2A"/><path d="M41 51 L42 60 M59 51 L58 60" stroke="#1E5A2A" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="61" r="1.6" fill="#F2C230"/><circle cx="58" cy="61" r="1.6" fill="#F2C230"/><rect x="45" y="64" width="10" height="7" rx="2" fill="#174A22"/><path d="M44 49 L50 55 L56 49" fill="#FFF6D8" stroke="#E2D6B5" stroke-width="1.2"/><path d="M34 54 Q27 66 29 78" fill="none" stroke="#EDB892" stroke-width="7" stroke-linecap="round"/><path d="M34 51 Q27 55 28 63 L35 62 Z" fill="#FFF6D8"/><ellipse cx="25" cy="76" rx="6" ry="4" fill="#4E9A2F" transform="rotate(-30 25 76)"/><ellipse cx="32" cy="74" rx="5" ry="6" fill="#2F7D3A"/><ellipse cx="38" cy="77" rx="5.5" ry="3.6" fill="#4E9A2F" transform="rotate(25 38 77)"/><path d="M21 80 Q30 68 39 80" fill="none" stroke="#7A5236" stroke-width="2.4"/><path d="M18 80 H42 L39 94 H21 Z" fill="#E8B86A"/><path d="M19.5 85 H40.5 M20.5 90 H39.5" stroke="#B5835A" stroke-width="1.4"/><circle cx="50" cy="36" r="13" fill="#EDB892"/><g class="eye-open"><ellipse cx="45.5" cy="36" rx="1.7" ry="2.5" fill="#1F1F22"/><ellipse cx="54.5" cy="36" rx="1.7" ry="2.5" fill="#1F1F22"/></g><path class="eye-shut" d="M43.5 36 q2 1.6 4 0 M52.5 36 q2 1.6 4 0" fill="none" stroke="#1F1F22" stroke-width="1.6" stroke-linecap="round"/><path d="M45 42 q2.5 -2.2 5 0 q2.5 -2.2 5 0 q-2.5 2 -5 0.6 q-2.5 1.4 -5 -0.6 Z" fill="#5E4029"/><path d="M46.5 45 q3.5 2.6 7 0" fill="none" stroke="#1F1F22" stroke-width="1.4" stroke-linecap="round"/><path d="M37 26 Q38 12 50 12 Q62 12 63 26 Z" fill="#E8C27A"/><rect x="37" y="21" width="26" height="4" fill="#D7262F"/><ellipse cx="50" cy="26" rx="22" ry="5" fill="#E2B866"/><polygon points="44,13 45,6 48,9.5 50,4 52,9.5 55,6 56,13" fill="#F2C230" stroke="#C99A12" stroke-width=".8" stroke-linejoin="round"/></svg>';
+  function charOf(w){ return w.isOwnerC ? OWNER_SVG : (w.isShep ? SHEPHERD_SVG : sheepSVG(w.wool, w.isWolf)); }
   function isBoss(nm){ return /창훈/.test(nm || '') || /^사장(님)?$/.test(nm || ''); }
   var TOTAL = 38;
   $('#wolf-art').innerHTML = sheepSVG('#8E939C', true);
@@ -888,12 +888,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       w.nameShown = nm;
       var boss = isBoss(nm);
       var wolf = !!data.wolf && !boss;
-      var shep = isShepherd(nm) && !wolf;
-      if (w.isWolf !== wolf || w.isShep !== shep){
-        w.isWolf = wolf; w.isShep = shep;
+      var shep = isShepherd(nm) && !wolf && !boss;
+      if (w.isWolf !== wolf || w.isShep !== shep || w.isOwnerC !== boss){
+        w.isWolf = wolf; w.isShep = shep; w.isOwnerC = boss;
         w.body.innerHTML = charOf(w);
         w.el.classList.toggle('wolf', wolf); w.el.classList.toggle('shepherd', shep);
-        if (w.rare) w.el.classList.toggle('rare-' + w.rare, !shep);
+        if (w.rare) w.el.classList.toggle('rare-' + w.rare, !shep && !boss);
         measure(w);
       }
       w.hk = d.id + '_' + (data.createdAt || 0);

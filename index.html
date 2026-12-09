@@ -352,6 +352,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .g-stock .cnt b{color:#D7262F; font-size:15px}
 .g-stock li.out{opacity:.5}
 
+.shepherd .body{width:84px}
+.shepherd .who{background:var(--leaf)}
+.name-hint{margin:4px 0 0; font-size:13px; color:var(--muted)}
+.aw-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.ap-rows .tm.wolf{color:var(--red); font-weight:700}
+
 @media (prefers-reduced-motion:reduce){
   .sheep-svg,.sheep-svg .leg,.sheep-svg .eye-open,.sheep-svg .eye-shut,.march-track,.march-track .one svg,.body,.rare-gold .body::after,.g-sheep,.m-globe,.m-capsule,.g-r-art,.g-r-art .sheep-svg{animation:none !important}
   .m-capsule.pop{opacity:1; transform:none}
@@ -367,6 +373,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   .walker{width:124px}
   .body{width:calc(var(--w,90px) * .75)}
   .bubble{font-size:13px; padding:6px 10px}
+  .shepherd .body{width:64px}
   .farm{padding:14px 10px 16px}
 }
 </style>
@@ -402,7 +409,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="compose">
       <div>
         <label for="name">이름</label>
-        <input id="name" type="text" maxlength="12" autocomplete="off" placeholder="이름 또는 닉네임">
+        <input id="name" type="text" maxlength="12" autocomplete="off" placeholder="이름" aria-describedby="name-hint">
+        <p class="name-hint" id="name-hint">자리배치표에 적힌 이름 그대로 적어주세요. 김지민님은 김지민00, 김지민01처럼 적어주세요.</p>
       </div>
       <div>
         <label for="msg">메시지</label>
@@ -600,6 +608,20 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       '<g class="crown" transform="rotate(-14 27 24)"><polygon points="13,31 15,14 21,22 27,9 33,22 39,14 41,31" fill="#F2C230" stroke="#C99A12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="27" cy="26" r="2.6" fill="#D7262F"/><circle cx="19" cy="27" r="1.8" fill="#D7262F"/><circle cx="35" cy="27" r="1.8" fill="#D7262F"/></g>' +
     '</svg>';
   }
+  var SHEPHERD_SVG = '<svg class="sheep-svg shepherd-svg" viewBox="0 0 100 120" aria-hidden="true"><path d="M22 116 V36 q0 -16 -13 -16 q-11 0 -11 11" fill="none" stroke="#8A6446" stroke-width="4.5" stroke-linecap="round"/><path class="leg leg-a" d="M44 92 L42 114"/><path class="leg leg-b" d="M57 92 L59 114"/><path d="M33 58 Q50 49 67 58 L73 97 Q50 104 27 97 Z" fill="#D7262F"/><path d="M28 93 Q50 100 72 93 L73 97 Q50 104 27 97 Z" fill="#FFFFFF"/><path d="M37 64 Q28 70 24 72" fill="none" stroke="#D7262F" stroke-width="8" stroke-linecap="round"/><circle cx="23" cy="72" r="4.2" fill="#F5D5B8"/><path d="M37 55 Q50 62 63 55 L63 61 Q50 68 37 61 Z" fill="#2F7D3A"/><rect x="56" y="60" width="6" height="14" rx="2" fill="#2F7D3A"/><circle cx="50" cy="40" r="15" fill="#F5D5B8"/><path d="M35 30 Q50 6 65 30 Z" fill="#8A6446"/><ellipse cx="50" cy="30" rx="23" ry="5" fill="#7A5236"/><g class="eye-open"><ellipse cx="45" cy="41" rx="1.7" ry="2.5" fill="#1F1F22"/><ellipse cx="55" cy="41" rx="1.7" ry="2.5" fill="#1F1F22"/></g><path class="eye-shut" d="M43 41 q2 1.6 4 0 M53 41 q2 1.6 4 0" fill="none" stroke="#1F1F22" stroke-width="1.6" stroke-linecap="round"/><circle cx="41" cy="46" r="2.6" fill="#F4A3A3" fill-opacity=".7"/><circle cx="59" cy="46" r="2.6" fill="#F4A3A3" fill-opacity=".7"/><path d="M46 48 q4 3 8 0" fill="none" stroke="#1F1F22" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  var TEAMS = {
+    '강봉구': 1, '임유진': 1, '이근민': 1, '김수현': 1, '지영아': 1,
+    '허은정': 2, '김재영': 2, '김지민00': 2, '정해란': 2, '김승휘': 2,
+    '정현태': 3, '곽서영': 3, '박정진': 3, '김수아': 3, '박슬기': 3, '이준혁': 3,
+    '여승구': 4, '이정민': 4, '이해정': 4, '박준영': 4, '이창훈': 4, '한제니': 4,
+    '남세우': 5, '최인선': 5, '신소현': 5, '설민규': 5, '안지호': 5, '김지민01': 5,
+    '김대성': 6, '장해람': 6, '장인해': 6, '임정주': 6, '문수정': 6
+  };
+  var SHEPHERDS = ['이현나', '김정원', '임지승', '이은지'];
+  function normName(nm){ return String(nm || '').replace(/\s+/g, '').replace(/[()（）]/g, '').replace(/님$/, ''); }
+  function teamOf(nm){ return TEAMS[normName(nm)] || 0; }
+  function isShepherd(nm){ return SHEPHERDS.indexOf(normName(nm)) >= 0; }
+  function charOf(w){ return w.isShep ? SHEPHERD_SVG : sheepSVG(w.wool, w.isWolf); }
   function isBoss(nm){ return /창훈/.test(nm || '') || /^사장(님)?$/.test(nm || ''); }
   var TOTAL = 38;
   $('#wolf-art').innerHTML = sheepSVG('#8E939C', true);
@@ -673,7 +695,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var mine = docs.find(function(d){ return d.id === myId; });
     var createdAt = (mine && (mine.data() || {}).createdAt) || Date.now();
     var body = { author: myId, name: nameIn.value.trim().slice(0, 12), text: text.slice(0, 80), createdAt: createdAt, updatedAt: Date.now() };
-    body.wolf = mine ? !!(mine.data() || {}).wolf : decideWolf(body.name || meName);
+    body.wolf = mine ? !!(mine.data() || {}).wolf : false;
+    if (mine && (mine.data() || {}).wolfAt) body.wolfAt = (mine.data() || {}).wolfAt;
     sendBtn.disabled = true;
     setStatus('양을 목장으로 보내는 중…');
     try {
@@ -865,7 +888,14 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       w.nameShown = nm;
       var boss = isBoss(nm);
       var wolf = !!data.wolf && !boss;
-      if (w.isWolf !== wolf){ w.isWolf = wolf; w.body.innerHTML = sheepSVG(w.wool, wolf); w.el.classList.toggle('wolf', wolf); }
+      var shep = isShepherd(nm) && !wolf;
+      if (w.isWolf !== wolf || w.isShep !== shep){
+        w.isWolf = wolf; w.isShep = shep;
+        w.body.innerHTML = charOf(w);
+        w.el.classList.toggle('wolf', wolf); w.el.classList.toggle('shepherd', shep);
+        if (w.rare) w.el.classList.toggle('rare-' + w.rare, !shep);
+        measure(w);
+      }
       w.hk = d.id + '_' + (data.createdAt || 0);
       var hc = heartCount[w.hk] || 0, on = !!myHearts[w.hk];
       w.heart.textContent = hc ? '♥ ' + hc : '♥';
@@ -882,6 +912,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     toFarm.textContent = n ? '목장 구경하기 (양 ' + n + '마리)' : '목장 구경하기';
     emptyEl.hidden = n > 0;
     loaded = true;
+    renderAdminWolf();
+    checkMyWolf();
     if (gachaActive) renderGacha();
   }
 
@@ -1017,7 +1049,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function isBossW(w){ return w.el.classList.contains('boss'); }
   function gachaPool(){
     var seen = {}; drawn.forEach(function(r){ seen[r.id] = 1; });
-    var out = []; walkers.forEach(function(w){ if (w.hk && !seen[w.hk]) out.push(w); });
+    var out = []; walkers.forEach(function(w){ if (w.hk && !seen[w.hk] && !isBossW(w)) out.push(w); });
     return out;
   }
 
@@ -1058,7 +1090,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       el.style.setProperty('--blink', (3.4 + (h % 7) * 0.4) + 's');
       el.style.setProperty('--blink-delay', ((h % 40) / 10) + 's');
       if (h % 2) el.classList.add('flip');
-      el.innerHTML = sheepSVG(w.wool, w.isWolf);
+      el.innerHTML = charOf(w);
       globe.appendChild(el);
     });
   }
@@ -1130,7 +1162,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     gWinBox.hidden = true; gCloseBtn.textContent = '닫기';
     if (w.rare) gResult.classList.add('rare-' + w.rare);
     if (isBossW(w)) gResult.classList.add('boss');
-    gArt.innerHTML = sheepSVG(w.wool, w.isWolf);
+    gArt.innerHTML = charOf(w);
     gName.textContent = rec.name;
     gMsg.textContent = w.btext.textContent || '';
     gKicker.textContent = w.isWolf ? '앗, 늑대가 뽑혔어요!' : (w.rare === 'gold' ? '황금양 당첨!' : (w.rare === 'rainbow' ? '무지개양 당첨!' : '오늘의 행운 양!'));
@@ -1404,6 +1436,93 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     renderAdminPrize();
   }
 
+  /* ---------- 내 양이 늑대가 되었을 때 ---------- */
+  var wolfShownAt = 0;
+  function checkMyWolf(){
+    if (!myId) return;
+    var d = docs.find(function(x){ return x.id === myId; }); if (!d) return;
+    var x = d.data() || {}; if (!x.wolf || isBoss(x.name || '')) return;
+    var stamp = x.wolfAt || x.createdAt || 1;
+    if (wolfShownAt === stamp) return;
+    var key = 'leezm-wolf-seen-' + stamp, seen = false;
+    try { seen = !!localStorage.getItem(key); localStorage.setItem(key, '1'); } catch (e){}
+    wolfShownAt = stamp;
+    if (!seen) showWolf();
+  }
+
+  /* ---------- 관리자: 팀별 늑대 정하기 ---------- */
+  function docName(d){ var x = d.data() || {}; return typeof x.name === 'string' ? x.name.trim() : ''; }
+  function renderAdminWolf(){
+    var rows = document.getElementById('aw-rows'); if (!rows) return;
+    rows.replaceChildren();
+    var rosterCount = {}; Object.keys(TEAMS).forEach(function(k){ var t = TEAMS[k]; if (!isBoss(k)) rosterCount[t] = (rosterCount[t] || 0) + 1; });
+    var unmatched = [];
+    var byTeam = {};
+    docs.forEach(function(d){
+      var nm = docName(d), t = teamOf(nm);
+      if (t){ (byTeam[t] = byTeam[t] || []).push(d); }
+      else if (!isShepherd(nm) && !isBoss(nm)) unmatched.push(nm || '(이름 없음)');
+    });
+    for (var t = 1; t <= 6; t++){
+      var list = (byTeam[t] || []).filter(function(d){ return !isBoss(docName(d)); });
+      var wolf = list.find(function(d){ return !!(d.data() || {}).wolf; });
+      var li = document.createElement('li');
+      var no = document.createElement('span'); no.className = 'no'; no.textContent = t + '팀';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = '들어온 양 ' + list.length + '/' + (rosterCount[t] || 0);
+      var tm = document.createElement('span'); tm.className = 'tm' + (wolf ? ' wolf' : '');
+      tm.textContent = wolf ? '늑대 · ' + docName(wolf) : '늑대 없음';
+      li.append(no, nm, tm); rows.appendChild(li);
+    }
+    var um = document.getElementById('aw-unmatched');
+    um.textContent = unmatched.length ? ('팀을 못 찾은 이름: ' + unmatched.join(', ')) : '';
+  }
+  async function setWolves(assign){
+    if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
+    var picks = {};
+    if (assign){
+      var byTeam = {};
+      docs.forEach(function(d){ var nm = docName(d), t = teamOf(nm); if (t && !isBoss(nm)) (byTeam[t] = byTeam[t] || []).push(d.id); });
+      Object.keys(byTeam).forEach(function(t){ var ids = byTeam[t]; picks[ids[randInt(ids.length)]] = true; });
+    }
+    var now = Date.now(), jobs = [];
+    docs.forEach(function(d){
+      var cur = !!(d.data() || {}).wolf, next = !!picks[d.id];
+      if (cur !== next) jobs.push(next ? { wolf: true, wolfAt: now } : { wolf: false });
+      else jobs.push(null);
+    });
+    var failed = 0;
+    for (var i = 0; i < docs.length; i++){
+      if (!jobs[i]) continue;
+      try { await db.collection('messages').doc(docs[i].id).update(jobs[i]); } catch (e){ failed++; }
+    }
+    busyStatus(failed ? ('일부 양을 바꾸지 못했어요(' + failed + '마리). 다시 눌러주세요.') : (assign ? '팀마다 늑대 1명을 정했어요.' : '늑대를 모두 해제했어요.'));
+  }
+  function bindAdminWolf(){
+    var btn = document.getElementById('aw-assign');
+    if (!btn || btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', function(){
+      if (btn.dataset.armed !== '1'){
+        btn.dataset.armed = '1'; btn.textContent = '한 번 더 누르면 늑대를 새로 정해요';
+        setTimeout(function(){ btn.dataset.armed = ''; btn.textContent = '팀별 늑대 랜덤으로 정하기'; }, 4000);
+        return;
+      }
+      btn.dataset.armed = ''; btn.textContent = '팀별 늑대 랜덤으로 정하기';
+      setWolves(true);
+    });
+    var clr = document.getElementById('aw-clear');
+    clr.addEventListener('click', function(){
+      if (clr.dataset.armed !== '1'){
+        clr.dataset.armed = '1'; clr.textContent = '한 번 더 누르면 해제돼요';
+        setTimeout(function(){ clr.dataset.armed = ''; clr.textContent = '늑대 모두 해제'; }, 4000);
+        return;
+      }
+      clr.dataset.armed = ''; clr.textContent = '늑대 모두 해제';
+      setWolves(false);
+    });
+    renderAdminWolf();
+  }
+
   /* ---------- 관리자: 양 모두 내보내기 ---------- */
   function bindAdminClear(){
     var btn = document.getElementById('admin-clear');
@@ -1462,6 +1581,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!myId && !readOnly) lockCompose('목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
     bindAdminClear();
     bindAdminPrize();
+    bindAdminWolf();
 
     loadTimer = setTimeout(function(){
       setStatus(loaded ? '최신 목장 소식이 아닐 수 있어요. 네트워크를 확인해 주세요.' : '목장 소식을 아직 불러오지 못했어요. 네트워크를 확인해 주세요.');
@@ -1529,6 +1649,16 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <p class="ap-empty" id="ap-draws-empty">아직 뽑힌 상품이 없어요.</p>
       <ul class="ap-rows" id="ap-draws"></ul>
       <button type="button" class="g-reset" id="ap-reset" hidden>상품 뽑기 처음부터 다시</button>
+    </section>
+    <section class="ap-sec">
+      <h3 class="ap-h">늑대 정하기</h3>
+      <p class="ap-hint">팀마다 목장에 들어온 양 중 1명을 랜덤으로 늑대로 정해요. 사장님과 운영진은 제외돼요.</p>
+      <ul class="ap-rows" id="aw-rows"></ul>
+      <p class="ap-sum" id="aw-unmatched"></p>
+      <div class="aw-actions">
+        <button type="button" class="btn primary" id="aw-assign">팀별 늑대 랜덤으로 정하기</button>
+        <button type="button" class="btn" id="aw-clear">늑대 모두 해제</button>
+      </div>
     </section>
     <h3 class="ap-h">양 관리</h3>
     <div class="admin-clear-box" id="admin-clear-box">

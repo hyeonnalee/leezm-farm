@@ -336,6 +336,22 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .ap-x:focus-visible{outline:2px solid var(--red)}
 .ap-sum{font-size:13px; color:var(--muted); margin:6px 0 0}
 
+.g-r-winner{margin:0 0 18px; text-align:left}
+.g-r-winner label{display:block; font-size:13px; color:var(--muted); margin:0 0 4px}
+.pop .g-r-winner input{width:100%; margin:0; text-align:center; font-size:18px}
+.g-plist{width:min(92vw,880px); margin:26px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px 28px; align-items:start}
+.g-plist h2{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:22px; margin:0 0 10px}
+.g-wins,.g-stock{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px}
+.g-wins li,.g-stock li{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.9); color:#1F1F22; border-radius:12px; padding:8px 12px; font-size:15px}
+.g-wins .no{color:#6B6B72; width:22px; flex:none; font-size:13px}
+.g-wins .pz{flex:1; min-width:0; font-weight:700; overflow-wrap:anywhere}
+.g-wins .who{margin:0; flex:none; max-width:45%}
+.g-wins .who.none{background:#E4E4E8; color:#6B6B72}
+.g-stock .nm{flex:1; min-width:0; overflow-wrap:anywhere}
+.g-stock .cnt{font-size:13px; color:#6B6B72; flex:none}
+.g-stock .cnt b{color:#D7262F; font-size:15px}
+.g-stock li.out{opacity:.5}
+
 @media (prefers-reduced-motion:reduce){
   .sheep-svg,.sheep-svg .leg,.sheep-svg .eye-open,.sheep-svg .eye-shut,.march-track,.march-track .one svg,.body,.rare-gold .body::after,.g-sheep,.m-globe,.m-capsule,.g-r-art,.g-r-art .sheep-svg{animation:none !important}
   .m-capsule.pop{opacity:1; transform:none}
@@ -478,6 +494,18 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <ol class="g-list" id="g-list"></ol>
       <button type="button" class="g-reset" id="g-reset" hidden>처음부터 다시 뽑기</button>
     </section>
+    <section class="g-plist" id="g-plist" hidden>
+      <div>
+        <h2>당첨 기록</h2>
+        <p class="g-empty" id="g-wins-empty">아직 뽑힌 상품이 없어요.</p>
+        <ol class="g-wins" id="g-wins"></ol>
+      </div>
+      <div>
+        <h2>남은 상품</h2>
+        <p class="g-empty" id="g-stock-empty">준비된 상품이 없어요.</p>
+        <ul class="g-stock" id="g-stock"></ul>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -487,6 +515,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <p class="who g-r-name" id="g-r-name"></p>
   <p class="pop-msg g-r-msg" id="g-r-msg"></p>
   <p class="g-r-prize" id="g-r-prize" hidden></p>
+  <div class="g-r-winner" id="g-r-winner" hidden>
+    <label for="g-r-winner-in">당첨자 이름</label>
+    <input id="g-r-winner-in" type="text" maxlength="12" autocomplete="off" placeholder="이름을 적어주세요">
+  </div>
   <div class="pop-actions" style="justify-content:center">
     <button type="button" class="btn" id="g-r-close">닫기</button>
     <button type="button" class="btn primary" id="g-r-again">한 번 더 뽑기</button>
@@ -1052,7 +1084,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     gTitle.textContent = prize ? '행운의 상품 뽑기' : '행운의 양 뽑기';
     gLead.textContent = prize ? '캡슐 하나가 나오면 상품이 정해져요. 뽑힌 상품은 수량이 하나씩 줄어요.' : '마당에 있는 양 중 한 마리가 뽑혀요. 한 번 뽑힌 양은 다시 나오지 않아요.';
     gLeftLabel.textContent = prize ? '남은 상품' : '남은 양'; gLeftUnit.textContent = prize ? '개' : '마리';
-    gHistory.hidden = prize;
+    gHistory.hidden = prize; gPlist.hidden = !prize;
     if (gLastMode !== gMode){
       gLastMode = gMode; globeKey = null; capsule.classList.remove('pop');
       gNote.textContent = prize ? '캡슐 안에 어떤 상품이 들었는지는 열어봐야 알아요!' : '뽑기 기록은 이 기기에만 저장돼요.';
@@ -1095,6 +1127,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function showResult(w, rec){
     gResult.classList.remove('rare-gold', 'rare-rainbow', 'boss', 'is-prize');
     gPrize.hidden = true; gName.hidden = false; gMsg.hidden = false;
+    gWinBox.hidden = true; gCloseBtn.textContent = '닫기';
     if (w.rare) gResult.classList.add('rare-' + w.rare);
     if (isBossW(w)) gResult.classList.add('boss');
     gArt.innerHTML = sheepSVG(w.wool, w.isWolf);
@@ -1146,12 +1179,45 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   var gMode = 'sheep', gLastMode = null, prizes = [], prizeDraws = [], apArmed = null;
   var tabSheep = $('#tab-sheep'), tabPrize = $('#tab-prize'), gKick = $('#g-kicker'), gTitle = $('#g-title'), gLead = $('#g-lead');
   var gLeftLabel = $('#g-left-label'), gLeftUnit = $('#g-left-unit'), gHistory = $('#g-history'), gPrize = $('#g-r-prize');
+  var gPlist = $('#g-plist'), gWinBox = $('#g-r-winner'), gWinIn = $('#g-r-winner-in'), gCloseBtn = $('#g-r-close'), lastDrawId = null;
   var GIFT_SVG = '<svg class="gift-svg" viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="44" width="44" height="36" rx="5" fill="#2F7D3A"/><rect x="33" y="36" width="54" height="12" rx="3" fill="#2F7D3A"/><rect x="56" y="36" width="8" height="44" fill="#F2C230"/><path d="M60 36 C50 20 37 28 48 36 Z M60 36 C70 20 83 28 72 36 Z" fill="#F2C230"/><path d="M14 72 A46 46 0 0 0 106 72 Z" fill="#FFFFFF"/><path d="M14 72 H106" stroke="#E7E1D8" stroke-width="3"/><g transform="rotate(-30 18 30)"><path d="M18 30 A34 34 0 0 1 86 30 Z" fill="#D7262F"/><path d="M18 30 H86" stroke="#B01E27" stroke-width="3"/></g></svg>';
   var CAPS = [['#D7262F', '#FFFFFF'], ['url(#c-dots)', ''], ['#F5ECD7', ''], ['url(#c-stripe)', ''], ['#2F7D3A', '#FFFFFF'], ['#D7262F', ''], ['#F2C230', '#FFFFFF'], ['#F5ECD7', '#D7262F'], ['#2F7D3A', '']];
   function capsuleSVG(fill, band){
     return '<svg class="cap-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="' + fill + '"/>' +
       (band ? '<path d="M1 20 A19 19 0 0 0 39 20 Z" fill="' + band + '"/>' : '') +
       '<ellipse cx="13" cy="12" rx="5" ry="3" fill="#FFFFFF" fill-opacity=".55" transform="rotate(-30 13 12)"/><rect x="16" y="0" width="8" height="5" rx="1.5" fill="#E2B33C"/></svg>';
+  }
+  function saveWinner(){
+    if (!gResult.classList.contains('is-prize')) return;
+    var name = gWinIn.value.trim().slice(0, 12), id = lastDrawId;
+    lastDrawId = null; gWinIn.value = '';
+    if (!name || !id || !db) return;
+    db.collection('prizeDraws').doc(id).update({ winner: name }).catch(function(){
+      gNote.textContent = '당첨자 이름을 저장하지 못했어요. 관리자 화면에서 확인해 주세요.';
+    });
+  }
+  gResult.addEventListener('close', saveWinner);
+  gWinIn.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); closeResult(); } });
+  function renderPrizeLists(){
+    var wins = $('#g-wins'), stock = $('#g-stock');
+    wins.replaceChildren(); stock.replaceChildren();
+    $('#g-wins-empty').hidden = prizeDraws.length > 0;
+    prizeDraws.forEach(function(r, i){
+      var li = document.createElement('li');
+      var no = document.createElement('span'); no.className = 'no'; no.textContent = String(prizeDraws.length - i);
+      var pz = document.createElement('span'); pz.className = 'pz'; pz.textContent = r.name;
+      var who = document.createElement('span'); who.className = 'who' + (r.winner ? '' : ' none'); who.textContent = r.winner || '이름 없음';
+      li.append(no, pz, who); wins.appendChild(li);
+    });
+    $('#g-stock-empty').hidden = prizes.length > 0;
+    prizes.forEach(function(p){
+      var li = document.createElement('li'); if (!p.left) li.className = 'out';
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name;
+      var cnt = document.createElement('span'); cnt.className = 'cnt';
+      if (p.left){ var b = document.createElement('b'); b.textContent = String(p.left); cnt.append('남은 ', b, '/' + p.total); }
+      else cnt.textContent = '소진';
+      li.append(nm, cnt); stock.appendChild(li);
+    });
   }
   function prizeLeftTotal(){ return prizes.reduce(function(s, p){ return s + Math.max(0, p.left || 0); }, 0); }
   function buildCapGlobe(){
@@ -1199,6 +1265,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!drawing && key !== globeKey){ globeKey = key; buildCapGlobe(); }
     gDraw.disabled = drawing || left === 0;
     gDraw.textContent = left ? '상품 뽑기' : (prizes.length ? '상품이 모두 나갔어요' : '준비된 상품이 없어요');
+    renderPrizeLists();
   }
   async function drawPrize(){
     if (drawing) return;
@@ -1210,7 +1277,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     drawing = true; gDraw.disabled = true; gNote.textContent = '';
     try {
       await db.collection('prizes').doc(p.id).update({ left: Math.max(0, p.left - 1), updatedAt: Date.now() });
-      db.collection('prizeDraws').doc().set({ prizeId: p.id, name: p.name, at: Date.now() }).catch(function(){});
+      var dref = db.collection('prizeDraws').doc();
+      lastDrawId = dref.id || null;
+      dref.set({ prizeId: p.id, name: p.name, winner: '', at: Date.now() }).catch(function(){});
     } catch (e){
       drawing = false; gNote.textContent = '상품을 뽑지 못했어요. 잠시 뒤 다시 눌러주세요.'; renderGacha(); return;
     }
@@ -1234,6 +1303,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     gKicker.textContent = '상품 당첨!';
     gPrize.textContent = name; gPrize.hidden = false;
     gName.hidden = true; gMsg.hidden = true;
+    gWinBox.hidden = false; gWinIn.value = ''; gCloseBtn.textContent = '이름 저장';
+    setTimeout(function(){ try { gWinIn.focus(); } catch (e){} }, 80);
     if (typeof gResult.showModal === 'function') gResult.showModal(); else gResult.setAttribute('open', '');
     confetti();
   }
@@ -1272,7 +1343,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     prizeDraws.slice(0, 60).forEach(function(r, i){
       var li = document.createElement('li');
       var no = document.createElement('span'); no.className = 'no'; no.textContent = String(prizeDraws.length - i);
-      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name + (r.winner ? ' · ' + r.winner : '');
       var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = hhmm(r.at);
       li.append(no, nm, tm); dl.appendChild(li);
     });
@@ -1421,13 +1492,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       if (gachaActive) renderGacha();
       renderAdminPrize();
     }, function(){});
-    if (isOwner){
-      db.collection('prizeDraws').onSnapshot(function(snap){
-        prizeDraws = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, name: String(x.name || '상품'), at: x.at || 0 }; })
-          .sort(function(a, b){ return b.at - a.at; });
-        renderAdminPrize();
-      }, function(){});
-    }
+    db.collection('prizeDraws').onSnapshot(function(snap){
+      prizeDraws = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, name: String(x.name || '상품'), winner: String(x.winner || ''), at: x.at || 0 }; })
+        .sort(function(a, b){ return b.at - a.at; });
+      if (gachaActive) renderGacha();
+      renderAdminPrize();
+    }, function(){});
   }
   window.__startFarm = init;
 })();
@@ -1552,7 +1622,7 @@ async function boot(){
       return {
         doc(id){
           const r = id ? doc(fs, path, id) : doc(collection(fs, path));
-          return { set: (d) => wrap(setDoc(r, d)), update: (d) => wrap(updateDoc(r, d)), delete: () => wrap(deleteDoc(r)) };
+          return { id: r.id, set: (d) => wrap(setDoc(r, d)), update: (d) => wrap(updateDoc(r, d)), delete: () => wrap(deleteDoc(r)) };
         },
         onSnapshot(cb, onErr){
           return onSnapshot(collection(fs, path), (s) => cb({

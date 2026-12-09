@@ -302,6 +302,40 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 @keyframes conf{to{transform:translate(var(--cx,0px),460px) rotate(540deg); opacity:0}}
 .admin-clear-box{margin:0 0 16px}
 
+.g-tabs{position:relative; z-index:3; display:flex; gap:4px; background:#FFFFFF; border-radius:999px; padding:4px; margin:14px 0 0}
+.g-tabs a{padding:6px 18px; border-radius:999px; font-size:15px; font-weight:700; color:var(--red); text-decoration:none}
+.g-tabs a.on{background:var(--red); color:#FFFFFF}
+.g-tabs a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+.cap-svg{display:block; width:100%; height:auto}
+.g-r-prize{margin:4px 0 20px; font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:32px; line-height:1.25; color:var(--ink); overflow-wrap:anywhere}
+.gift-svg{display:block; width:100%; height:auto; overflow:visible}
+.g-result.is-prize .g-r-art{overflow:visible}
+#admin-pop{width:min(94vw,420px); max-height:88vh; overflow:auto}
+.ap-sec{margin:0 0 18px}
+.ap-h{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:18px; margin:4px 0 8px}
+.ap-n{font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:13px; color:var(--muted)}
+.ap-add{display:flex; gap:6px; align-items:stretch}
+.pop .ap-add input{flex:1; min-width:0; margin:0}
+.ap-step{display:inline-flex; align-items:center; background:var(--input); border-radius:10px; flex:none}
+.ap-step button{appearance:none; background:none; border:0; width:28px; height:34px; font:inherit; font-size:17px; color:var(--red); cursor:pointer; border-radius:8px}
+.ap-step button:focus-visible{outline:2px solid var(--red)}
+.ap-step b{min-width:22px; text-align:center; font-size:15px}
+.ap-addbtn{appearance:none; border:0; background:var(--red); color:#FFFFFF; border-radius:10px; padding:0 14px; font:inherit; font-weight:700; cursor:pointer; flex:none}
+.ap-addbtn:disabled{opacity:.5}
+.ap-hint{font-size:12.5px; color:var(--muted); margin:6px 0 10px}
+.ap-empty{font-size:13.5px; color:var(--muted); margin:6px 0}
+.ap-rows{list-style:none; padding:0; margin:0 0 6px}
+.ap-rows li{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--input); font-size:14.5px}
+.ap-rows li:first-child{border-top:1px solid var(--input)}
+.ap-rows .nm{flex:1; min-width:0; overflow-wrap:anywhere}
+.ap-rows .left{font-size:12.5px; color:var(--muted); min-width:44px; text-align:right}
+.ap-rows .no{color:var(--muted); width:24px; flex:none}
+.ap-rows .tm{font-size:12.5px; color:var(--muted)}
+.ap-x{appearance:none; background:none; border:0; color:var(--muted); font:inherit; font-size:15px; cursor:pointer; padding:2px 6px; border-radius:8px; flex:none}
+.ap-x.armed{color:var(--red); font-size:13px; font-weight:700}
+.ap-x:focus-visible{outline:2px solid var(--red)}
+.ap-sum{font-size:13px; color:var(--muted); margin:6px 0 0}
+
 @media (prefers-reduced-motion:reduce){
   .sheep-svg,.sheep-svg .leg,.sheep-svg .eye-open,.sheep-svg .eye-shut,.march-track,.march-track .one svg,.body,.rare-gold .body::after,.g-sheep,.m-globe,.m-capsule,.g-r-art,.g-r-art .sheep-svg{animation:none !important}
   .m-capsule.pop{opacity:1; transform:none}
@@ -333,6 +367,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <pattern id="w-check" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#D7262F"/><rect x="2" y="2" width="4" height="4" fill="#A81E26"/><rect x="8" y="8" width="3" height="3" fill="#A81E26"/></pattern>
     <linearGradient id="w-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5C842"/></linearGradient>
     <linearGradient id="w-rainbow" x1="0" y1="12" x2="0" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF8787"/><stop offset=".17" stop-color="#FF8787"/><stop offset=".17" stop-color="#FFC078"/><stop offset=".34" stop-color="#FFC078"/><stop offset=".34" stop-color="#FFE066"/><stop offset=".5" stop-color="#FFE066"/><stop offset=".5" stop-color="#8CE99A"/><stop offset=".67" stop-color="#8CE99A"/><stop offset=".67" stop-color="#74C0FC"/><stop offset=".84" stop-color="#74C0FC"/><stop offset=".84" stop-color="#B197FC"/><stop offset="1" stop-color="#B197FC"/></linearGradient>
+    <pattern id="c-dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#2F7D3A"/><circle cx="4" cy="4" r="1.4" fill="#F5ECD7"/></pattern>
+    <pattern id="c-stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><rect width="8" height="8" fill="#FFFFFF"/><rect width="8" height="4" fill="#D7262F"/></pattern>
   </defs>
 </svg>
 
@@ -410,12 +446,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="g-fence"></div>
     <div class="gacha-bar">
       <a href="#farm">목장으로 돌아가기</a>
-      <p class="g-count">남은 양 <b id="g-left">0</b>마리</p>
+      <p class="g-count"><span id="g-left-label">남은 양</span> <b id="g-left">0</b><span id="g-left-unit">마리</span></p>
     </div>
+    <nav class="g-tabs" aria-label="뽑기 종류"><a href="#gacha" id="tab-sheep">양 뽑기</a><a href="#gacha-prize" id="tab-prize">상품 뽑기</a></nav>
     <header class="gacha-head">
-      <p class="kicker">꽝 없이 100% 양 당첨!</p>
-      <h1>행운의 양 뽑기</h1>
-      <p class="lead">마당에 있는 양 중 한 마리가 뽑혀요. 한 번 뽑힌 양은 다시 나오지 않아요.</p>
+      <p class="kicker" id="g-kicker">꽝 없이 100% 양 당첨!</p>
+      <h1 id="g-title">행운의 양 뽑기</h1>
+      <p class="lead" id="g-lead">마당에 있는 양 중 한 마리가 뽑혀요. 한 번 뽑힌 양은 다시 나오지 않아요.</p>
     </header>
     <div class="machine" id="machine">
       <div class="m-cap"></div>
@@ -435,7 +472,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <div class="g-yard">
     <button type="button" class="g-draw" id="g-draw">행운의 양 뽑기</button>
     <p class="g-note" id="g-note" aria-live="polite">뽑기 기록은 이 기기에만 저장돼요.</p>
-    <section class="g-history" aria-labelledby="g-history-title">
+    <section class="g-history" id="g-history" aria-labelledby="g-history-title">
       <h2 id="g-history-title">뽑힌 양</h2>
       <p class="g-empty" id="g-empty">아직 뽑힌 양이 없어요.</p>
       <ol class="g-list" id="g-list"></ol>
@@ -449,6 +486,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <div class="g-r-art" id="g-r-art" aria-hidden="true"></div>
   <p class="who g-r-name" id="g-r-name"></p>
   <p class="pop-msg g-r-msg" id="g-r-msg"></p>
+  <p class="g-r-prize" id="g-r-prize" hidden></p>
   <div class="pop-actions" style="justify-content:center">
     <button type="button" class="btn" id="g-r-close">닫기</button>
     <button type="button" class="btn primary" id="g-r-again">한 번 더 뽑기</button>
@@ -550,7 +588,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 화면 전환 ---------- */
   function route(){
-    var h = location.hash, farm = h === '#farm', gacha = h === '#gacha';
+    var h = location.hash, farm = h === '#farm', gacha = h === '#gacha' || h === '#gacha-prize';
+    gMode = h === '#gacha-prize' ? 'prize' : 'sheep';
     viewWrite.hidden = farm || gacha; viewFarm.hidden = !farm; viewGacha.hidden = !gacha;
     farmActive = farm; gachaActive = gacha;
     window.scrollTo(0, 0);
@@ -1005,6 +1044,20 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   function renderGacha(){
     if (!viewGacha) return;
+    var prize = gMode === 'prize';
+    tabSheep.classList.toggle('on', !prize); tabPrize.classList.toggle('on', prize);
+    if (prize){ tabPrize.setAttribute('aria-current', 'page'); tabSheep.removeAttribute('aria-current'); }
+    else { tabSheep.setAttribute('aria-current', 'page'); tabPrize.removeAttribute('aria-current'); }
+    gKick.textContent = prize ? '오늘의 선물은 무엇일까?' : '꽝 없이 100% 양 당첨!';
+    gTitle.textContent = prize ? '행운의 상품 뽑기' : '행운의 양 뽑기';
+    gLead.textContent = prize ? '캡슐 하나가 나오면 상품이 정해져요. 뽑힌 상품은 수량이 하나씩 줄어요.' : '마당에 있는 양 중 한 마리가 뽑혀요. 한 번 뽑힌 양은 다시 나오지 않아요.';
+    gLeftLabel.textContent = prize ? '남은 상품' : '남은 양'; gLeftUnit.textContent = prize ? '개' : '마리';
+    gHistory.hidden = prize;
+    if (gLastMode !== gMode){
+      gLastMode = gMode; globeKey = null; capsule.classList.remove('pop');
+      gNote.textContent = prize ? '캡슐 안에 어떤 상품이 들었는지는 열어봐야 알아요!' : '뽑기 기록은 이 기기에만 저장돼요.';
+    }
+    if (prize){ renderPrizeGacha(); return; }
     var pool = gachaPool();
     gLeft.textContent = String(pool.length);
     var key = pool.map(function(w){ return w.hk + (w.isWolf ? 'w' : '') + (isBossW(w) ? 'b' : ''); }).join('|');
@@ -1040,7 +1093,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
 
   function showResult(w, rec){
-    gResult.classList.remove('rare-gold', 'rare-rainbow', 'boss');
+    gResult.classList.remove('rare-gold', 'rare-rainbow', 'boss', 'is-prize');
+    gPrize.hidden = true; gName.hidden = false; gMsg.hidden = false;
     if (w.rare) gResult.classList.add('rare-' + w.rare);
     if (isBossW(w)) gResult.classList.add('boss');
     gArt.innerHTML = sheepSVG(w.wool, w.isWolf);
@@ -1067,9 +1121,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     }
   }
 
-  gDraw.addEventListener('click', draw);
+  gDraw.addEventListener('click', function(){ if (gMode === 'prize') drawPrize(); else draw(); });
   $('#g-r-close').addEventListener('click', closeResult);
-  $('#g-r-again').addEventListener('click', function(){ closeResult(); setTimeout(draw, 250); });
+  $('#g-r-again').addEventListener('click', function(){ closeResult(); setTimeout(gMode === 'prize' ? drawPrize : draw, 250); });
   gResult.addEventListener('click', function(e){
     if (e.target !== gResult) return;
     var r = gResult.getBoundingClientRect();
@@ -1087,6 +1141,197 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     renderGacha();
     gNote.textContent = '뽑기 기록을 지웠어요. 모든 양이 다시 기계에 들어갔어요.';
   });
+
+  /* ---------- 상품 뽑기 ---------- */
+  var gMode = 'sheep', gLastMode = null, prizes = [], prizeDraws = [], apArmed = null;
+  var tabSheep = $('#tab-sheep'), tabPrize = $('#tab-prize'), gKick = $('#g-kicker'), gTitle = $('#g-title'), gLead = $('#g-lead');
+  var gLeftLabel = $('#g-left-label'), gLeftUnit = $('#g-left-unit'), gHistory = $('#g-history'), gPrize = $('#g-r-prize');
+  var GIFT_SVG = '<svg class="gift-svg" viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="44" width="44" height="36" rx="5" fill="#2F7D3A"/><rect x="33" y="36" width="54" height="12" rx="3" fill="#2F7D3A"/><rect x="56" y="36" width="8" height="44" fill="#F2C230"/><path d="M60 36 C50 20 37 28 48 36 Z M60 36 C70 20 83 28 72 36 Z" fill="#F2C230"/><path d="M14 72 A46 46 0 0 0 106 72 Z" fill="#FFFFFF"/><path d="M14 72 H106" stroke="#E7E1D8" stroke-width="3"/><g transform="rotate(-30 18 30)"><path d="M18 30 A34 34 0 0 1 86 30 Z" fill="#D7262F"/><path d="M18 30 H86" stroke="#B01E27" stroke-width="3"/></g></svg>';
+  var CAPS = [['#D7262F', '#FFFFFF'], ['url(#c-dots)', ''], ['#F5ECD7', ''], ['url(#c-stripe)', ''], ['#2F7D3A', '#FFFFFF'], ['#D7262F', ''], ['#F2C230', '#FFFFFF'], ['#F5ECD7', '#D7262F'], ['#2F7D3A', '']];
+  function capsuleSVG(fill, band){
+    return '<svg class="cap-svg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="' + fill + '"/>' +
+      (band ? '<path d="M1 20 A19 19 0 0 0 39 20 Z" fill="' + band + '"/>' : '') +
+      '<ellipse cx="13" cy="12" rx="5" ry="3" fill="#FFFFFF" fill-opacity=".55" transform="rotate(-30 13 12)"/><rect x="16" y="0" width="8" height="5" rx="1.5" fill="#E2B33C"/></svg>';
+  }
+  function prizeLeftTotal(){ return prizes.reduce(function(s, p){ return s + Math.max(0, p.left || 0); }, 0); }
+  function buildCapGlobe(){
+    globe.querySelectorAll('.g-sheep').forEach(function(e){ e.remove(); });
+    var items = [];
+    prizes.forEach(function(p){ for (var i = 0; i < Math.max(0, p.left || 0); i++) items.push({ pid: p.id, key: p.id + '#' + i }); });
+    for (var i = items.length - 1; i > 0; i--){ var j = randInt(i + 1); var t = items[i]; items[i] = items[j]; items[j] = t; }
+    items = items.slice(0, 40);
+    var n = items.length; if (!n) return;
+    var gw = n <= 8 ? 22 : n <= 16 ? 17 : n <= 28 ? 14 : 12;
+    var spots = [];
+    for (var tries = 0; tries < 8; tries++){
+      spots = [];
+      var sx = gw * 0.92, sy = gw * 0.82, R = 46;
+      for (var row = 0; row < 60; row++){
+        var y = 94 - gw - row * sy; if (y < 4) break;
+        var off = (row % 2) * sx / 2;
+        for (var x = 4 + off; x + gw <= 96; x += sx){
+          if (Math.hypot(x + gw / 2 - 50, y + gw / 2 - 50) + gw / 2 <= R) spots.push({ x: x, y: y });
+        }
+      }
+      if (spots.length >= n) break;
+      gw *= 0.9;
+    }
+    spots.sort(function(a, b){ return (b.y - a.y) || (Math.abs(a.x - 50 + gw / 2) - Math.abs(b.x - 50 + gw / 2)); });
+    items.forEach(function(it, k){
+      var s = spots[k] || { x: 50 - gw / 2, y: 40 };
+      var h = hash(it.key), c = CAPS[h % CAPS.length];
+      var el = document.createElement('div');
+      el.className = 'g-sheep g-cap'; el.dataset.pid = it.pid;
+      el.style.left = s.x + '%'; el.style.top = s.y + '%'; el.style.width = gw + '%';
+      el.style.setProperty('--d', ((h % 30) / 10) + 's');
+      el.style.setProperty('--r0', ((h % 41) - 20) + 'deg');
+      el.style.setProperty('--jx', ((h % 13) - 6) + 'px');
+      el.style.setProperty('--jy', (-4 - (h % 9)) + 'px');
+      el.style.setProperty('--jr', ((h % 61) - 30) + 'deg');
+      el.innerHTML = capsuleSVG(c[0], c[1]);
+      globe.appendChild(el);
+    });
+  }
+  function renderPrizeGacha(){
+    var left = prizeLeftTotal();
+    gLeft.textContent = String(left);
+    var key = 'P:' + prizes.map(function(p){ return p.id + ':' + p.left; }).join('|');
+    if (!drawing && key !== globeKey){ globeKey = key; buildCapGlobe(); }
+    gDraw.disabled = drawing || left === 0;
+    gDraw.textContent = left ? '상품 뽑기' : (prizes.length ? '상품이 모두 나갔어요' : '준비된 상품이 없어요');
+  }
+  async function drawPrize(){
+    if (drawing) return;
+    if (!isOwner || !db){ gNote.textContent = '상품 뽑기는 운영진 화면에서 할 수 있어요.'; return; }
+    var total = prizeLeftTotal(); if (!total) return;
+    var r = randInt(total), p = null;
+    for (var i = 0; i < prizes.length; i++){ var l = Math.max(0, prizes[i].left || 0); if (r < l){ p = prizes[i]; break; } r -= l; }
+    if (!p) return;
+    drawing = true; gDraw.disabled = true; gNote.textContent = '';
+    try {
+      await db.collection('prizes').doc(p.id).update({ left: Math.max(0, p.left - 1), updatedAt: Date.now() });
+      db.collection('prizeDraws').doc().set({ prizeId: p.id, name: p.name, at: Date.now() }).catch(function(){});
+    } catch (e){
+      drawing = false; gNote.textContent = '상품을 뽑지 못했어요. 잠시 뒤 다시 눌러주세요.'; renderGacha(); return;
+    }
+    capsule.classList.remove('pop');
+    var slow = !reduceMotion;
+    machine.classList.add('shaking');
+    knobTurn += 360; knob.style.transform = 'rotate(' + knobTurn + 'deg)';
+    setTimeout(function(){
+      machine.classList.remove('shaking');
+      var sel = (window.CSS && CSS.escape) ? CSS.escape(p.id) : p.id;
+      var el = globe.querySelector('.g-cap[data-pid="' + sel + '"]') || globe.querySelector('.g-cap');
+      if (el) el.classList.add('leaving');
+      void capsule.offsetWidth; capsule.classList.add('pop');
+    }, slow ? 1500 : 30);
+    setTimeout(function(){ drawing = false; showPrizeResult(p.name); globeKey = null; renderGacha(); }, slow ? 2200 : 80);
+  }
+  function showPrizeResult(name){
+    gResult.classList.remove('rare-gold', 'rare-rainbow', 'boss');
+    gResult.classList.add('is-prize');
+    gArt.innerHTML = GIFT_SVG;
+    gKicker.textContent = '상품 당첨!';
+    gPrize.textContent = name; gPrize.hidden = false;
+    gName.hidden = true; gMsg.hidden = true;
+    if (typeof gResult.showModal === 'function') gResult.showModal(); else gResult.setAttribute('open', '');
+    confetti();
+  }
+
+  /* ---------- 관리자: 상품 관리 ---------- */
+  function busyStatus(t){ var st = document.getElementById('admin-status'); if (st) st.textContent = t; }
+  function hhmm(ts){ var d = new Date(ts || 0); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function renderAdminPrize(){
+    var rows = document.getElementById('ap-rows'); if (!rows) return;
+    rows.replaceChildren();
+    document.getElementById('ap-empty').hidden = prizes.length > 0;
+    prizes.forEach(function(p){
+      var li = document.createElement('li');
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = p.name;
+      var step = document.createElement('span'); step.className = 'ap-step';
+      var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', p.name + ' 개수 줄이기');
+      var cnt = document.createElement('b'); cnt.textContent = String(p.total);
+      var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', p.name + ' 개수 늘리기');
+      step.append(minus, cnt, plus);
+      var left = document.createElement('span'); left.className = 'left'; left.textContent = p.left ? '남은 ' + p.left : '소진';
+      var x = document.createElement('button'); x.type = 'button';
+      x.className = 'ap-x' + (apArmed === p.id ? ' armed' : ''); x.textContent = apArmed === p.id ? '삭제할까요?' : '×';
+      x.setAttribute('aria-label', p.name + ' 삭제');
+      minus.addEventListener('click', function(){ changeTotal(p, -1); });
+      plus.addEventListener('click', function(){ changeTotal(p, 1); });
+      x.addEventListener('click', function(){ removePrize(p); });
+      li.append(nm, step, left, x);
+      rows.appendChild(li);
+    });
+    var total = prizes.reduce(function(s, p){ return s + p.total; }, 0);
+    document.getElementById('ap-sum').textContent = prizes.length ? ('상품 ' + prizes.length + '종 · 총 ' + total + '개 중 ' + prizeLeftTotal() + '개 남음') : '';
+    var dl = document.getElementById('ap-draws'); dl.replaceChildren();
+    document.getElementById('ap-draws-n').textContent = prizeDraws.length ? prizeDraws.length + '건' : '';
+    document.getElementById('ap-draws-empty').hidden = prizeDraws.length > 0;
+    document.getElementById('ap-reset').hidden = prizeDraws.length === 0 && prizes.every(function(p){ return p.left === p.total; });
+    prizeDraws.slice(0, 60).forEach(function(r, i){
+      var li = document.createElement('li');
+      var no = document.createElement('span'); no.className = 'no'; no.textContent = String(prizeDraws.length - i);
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.name;
+      var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = hhmm(r.at);
+      li.append(no, nm, tm); dl.appendChild(li);
+    });
+  }
+  async function changeTotal(p, d){
+    if (!isOwner || !db) return;
+    var nt = Math.min(99, Math.max(1, p.total + d)); if (nt === p.total) return;
+    var nl = Math.max(0, p.left + (nt - p.total));
+    try { await db.collection('prizes').doc(p.id).update({ total: nt, left: nl, updatedAt: Date.now() }); }
+    catch (e){ busyStatus('개수를 바꾸지 못했어요. 다시 시도해 주세요.'); }
+  }
+  async function removePrize(p){
+    if (apArmed !== p.id){
+      apArmed = p.id; renderAdminPrize();
+      setTimeout(function(){ if (apArmed === p.id){ apArmed = null; renderAdminPrize(); } }, 4000);
+      return;
+    }
+    apArmed = null;
+    try { await db.collection('prizes').doc(p.id).delete(); }
+    catch (e){ busyStatus('상품을 지우지 못했어요. 다시 시도해 주세요.'); renderAdminPrize(); }
+  }
+  function bindAdminPrize(){
+    var add = document.getElementById('ap-add');
+    if (!add || add.dataset.bound) return;
+    add.dataset.bound = '1';
+    var nmIn = document.getElementById('ap-name'), cntEl = document.getElementById('ap-count'), n = 1;
+    function setN(val){ n = Math.min(99, Math.max(1, val)); cntEl.textContent = String(n); }
+    document.getElementById('ap-minus').addEventListener('click', function(){ setN(n - 1); });
+    document.getElementById('ap-plus').addEventListener('click', function(){ setN(n + 1); });
+    async function submit(){
+      var name = nmIn.value.trim().slice(0, 30);
+      if (!name){ busyStatus('상품 이름을 입력해 주세요.'); nmIn.focus(); return; }
+      if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
+      add.disabled = true;
+      try {
+        await db.collection('prizes').doc().set({ name: name, total: n, left: n, createdAt: Date.now() });
+        busyStatus(name + ' ' + n + '개를 추가했어요.');
+        nmIn.value = ''; setN(1);
+      } catch (e){ busyStatus('상품을 추가하지 못했어요. 다시 시도해 주세요.'); }
+      finally { add.disabled = false; }
+    }
+    add.addEventListener('click', submit);
+    nmIn.addEventListener('keydown', function(e){ if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); submit(); } });
+    var reset = document.getElementById('ap-reset');
+    reset.addEventListener('click', async function(){
+      if (reset.dataset.armed !== '1'){
+        reset.dataset.armed = '1'; reset.textContent = '한 번 더 누르면 수량이 처음으로 돌아가고 당첨 기록이 지워져요';
+        setTimeout(function(){ reset.dataset.armed = ''; reset.textContent = '상품 뽑기 처음부터 다시'; }, 4000);
+        return;
+      }
+      reset.dataset.armed = ''; reset.textContent = '상품 뽑기 처음부터 다시';
+      try {
+        await Promise.all(prizes.map(function(p){ return db.collection('prizes').doc(p.id).update({ left: p.total, updatedAt: Date.now() }); }));
+        await Promise.all(prizeDraws.map(function(r){ return db.collection('prizeDraws').doc(r.id).delete(); }));
+        busyStatus('상품 수량을 처음으로 돌리고 당첨 기록을 지웠어요.');
+      } catch (e){ busyStatus('초기화하지 못했어요. 다시 시도해 주세요.'); }
+    });
+    renderAdminPrize();
+  }
 
   /* ---------- 관리자: 양 모두 내보내기 ---------- */
   function bindAdminClear(){
@@ -1145,6 +1390,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     }
     if (!myId && !readOnly) lockCompose('목장에 연결하지 못했어요. 페이지를 새로고침해 주세요.');
     bindAdminClear();
+    bindAdminPrize();
 
     loadTimer = setTimeout(function(){
       setStatus(loaded ? '최신 목장 소식이 아닐 수 있어요. 네트워크를 확인해 주세요.' : '목장 소식을 아직 불러오지 못했어요. 네트워크를 확인해 주세요.');
@@ -1167,6 +1413,21 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       recountHearts();
       render();
     }, function(){});
+    db.collection('prizes').onSnapshot(function(snap){
+      prizes = snap.docs.map(function(d){
+        var x = d.data() || {};
+        return { id: d.id, name: String(x.name || '상품'), total: Math.max(0, x.total | 0), left: Math.max(0, x.left | 0), createdAt: x.createdAt || 0 };
+      }).sort(function(a, b){ return a.createdAt - b.createdAt; });
+      if (gachaActive) renderGacha();
+      renderAdminPrize();
+    }, function(){});
+    if (isOwner){
+      db.collection('prizeDraws').onSnapshot(function(snap){
+        prizeDraws = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, name: String(x.name || '상품'), at: x.at || 0 }; })
+          .sort(function(a, b){ return b.at - a.at; });
+        renderAdminPrize();
+      }, function(){});
+    }
   }
   window.__startFarm = init;
 })();
@@ -1181,6 +1442,25 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   </div>
   <div id="admin-out" hidden>
     <p class="pop-q">관리자로 로그인되어 있어요. 모든 양을 눌러 내보낼 수 있어요.</p>
+    <section class="ap-sec" id="admin-prize">
+      <h3 class="ap-h">상품 관리</h3>
+      <div class="ap-add">
+        <input id="ap-name" type="text" maxlength="30" placeholder="상품 이름" autocomplete="off" aria-label="상품 이름">
+        <span class="ap-step"><button type="button" id="ap-minus" aria-label="개수 줄이기">−</button><b id="ap-count">1</b><button type="button" id="ap-plus" aria-label="개수 늘리기">+</button></span>
+        <button type="button" class="ap-addbtn" id="ap-add">추가</button>
+      </div>
+      <p class="ap-hint">개수만큼 캡슐이 기계에 들어가요.</p>
+      <p class="ap-empty" id="ap-empty">아직 등록한 상품이 없어요.</p>
+      <ul class="ap-rows" id="ap-rows"></ul>
+      <p class="ap-sum" id="ap-sum"></p>
+    </section>
+    <section class="ap-sec">
+      <h3 class="ap-h">당첨 기록 <span class="ap-n" id="ap-draws-n"></span></h3>
+      <p class="ap-empty" id="ap-draws-empty">아직 뽑힌 상품이 없어요.</p>
+      <ul class="ap-rows" id="ap-draws"></ul>
+      <button type="button" class="g-reset" id="ap-reset" hidden>상품 뽑기 처음부터 다시</button>
+    </section>
+    <h3 class="ap-h">양 관리</h3>
     <div class="admin-clear-box" id="admin-clear-box">
       <button type="button" class="btn" id="admin-clear">양 모두 내보내기</button>
     </div>
@@ -1271,7 +1551,7 @@ async function boot(){
     collection(path){
       return {
         doc(id){
-          const r = doc(fs, path, id);
+          const r = id ? doc(fs, path, id) : doc(collection(fs, path));
           return { set: (d) => wrap(setDoc(r, d)), update: (d) => wrap(updateDoc(r, d)), delete: () => wrap(deleteDoc(r)) };
         },
         onSnapshot(cb, onErr){

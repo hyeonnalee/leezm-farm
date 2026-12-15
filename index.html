@@ -6,7 +6,7 @@
 <title>리즘 목장에 한마디</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#FFFFFF; --ink:#1F1F22; --muted:#6B6B72; --red:#D7262F; --on-red:#FFFFFF;
@@ -41,11 +41,11 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   font-size:17px; line-height:1.7; word-break:keep-all;
 }
 [hidden]{display:none !important}
-h1{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; line-height:1.12}
+h1{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; line-height:1.12}
 a{color:inherit}
 
 /* 양 공통 */
@@ -103,7 +103,7 @@ a{color:inherit}
 .farm-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; max-width:1400px; margin:0 auto 14px}
 .farm-bar h1{font-size:clamp(28px,5vw,44px); margin:0; color:var(--red)}
 .farm-bar .count{margin:0; color:var(--muted)}
-.farm-bar .count b{color:var(--red); font-family:"Black Han Sans",sans-serif; font-weight:400; font-size:1.3em}
+.farm-bar .count b{color:var(--red); font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:1.3em}
 .farm-bar a{color:var(--red); text-underline-offset:4px}
 .bar-links{display:flex; gap:16px; align-items:center}
 .admin-link{appearance:none; background:none; border:0; padding:0; font:inherit; font-size:14px; color:var(--muted); cursor:pointer; text-decoration:underline; text-underline-offset:4px}
@@ -287,7 +287,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .g-draw:disabled{opacity:.5; cursor:default; transform:none}
 .g-note{min-height:1.5em; margin:10px 0 0; font-size:14px; text-align:center}
 .g-history{width:min(92vw,720px); margin:26px 0 0}
-.g-history h2{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:22px; margin:0 0 10px}
+.g-history h2{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:22px; margin:0 0 10px}
 .g-list{list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px}
 .g-list li{background:var(--red); color:#FFFFFF; border-radius:999px; padding:2px 12px; font-size:14px}
 .g-list li b{font-weight:400; opacity:.75}
@@ -296,7 +296,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .g-reset:focus-visible{outline:2px solid var(--red)}
 
 .g-result{text-align:center; width:min(92vw,360px); overflow:hidden}
-.g-r-kicker{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:26px; color:var(--red); margin:4px 0 10px}
+.g-r-kicker{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:26px; color:var(--red); margin:4px 0 10px}
 .g-r-art{width:170px; aspect-ratio:1; margin:0 auto 10px; border-radius:50%; background:var(--sky); padding:30px 18px; display:flex; align-items:center; justify-content:center}
 .g-r-art .sheep-svg{transform:scaleX(-1); animation:hop .5s ease-in-out infinite}
 .g-result.rare-gold .g-r-art{filter:drop-shadow(0 0 10px rgba(242,194,48,.9))}
@@ -312,13 +312,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .g-tabs a.on{background:var(--red); color:#FFFFFF}
 .g-tabs a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 .cap-svg{display:block; width:100%; height:auto}
-.g-r-prize{margin:4px 0 20px; font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:32px; line-height:1.25; color:var(--ink); overflow-wrap:anywhere}
+.g-r-prize{margin:4px 0 20px; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:32px; line-height:1.25; color:var(--ink); overflow-wrap:anywhere}
 .gift-svg{display:block; width:100%; height:auto; overflow:visible}
 .g-result.is-prize .g-r-art{overflow:visible}
 #admin-pop{width:min(94vw,420px); max-height:88vh; overflow:auto}
 .ap-sec{margin:0 0 18px}
-.ap-h{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:18px; margin:4px 0 8px}
-.ap-n{font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:13px; color:var(--muted)}
+.ap-h{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:18px; margin:4px 0 8px}
+.ap-n{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:13px; color:var(--muted)}
 .ap-add{display:flex; gap:6px; align-items:stretch}
 .pop .ap-add input{flex:1; min-width:0; margin:0}
 .ap-step{display:inline-flex; align-items:center; background:var(--input); border-radius:10px; flex:none}
@@ -345,7 +345,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .g-r-winner label{display:block; font-size:13px; color:var(--muted); margin:0 0 4px}
 .pop .g-r-winner input{width:100%; margin:0; text-align:center; font-size:18px}
 .g-plist{width:min(92vw,880px); margin:26px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px 28px; align-items:start}
-.g-plist h2{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:400; font-size:22px; margin:0 0 10px}
+.g-plist h2{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:22px; margin:0 0 10px}
 .g-wins,.g-stock{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px}
 .g-wins li,.g-stock li{display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.9); color:#1F1F22; border-radius:12px; padding:8px 12px; font-size:15px}
 .g-wins .no{color:#6B6B72; width:22px; flex:none; font-size:13px}
@@ -408,12 +408,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .a-board li.shown{background:#FFFFFF; color:#1F1F22; border:2px solid #FFFFFF}
 .a-board li.just{animation:slotPop .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes slotPop{from{transform:scale(.6); opacity:0}}
-.a-rank{flex:none; min-width:58px; text-align:center; font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:21px; border-radius:999px; padding:2px 10px; background:rgba(255,255,255,.22)}
+.a-rank{flex:none; min-width:58px; text-align:center; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:21px; border-radius:999px; padding:2px 10px; background:rgba(255,255,255,.22)}
 .a-board li.shown .a-rank{background:var(--red); color:#FFFFFF}
 .a-board li.shown.r1 .a-rank{background:#F2C230; color:#1F1F22}
 .a-board li.shown.r2 .a-rank{background:#C9CDD4; color:#1F1F22}
 .a-board li.shown.r3 .a-rank{background:#D9A066; color:#1F1F22}
-.a-name{font-family:"Black Han Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:clamp(22px,3.4vw,34px); line-height:1.2; overflow-wrap:anywhere}
+.a-name{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:clamp(22px,3.4vw,34px); line-height:1.2; overflow-wrap:anywhere}
 .a-board li:not(.shown) .a-name{opacity:.6}
 .a-reset{appearance:none; background:none; border:0; color:#FFFFFF; font:inherit; font-size:14px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; margin-top:24px; opacity:.85}
 .a-reset:focus-visible{outline:2px solid #FFFFFF}
@@ -588,7 +588,6 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 <main class="award" id="view-award" hidden>
   <div class="award-bar"><a href="#farm">목장으로 돌아가기</a></div>
   <header class="award-head">
-    <p class="kicker">목장주가 직접 발표해요</p>
     <h1>2026 리즘 시상식</h1>
   </header>
   <div class="a-tabs" role="tablist" aria-label="시상 종류">
@@ -1693,10 +1692,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 시상식 ---------- */
   var viewAward = $('#view-award'), awardActive = false, awardTab = 'personal', awardBusy = false;
-  var awards = { personal: ['', '', '', ''], team: ['', '', '', '', '', ''] };
-  var A_RANKS = { personal: [1, 2, 3, 3], team: [1, 2, 3, 4, 5, 6] };
+  var awards = { personal: ['', '', ''], team: ['', '', '', '', '', ''] };
+  var A_RANKS = { personal: [1, 2, 3], team: [1, 2, 3, 4, 5, 6] };
   var A_PRIZES = {
-    personal: ['다이슨 헤어드라이어', '풀리오 종아리 마사지기', 'JBL GO 5 블루투스 스피커', 'JBL GO 5 블루투스 스피커'],
+    personal: ['다이슨 헤어드라이어', '풀리오 종아리 마사지기', 'JBL GO 5 블루투스 스피커'],
     team: ['네스프레소 버츄오 팝', '1등급 한우 구이', '골드 엑스트라 버진 피쿠알 올리브오일', '룩트 플레이버 버터 2종', '러쉬 샴푸바', '댄케이크 싱글서브 버터쿠키 18입']
   };
   var A_KEY = 'leezm-award-v1', awardShown = loadAwardShown();
@@ -1765,8 +1764,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!filled) aHint.textContent = '관리자 화면에서 시상 명단을 먼저 넣어주세요.';
     else if (awardBusy) aHint.textContent = '두구두구두구…';
     else if (shown >= n) aHint.textContent = '모든 수상자를 발표했어요. 축하합니다!';
-    else if (shown === 0) aHint.textContent = '선물상자를 누르면 ' + n + '등부터 발표해요.';
-    else aHint.textContent = '다음은 ' + (n - shown) + '등! 선물상자를 눌러주세요.';
+    else if (shown === 0) aHint.textContent = 'Click!';
+    else aHint.textContent = 'Click!';
   }
   var actx = null, noiseBuf = null;
   function audioCtx(){
@@ -1868,7 +1867,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   });
   function readAwardInputs(kind, n){
     var out = [];
-    for (var i = 0; i < n; i++){ var el = document.getElementById('aa-' + kind + '-' + i); out.push(el ? el.value.trim().slice(0, 20) : ''); }
+    for (var i = 0; i < n; i++){ var el = document.getElementById('aa-' + kind + '-' + i); out.push(el ? el.value.trim().slice(0, 40) : ''); }
     return out;
   }
   function fillAwardInputs(){
@@ -1885,17 +1884,17 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       for (var i = 0; i < n; i++){
         var id = 'aa-' + kind + '-' + i;
         var lb = document.createElement('label'); lb.htmlFor = id; lb.textContent = (A_RANKS[kind][i] || (i + 1)) + '등';
-        var inp = document.createElement('input'); inp.type = 'text'; inp.id = id; inp.maxLength = 20; inp.autocomplete = 'off'; inp.placeholder = ph;
+        var inp = document.createElement('input'); inp.type = 'text'; inp.id = id; inp.maxLength = 40; inp.autocomplete = 'off'; inp.placeholder = ph;
         box.append(lb, inp);
       }
     }
-    build(document.getElementById('aa-personal'), 'personal', 4, '이름');
+    build(document.getElementById('aa-personal'), 'personal', 3, '이름 (여러 명은 쉼표로)');
     build(document.getElementById('aa-team'), 'team', 6, '예: 3팀');
     save.addEventListener('click', async function(){
       if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
       save.disabled = true;
       try {
-        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 4), team: readAwardInputs('team', 6), updatedAt: Date.now() });
+        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 3), team: readAwardInputs('team', 6), updatedAt: Date.now() });
         busyStatus('시상 명단을 저장했어요.');
       } catch (e){ busyStatus('명단을 저장하지 못했어요. 다시 시도해 주세요.'); }
       finally { save.disabled = false; }
@@ -1972,7 +1971,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       db.collection('awards').onSnapshot(function(snap){
         var d = snap.docs.find(function(x){ return x.id === 'main'; }), x = d ? (d.data() || {}) : {};
         function arr(a, n){ var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(a) && typeof a[i] === 'string' ? a[i] : ''); return out; }
-        awards = { personal: arr(x.personal, 4), team: arr(x.team, 6) };
+        awards = { personal: arr(x.personal, 3), team: arr(x.team, 6) };
         fillAwardInputs();
         if (awardActive) renderAward();
       }, function(){});

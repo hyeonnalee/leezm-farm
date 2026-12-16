@@ -364,13 +364,63 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .aw-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
 .ap-rows .tm.wolf{color:var(--red); font-weight:700}
 
-.yard-gift{position:absolute; left:50%; top:60%; transform:translate(-50%,-50%); width:clamp(220px,min(44vw,60vh),560px); z-index:1; display:block; appearance:none; background:none; border:0; padding:0; font:inherit; color:inherit; cursor:default; -webkit-tap-highlight-color:transparent}
+.yard-gift{position:absolute; left:50%; top:62%; transform:translate(-50%,-50%); width:clamp(120px,min(17vw,26vh),210px); z-index:1; display:block; appearance:none; background:none; border:0; padding:0; font:inherit; color:inherit; cursor:default; -webkit-tap-highlight-color:transparent}
 .yard-gift svg{display:block; width:100%; height:auto; overflow:visible}
 .yard-gift:focus{outline:none}
 .yard-gift .xl{animation:xlTw 1.8s ease-in-out infinite}
 @keyframes xlTw{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.yard-gift .xl,.stars .tw{animation:none}}
 .g-tabs[hidden]{display:none}
+.yard-wheel{position:absolute; left:80%; bottom:5%; width:clamp(90px,10vw,140px); z-index:1; appearance:none; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.yard-wheel svg{display:block; width:100%; height:auto; overflow:visible}
+.yard-wheel:focus{outline:none}
+.roulette{position:relative; overflow:hidden; min-height:100vh; min-height:100dvh; background:#1B2B57; color:#FFFFFF; padding:18px 20px 40px}
+.r-stars{position:absolute; left:0; top:0; width:100%; height:70%; pointer-events:none}
+.r-ground{position:absolute; left:0; right:0; bottom:0; height:20%; background:var(--field); pointer-events:none}
+.r-ground::before{content:""; position:absolute; left:0; right:0; top:-26px; height:30px; background:linear-gradient(var(--wood),var(--wood)) 0 7px/100% 5px no-repeat, linear-gradient(var(--wood),var(--wood)) 0 18px/100% 5px no-repeat, repeating-linear-gradient(90deg, var(--wood) 0 6px, transparent 6px 64px)}
+.r-bar,.r-head,.r-stage{position:relative; z-index:1}
+.r-bar{max-width:1200px; margin:0 auto}
+.r-bar a{color:#FFFFFF; text-underline-offset:4px}
+.r-head{text-align:center; margin:6px 0 12px}
+.r-head h1{margin:0; font-size:clamp(40px,7vw,64px); color:#FFFFFF}
+.r-head p{margin:6px 0 0; opacity:.85}
+.r-stage{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:28px; align-items:start}
+.r-left{display:flex; flex-direction:column; align-items:center}
+.r-wheel{width:min(92vw,600px,70vh)}
+.r-wheel svg{display:block; width:100%; height:auto; overflow:visible}
+.r-spin{appearance:none; border:0; border-radius:999px; background:var(--red); color:#FFFFFF; font:inherit; font-weight:800; font-size:22px; padding:14px 48px; margin-top:16px; cursor:pointer}
+.r-spin:disabled{opacity:.6; cursor:default}
+.r-spin:focus-visible{outline:3px solid #FFFFFF; outline-offset:3px}
+.r-note{margin:14px 0 0; opacity:.85}
+.r-card{background:#FFFFFF; color:#1F1F22; border-radius:22px; padding:22px 22px 14px; max-height:72vh; overflow:auto}
+.r-card h2{margin:0 0 4px; font-size:22px}
+.r-sum{margin:0 0 12px; color:#6B6B72; font-size:14px}
+.r-sum b{color:#D7262F}
+.r-list{list-style:none; margin:0; padding:0; columns:2; column-gap:18px}
+.r-list li{display:flex; align-items:center; gap:6px; font-size:14px; padding:3px 0; break-inside:avoid}
+.r-list .dot{width:10px; height:10px; border-radius:3px; flex:none; border:1px solid #E2E2E6}
+.r-list .nm{flex:1; min-width:0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.r-list .tk{color:#D7262F; font-weight:800}
+.r-list .pc{color:#9A9AA2; font-size:12px; min-width:38px; text-align:right}
+@media (max-width:820px){ .r-stage{grid-template-columns:1fr} }
+.r-pop{width:min(92vw,420px); text-align:center}
+.r-pop[open]{animation:slotPop .5s cubic-bezier(.3,1.6,.5,1)}
+.r-pop-k{display:inline-block; margin:0 0 10px; padding:3px 18px; border-radius:999px; background:#F2C230; color:#1F1F22; font-weight:800; font-size:20px}
+.r-pop-art{width:min(70vw,240px); margin:0 auto}
+.r-pop-art svg{display:block; width:100%; height:auto}
+.r-pop-prize{margin:10px 0 2px; font-size:17px; font-weight:700; color:var(--muted)}
+.r-pop-prize:empty{display:none}
+.r-pop-name{margin:0 0 18px; font-weight:800; font-size:clamp(30px,8vw,44px); line-height:1.2; color:var(--ink); overflow-wrap:anywhere}
+.r-pop .pop-actions{justify-content:center}
+.rt-prize{display:flex; gap:8px; align-items:center; margin:0 0 10px}
+.rt-prize input{flex:1; min-width:0; margin:0}
+.rt-rows{list-style:none; margin:0 0 10px; padding:0; max-height:320px; overflow:auto; border-top:1px solid #EEEEF0}
+.rt-rows li{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:6px 2px; border-bottom:1px solid #EEEEF0; font-size:15px}
+.rt-rows .nm{font-weight:700}
+.rt-ctl{display:flex; align-items:center; gap:10px}
+.rt-ctl b{min-width:38px; text-align:center; color:var(--red)}
+.rt-ctl button{appearance:none; border:0; width:32px; height:32px; border-radius:50%; background:var(--input); color:var(--ink); font:inherit; font-size:18px; font-weight:800; line-height:1; cursor:pointer}
+.rt-ctl button:disabled{opacity:.35; cursor:default}
 .bgm-btn{position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); z-index:60; width:46px; height:46px; border-radius:50%; border:0; padding:0; background:var(--red); color:#FFFFFF; display:grid; place-items:center; cursor:pointer}
 .bgm-btn svg{width:22px; height:22px}
 .bgm-btn .slash{display:none}
@@ -553,6 +603,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <button type="button" class="yard-gift" id="yard-gift" aria-label="시상식 선물상자">
       <span class="yg-tip" hidden>목장주님이 시상식에서 열어요!</span>
     </button>
+    <button type="button" class="yard-wheel" id="yard-wheel" aria-label="양 룰렛 보러 가기"></button>
   </div>
 </main>
 
@@ -631,6 +682,29 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   </div>
   <button type="button" class="a-reset" id="a-reset" hidden>처음부터 다시 발표</button>
 </main>
+
+<main class="roulette" id="view-roulette" hidden>
+  <svg class="r-stars" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FFFFFF" id="r-stars"></g><circle cx="1180" cy="70" r="26" fill="#FFF1BF"/><circle cx="1193" cy="61" r="23" fill="#1B2B57"/></svg>
+  <div class="r-ground" aria-hidden="true"></div>
+  <div class="r-bar"><a href="#farm">목장으로 돌아가기</a></div>
+  <header class="r-head"><h1>양 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p></header>
+  <div class="r-stage">
+    <div class="r-left">
+      <div class="r-wheel" id="r-wheel"></div>
+      <button type="button" class="r-spin" id="r-spin">룰렛 돌리기</button>
+      <p class="r-note" id="r-note" hidden>룰렛은 관리자 화면에서 돌릴 수 있어요.</p>
+    </div>
+    <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">응모 현황</h2><p class="r-sum" id="r-sum"></p><ul class="r-list" id="r-list"></ul></section>
+  </div>
+</main>
+
+<dialog class="pop r-pop" id="r-pop" aria-labelledby="r-pop-name">
+  <p class="r-pop-k">당첨!</p>
+  <div class="r-pop-art" id="r-pop-art"></div>
+  <p class="r-pop-prize" id="r-pop-prize"></p>
+  <p class="r-pop-name" id="r-pop-name"></p>
+  <div class="pop-actions"><button type="button" class="btn primary" id="r-pop-ok">확인</button></div>
+</dialog>
 
 <dialog class="pop a-pop" id="a-pop" aria-labelledby="a-pop-name">
   <p class="a-pop-rank" id="a-pop-rank"></p>
@@ -768,9 +842,11 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function route(){
     var h = location.hash, farm = h === '#farm', gacha = h === '#gacha' || h === '#gacha-prize';
     gMode = 'prize';
-    var award = h === '#award';
-    viewWrite.hidden = farm || gacha || award; viewFarm.hidden = !farm; viewGacha.hidden = !gacha; viewAward.hidden = !award;
-    farmActive = farm; gachaActive = gacha; awardActive = award;
+    var award = h === '#award', roulette = h === '#roulette';
+    viewWrite.hidden = farm || gacha || award || roulette; viewFarm.hidden = !farm; viewGacha.hidden = !gacha; viewAward.hidden = !award;
+    if (viewRoulette) viewRoulette.hidden = !roulette;
+    farmActive = farm; gachaActive = gacha; awardActive = award; rouletteActive = roulette;
+    if (roulette) renderRoulette();
     if (award) renderAward();
     window.scrollTo(0, 0);
     if (farm){ measureAll(); startLoop(); } else { stopLoop(); }
@@ -921,35 +997,35 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var minY = Math.min(maxY, Math.max(0, fh * 0.30 + 35 - w.h));
     return { maxX: Math.max(0, field.clientWidth - w.w), minY: minY, maxY: maxY };
   }
-  /* 가운데 트리+선물상자를 피해서 걷기 (양 몸통 기준) */
+  /* 장애물(트리·룰렛) 피해서 걷기 (양 몸통 기준) */
   var OB = null;
+  function obRect(el, sx, top, bot){
+    var sv = el && !el.hidden && el.querySelector('svg'); if (!sv) return null;
+    var fr = field.getBoundingClientRect(), r = sv.getBoundingClientRect(); if (!r.width) return null;
+    return { l: r.left - fr.left + r.width * sx, r: r.right - fr.left - r.width * sx, t: r.top - fr.top + r.height * top, b: r.bottom - fr.top - r.height * bot };
+  }
   function obstacle(){
-    var g = document.getElementById('yard-gift'), sv = g && g.querySelector('svg');
-    if (!sv || !field.clientWidth) return null;
-    var fr = field.getBoundingClientRect(), r = sv.getBoundingClientRect();
-    if (!r.width) return null;
-    var px = r.width * 0.05, py = r.height * 0.04;
-    return { l: r.left - fr.left + px, r: r.right - fr.left - px, t: r.top - fr.top + py * 3, b: r.bottom - fr.top - py };
+    if (!field.clientWidth) return null;
+    var list = [], a = obRect(document.getElementById('yard-gift'), 0.05, 0.12, 0.04), c = obRect(document.getElementById('yard-wheel'), 0.1, 0.02, 0);
+    if (a) list.push(a); if (c) list.push(c);
+    return list.length ? list : null;
   }
-  function hitAt(w, x, y){
-    if (!OB) return false;
-    var l = x + (w.cx0 || 0), cw = w.cw || w.w, t = y + (w.cy0 || 0);
-    return l < OB.r && l + cw > OB.l && t < OB.b && y + w.h > OB.t;
-  }
+  function hitOne(w, o, x, y){ var l = x + (w.cx0 || 0), cw = w.cw || w.w, t = y + (w.cy0 || 0); return l < o.r && l + cw > o.l && t < o.b && y + w.h > o.t; }
+  function hitAt(w, x, y){ if (!OB) return null; for (var i = 0; i < OB.length; i++) if (hitOne(w, OB[i], x, y)) return OB[i]; return null; }
   function segFree(w, ax, ay, bx, by){
     var d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 6));
     for (var i = 0; i <= n; i++){ var k = i / n; if (hitAt(w, ax + (bx - ax) * k, ay + (by - ay) * k)) return false; }
     return true;
   }
   function inB(b, x, y){ return x >= -0.5 && x <= b.maxX + 0.5 && y >= b.minY - 0.5 && y <= b.maxY + 0.5; }
-  function sideXY(w){
+  function sideXY(w, o){
     var cw = w.cw || w.w, cx0 = w.cx0 || 0, cy0 = w.cy0 || 0;
-    return { xs: [OB.l - cw - cx0 - 2, OB.r - cx0 + 2], ys: [OB.t - w.h - 2, OB.b - cy0 + 2] };
+    return { xs: [o.l - cw - cx0 - 2, o.r - cx0 + 2], ys: [o.t - w.h - 2, o.b - cy0 + 2] };
   }
   function planPath(w, b, tx, ty){
     if (!OB || segFree(w, w.x, w.y, tx, ty)) return [{ x: tx, y: ty }];
-    var sd = sideXY(w), nodes = [{ x: w.x, y: w.y }];
-    sd.xs.forEach(function(x){ sd.ys.forEach(function(y){ if (inB(b, x, y) && !hitAt(w, x, y)) nodes.push({ x: x, y: y }); }); });
+    var nodes = [{ x: w.x, y: w.y }];
+    OB.forEach(function(o){ var sd = sideXY(w, o); sd.xs.forEach(function(x){ sd.ys.forEach(function(y){ if (inB(b, x, y) && !hitAt(w, x, y)) nodes.push({ x: x, y: y }); }); }); });
     nodes.push({ x: tx, y: ty });
     var N = nodes.length, dist = [], prev = [], done = [], i, j;
     for (i = 0; i < N; i++){ dist[i] = Infinity; prev[i] = -1; done[i] = false; }
@@ -984,9 +1060,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     w.path = null; w.tx = w.x; w.ty = w.y;
   }
   function escapeFrom(w, b, now){
-    var sd = sideXY(w), best = null, bd = Infinity;
+    var o = hitAt(w, w.x, w.y); if (!o) return;
+    var sd = sideXY(w, o), best = null, bd = Infinity;
     [{ x: sd.xs[0], y: w.y }, { x: sd.xs[1], y: w.y }, { x: w.x, y: sd.ys[0] }, { x: w.x, y: sd.ys[1] }].forEach(function(p){
-      if (!inB(b, p.x, p.y)) return;
+      if (!inB(b, p.x, p.y) || hitAt(w, p.x, p.y)) return;
       var d = Math.hypot(p.x - w.x, p.y - w.y); if (d < bd){ bd = d; best = p; }
     });
     if (!best){ w.noEscUntil = now + 4000; return; }
@@ -1741,34 +1818,18 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   var aTabP = $('#a-tab-personal'), aTabT = $('#a-tab-team'), yardGift = $('#yard-gift');
   if (yardGift) yardGift.insertAdjacentHTML('beforeend', treeGiftSVG());
   function treeGiftSVG(){
-    var GO = '#D9B45A', GOD = '#B8933E', R = '#C8242C', RD = '#A51C24', GR = '#2F7D3A', GRD = '#235E2C';
-    function bow(cx, cy, s, c, cd){
-      return '<path d="M' + cx + ' ' + cy + ' C' + (cx - s * 1.3) + ' ' + (cy - s * 1.1) + ' ' + (cx - s * 1.5) + ' ' + (cy + s * 0.2) + ' ' + cx + ' ' + cy + ' Z M' + cx + ' ' + cy + ' C' + (cx + s * 1.3) + ' ' + (cy - s * 1.1) + ' ' + (cx + s * 1.5) + ' ' + (cy + s * 0.2) + ' ' + cx + ' ' + cy + ' Z" fill="' + c + '" stroke="' + cd + '" stroke-width="1" stroke-linejoin="round"/>'
-        + '<path d="M' + cx + ' ' + cy + ' L' + (cx - s * 0.7) + ' ' + (cy + s * 0.9) + ' L' + (cx - s * 0.35) + ' ' + (cy + s * 0.95) + ' Z M' + cx + ' ' + cy + ' L' + (cx + s * 0.7) + ' ' + (cy + s * 0.9) + ' L' + (cx + s * 0.35) + ' ' + (cy + s * 0.95) + ' Z" fill="' + cd + '"/>'
-        + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (s * 0.28).toFixed(1) + '" fill="' + cd + '"/>';
-    }
-    function box(x, y, w, h, body, lid, rib, ribd){
-      var lh = Math.max(6, h * 0.2), rw = Math.max(4, w * 0.16), cx = x + w / 2;
-      return '<rect x="' + x + '" y="' + (y + lh) + '" width="' + w + '" height="' + (h - lh) + '" fill="' + body + '"/>'
-        + '<rect x="' + (x - 2) + '" y="' + y + '" width="' + (w + 4) + '" height="' + lh + '" rx="1.5" fill="' + lid + '"/>'
-        + '<rect x="' + (cx - rw / 2) + '" y="' + y + '" width="' + rw + '" height="' + h + '" fill="' + rib + '"/>'
-        + bow(cx, y, Math.min(w * 0.4, 17), rib, ribd);
-    }
-    var o = '<svg viewBox="0 0 240 230" aria-hidden="true"><g fill="#FFFFFF"><ellipse cx="120" cy="206" rx="112" ry="20"/>';
-    for (var i = 0; i < 15; i++){ var a = Math.PI * i / 14; o += '<circle cx="' + (120 - 108 * Math.cos(a)).toFixed(1) + '" cy="' + (212 + 9 * Math.sin(a)).toFixed(1) + '" r="7"/>'; }
-    o += '</g><rect x="112" y="176" width="16" height="22" fill="#5E4029"/>';
-    [['M120 110 L214 186 Q120 198 26 186 Z', '#1E4D33'], ['M120 74 L190 146 Q120 158 50 146 Z', '#256040'], ['M120 42 L168 104 Q120 114 72 104 Z', '#1E4D33'], ['M120 16 L148 62 Q120 70 92 62 Z', '#256040']].forEach(function(p){
-      o += '<path d="' + p[0] + '" fill="' + p[1] + '" stroke="' + p[1] + '" stroke-width="6" stroke-linejoin="round"/>';
-    });
-    [[104, 56, 4, '#E9E3D6'], [134, 52, 3.5, GO], [96, 92, 5, GO], [140, 88, 4.5, '#FFFFFF'], [118, 98, 4, '#E9E3D6'], [76, 136, 5.5, '#E9E3D6'], [108, 128, 4.5, GO], [150, 132, 5, '#E9E3D6'], [172, 140, 4, GO], [130, 118, 3.5, '#FFFFFF'], [60, 176, 5, GO], [196, 176, 5, '#E9E3D6'], [90, 166, 4, '#FFFFFF'], [158, 166, 4.5, GO]].forEach(function(b){
-      o += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="' + b[3] + '"/><circle cx="' + (b[0] - b[2] * 0.35).toFixed(1) + '" cy="' + (b[1] - b[2] * 0.35).toFixed(1) + '" r="' + (b[2] * 0.3).toFixed(1) + '" fill="#FFFFFF" fill-opacity=".7"/>';
-    });
-    [[112, 40], [128, 70], [86, 80], [152, 100], [70, 118], [120, 140], [180, 152], [46, 160], [140, 172], [100, 182]].forEach(function(p, i){
-      o += '<circle class="xl" style="animation-delay:' + ((i * 0.37) % 2).toFixed(2) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="2.2" fill="#FFE38A"/>';
-    });
-    o += '<polygon points="120,0 124.5,10 135,11 127,18 129.5,28.5 120,23 110.5,28.5 113,18 105,11 115.5,10" fill="#F2C230" stroke="#D9A514" stroke-width="1" stroke-linejoin="round"/>';
-    o += box(34, 152, 52, 48, R, RD, GR, GRD) + box(104, 124, 32, 78, R, RD, GR, GRD) + box(152, 146, 60, 56, R, RD, GO, GOD) + box(86, 166, 26, 28, GO, GOD, R, RD)
-      + box(14, 186, 40, 34, '#24553A', '#163826', R, RD) + box(58, 176, 40, 46, R, RD, GO, GOD) + box(100, 188, 46, 36, R, RD, GR, GRD) + box(150, 182, 36, 40, GO, GOD, R, RD) + box(190, 172, 36, 50, R, RD, GO, GOD);
+    var R = '#C8242C', RD = '#A51C24', GR = '#2F7D3A', GRD = '#235E2C';
+    function loop(cx, cy, s, dir){ return '<path d="M' + cx + ' ' + cy + ' C' + (cx + dir * s * 1.3) + ' ' + (cy - s * 1.1) + ' ' + (cx + dir * s * 1.5) + ' ' + (cy + s * 0.2) + ' ' + cx + ' ' + cy + ' Z" fill="' + GR + '" stroke="' + GRD + '" stroke-width="1.5" stroke-linejoin="round"/>'; }
+    var o = '<svg viewBox="0 0 200 196" aria-hidden="true">';
+    o += '<ellipse cx="100" cy="186" rx="92" ry="9" fill="#7FB236"/>';
+    o += '<rect x="30" y="84" width="140" height="100" fill="' + R + '"/>';
+    o += '<rect x="30" y="122" width="140" height="18" fill="' + GR + '"/>';
+    o += '<rect x="90" y="84" width="20" height="100" fill="' + GR + '"/>';
+    o += '<rect x="22" y="62" width="156" height="28" rx="4" fill="' + RD + '"/>';
+    o += '<rect x="90" y="62" width="20" height="28" fill="' + GR + '"/>';
+    o += loop(100, 62, 30, -1) + loop(100, 62, 30, 1);
+    o += '<path d="M100 62 L80 92 L88 94 Z M100 62 L120 92 L112 94 Z" fill="' + GRD + '"/><circle cx="100" cy="62" r="8" fill="' + GRD + '"/>';
+    o += '<g fill="#F2C230"><polygon points="24,30 27,38 35,40 27,42 24,50 21,42 13,40 21,38"/><polygon points="176,22 178.5,28 185,30 178.5,32 176,38 173.5,32 167,30 173.5,28"/><polygon points="160,58 162,62 166,63 162,64 160,68 158,64 154,63 158,62"/></g>';
     return o + '</svg>';
   }
   function loadAwardShown(){
@@ -1961,13 +2022,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       bgmNext = bgmLoopStart + BGM_EV[bgmIdx].b * BEAT;
     }
   }
-  function bgmPlaying(){ return bgmStarted && !bgmOff && location.hash !== '#award'; }
+  function bgmPlaying(){ return bgmStarted && !bgmOff && location.hash !== '#award' && location.hash !== '#roulette'; }
   function bgmSync(){
     if (bgmBtn){
       var on = bgmStarted && !bgmOff;
       bgmBtn.classList.toggle('off', !on); bgmBtn.setAttribute('aria-pressed', String(on));
       bgmBtn.setAttribute('aria-label', on ? '배경음 끄기' : '배경음 켜기');
-      bgmBtn.hidden = location.hash === '#award';
+      bgmBtn.hidden = location.hash === '#award' || location.hash === '#roulette';
     }
     if (!bgmStarted) return;
     var ctx = audioCtx(); if (!ctx) return;
@@ -1995,6 +2056,227 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     bgmSync();
   });
   bgmSync();
+
+  /* ---------- 양 룰렛 ---------- */
+  var viewRoulette = $('#view-roulette'), rouletteActive = false, tickets = {}, rPrize = '', rSpinning = false, rRot = 0, rEntries = [], rKey = '', rtKey = '';
+  var rWheel = $('#r-wheel'), rSpin = $('#r-spin'), rNote = $('#r-note'), rList = $('#r-list'), rSum = $('#r-sum'), rPop = $('#r-pop');
+  var R_PAL = ['#D7262F', '#F5ECD7', '#2F7D3A', '#F2C230', '#A51C24', '#FFFFFF', '#256040', '#E8A33D'];
+  function rColor(i, n){ var c = R_PAL[i % R_PAL.length]; if (i === n - 1 && n > 1 && c === R_PAL[0]) c = R_PAL[2]; return c; }
+  function rEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function wheelSVG(entries, labels){
+    var R = 100, cx = 120, cy = 128, total = 0, a0 = -Math.PI / 2, segs = '', txt = '', pegs = '', n = entries.length;
+    entries.forEach(function(e){ total += e.n; });
+    if (!total) total = 1;
+    entries.forEach(function(e, i){
+      var a1 = a0 + e.n / total * Math.PI * 2, c = rColor(i, n);
+      if (n === 1) segs += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + c + '"/>';
+      else {
+        var x0 = cx + R * Math.cos(a0), y0 = cy + R * Math.sin(a0), x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+        segs += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + ((a1 - a0) > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="' + c + '"/>';
+      }
+      if (labels && e.name){
+        var am = (a0 + a1) / 2, flip = Math.cos(am) < 0, deg = am * 180 / Math.PI + (flip ? 180 : 0);
+        var dark = c === '#F5ECD7' || c === '#FFFFFF' || c === '#F2C230' || c === '#E8A33D';
+        var fs = Math.max(4.2, Math.min(8, (a1 - a0) * R * 0.62));
+        txt += '<text x="' + (flip ? cx - R * 0.9 : cx + R * 0.9) + '" y="' + cy + '" transform="rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')" text-anchor="' + (flip ? 'start' : 'end') + '" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="800" fill="' + (dark ? '#1F1F22' : '#FFFFFF') + '">' + rEsc(e.name) + '</text>';
+      }
+      if (n > 1) pegs += '<circle cx="' + (cx + (R + 1) * Math.cos(a0)).toFixed(2) + '" cy="' + (cy + (R + 1) * Math.sin(a0)).toFixed(2) + '" r="' + (labels ? 2 : 3.6) + '" fill="#F2C230"/>';
+      a0 = a1;
+    });
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 7) + '" fill="#FFFFFF"/>'
+      + '<g class="spin" style="transform-box:view-box; transform-origin:' + cx + 'px ' + cy + 'px">' + segs + txt + pegs + '</g>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="#1F1F22"/><circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#F5ECD7"/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#D7262F"/>'
+      + '<path d="M' + cx + ' ' + (cy - R + 14) + ' L' + (cx - 9) + ' ' + (cy - R - 12) + ' A12 12 0 1 1 ' + (cx + 9) + ' ' + (cy - R - 12) + ' Z" fill="#D7262F"/><circle cx="' + cx + '" cy="' + (cy - R - 20) + '" r="4.5" fill="#FFFFFF"/>';
+  }
+  function yardWheelSVG(){
+    var e = []; for (var i = 0; i < 10; i++) e.push({ n: 1 });
+    return '<svg viewBox="0 -8 240 340" aria-hidden="true"><rect x="112" y="200" width="16" height="110" fill="#5E4029"/><rect x="58" y="306" width="124" height="18" rx="4" fill="#5E4029"/>' + wheelSVG(e, false) + '</svg>';
+  }
+  function gBow(cx, cy, s, c, cd){
+    return '<path d="M' + cx + ' ' + cy + ' C' + (cx - s * 1.3) + ' ' + (cy - s * 1.1) + ' ' + (cx - s * 1.5) + ' ' + (cy + s * 0.2) + ' ' + cx + ' ' + cy + ' Z M' + cx + ' ' + cy + ' C' + (cx + s * 1.3) + ' ' + (cy - s * 1.1) + ' ' + (cx + s * 1.5) + ' ' + (cy + s * 0.2) + ' ' + cx + ' ' + cy + ' Z" fill="' + c + '" stroke="' + cd + '" stroke-width="1" stroke-linejoin="round"/>'
+      + '<path d="M' + cx + ' ' + cy + ' L' + (cx - s * 0.7) + ' ' + (cy + s * 0.9) + ' L' + (cx - s * 0.35) + ' ' + (cy + s * 0.95) + ' Z M' + cx + ' ' + cy + ' L' + (cx + s * 0.7) + ' ' + (cy + s * 0.9) + ' L' + (cx + s * 0.35) + ' ' + (cy + s * 0.95) + ' Z" fill="' + cd + '"/>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="' + (s * 0.28).toFixed(1) + '" fill="' + cd + '"/>';
+  }
+  function gBox(x, y, w, h, body, lid, rib, ribd){
+    var lh = Math.max(6, h * 0.2), rw = Math.max(4, w * 0.16), cx = x + w / 2;
+    return '<rect x="' + x + '" y="' + (y + lh) + '" width="' + w + '" height="' + (h - lh) + '" fill="' + body + '"/>'
+      + '<rect x="' + (x - 2) + '" y="' + y + '" width="' + (w + 4) + '" height="' + lh + '" rx="1.5" fill="' + lid + '"/>'
+      + '<rect x="' + (cx - rw / 2) + '" y="' + y + '" width="' + rw + '" height="' + h + '" fill="' + rib + '"/>'
+      + gBow(cx, y, Math.min(w * 0.4, 17), rib, ribd);
+  }
+  function giftPileSVG(){
+    var R = '#C8242C', RD = '#A51C24', GR = '#2F7D3A', GRD = '#235E2C', GO = '#D9B45A', GOD = '#B8933E';
+    return '<svg viewBox="0 0 240 160" aria-hidden="true">'
+      + gBox(30, 62, 70, 70, R, RD, GR, GRD) + gBox(144, 50, 64, 84, GO, GOD, R, RD)
+      + gBox(8, 104, 56, 48, '#24553A', '#163826', R, RD) + gBox(84, 94, 74, 58, R, RD, GO, GOD) + gBox(172, 110, 58, 42, R, RD, GR, GRD)
+      + '</svg>';
+  }
+  function rEntriesNow(){
+    var out = [];
+    walkers.forEach(function(w, id){ if (isBossW(w)) return; out.push({ id: id, name: w.nameShown || '양', n: Math.max(1, (tickets[id] | 0) || 1) }); });
+    return out;
+  }
+  function rB(v){ var b = document.createElement('b'); b.textContent = String(v); return b; }
+  function renderRoulette(force){
+    if (!viewRoulette || !rWheel) return;
+    rSpin.hidden = !isOwner; rNote.hidden = !!isOwner;
+    if (rSpinning && !force) return;
+    rEntries = rEntriesNow();
+    var total = rEntries.reduce(function(a, e){ return a + e.n; }, 0);
+    var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.n]; }));
+    if (key !== rKey){
+      rKey = key;
+      rWheel.innerHTML = '<svg viewBox="0 -8 240 248" role="img" aria-label="양 룰렛">' + wheelSVG(rEntries, true) + '</svg>';
+      var g = rWheel.querySelector('.spin'); if (g) g.style.transform = 'rotate(' + rRot + 'deg)';
+      var rows = rEntries.map(function(e, i){ return { e: e, c: rColor(i, rEntries.length) }; });
+      rows.sort(function(a, b){ return b.e.n - a.e.n; });
+      rList.replaceChildren();
+      rows.forEach(function(r){
+        var li = document.createElement('li');
+        var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = r.c;
+        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.e.name;
+        var tk = document.createElement('span'); tk.className = 'tk'; tk.textContent = r.e.n + '장';
+        var pc = document.createElement('span'); pc.className = 'pc'; pc.textContent = (total ? r.e.n / total * 100 : 0).toFixed(1) + '%';
+        li.append(dot, nm, tk, pc); rList.appendChild(li);
+      });
+    }
+    rSum.replaceChildren('양 ', rB(rEntries.length), '마리 · 응모권 총 ', rB(total), '장');
+    rSpin.disabled = rSpinning || rEntries.length < 2;
+  }
+  function rRandom(){ try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e){ return Math.random(); } }
+  function rClick(ctx){
+    var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'square'; o.frequency.value = 1800; g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.04);
+  }
+  function rTicks(g, ents, total, dur){
+    var ctx = audioCtx(); if (!ctx || reduceMotion) return;
+    var bounds = [], acc = 0; ents.forEach(function(e){ bounds.push(acc); acc += e.n / total * 360; });
+    var last = null, end = performance.now() + dur * 1000 + 100;
+    function segAt(x){ var k = 0; for (var i = 0; i < bounds.length; i++) if (x >= bounds[i]) k = i; return k; }
+    (function step(){
+      var m = getComputedStyle(g).transform, a = 0;
+      if (m && m !== 'none'){ var v = m.match(/matrix\(([^)]+)\)/); if (v){ var p = v[1].split(',').map(parseFloat); a = Math.atan2(p[1], p[0]) * 180 / Math.PI; } }
+      a = (a + 360) % 360;
+      var idx = segAt((360 - a) % 360);
+      if (last !== null && idx !== last) rClick(ctx);
+      last = idx;
+      if (performance.now() < end) requestAnimationFrame(step);
+    })();
+  }
+  function rConfetti(count){
+    if (reduceMotion || !viewRoulette) return;
+    var colors = ['#F2C230', '#FFFFFF', '#2F7D3A', '#D7262F', '#FFA94D'];
+    for (var i = 0; i < count; i++){
+      var c = document.createElement('i'); c.className = 'a-confetti';
+      c.style.left = (Math.random() * 100) + '%'; c.style.background = colors[i % colors.length];
+      c.style.animationDelay = (Math.random() * 0.4) + 's'; c.style.setProperty('--cx', (Math.random() * 160 - 80) + 'px');
+      viewRoulette.appendChild(c);
+      setTimeout(function(node){ return function(){ node.remove(); }; }(c), 2900);
+    }
+  }
+  function showRoulettePop(win){
+    if (!rPop) return;
+    $('#r-pop-art').innerHTML = giftPileSVG();
+    $('#r-pop-prize').textContent = rPrize || '';
+    $('#r-pop-name').textContent = win.name;
+    if (!rPop.open) rPop.showModal();
+  }
+  function spinRoulette(){
+    if (rSpinning || !isOwner) return;
+    renderRoulette(true);
+    var ents = rEntries.slice(), total = ents.reduce(function(a, e){ return a + e.n; }, 0);
+    if (ents.length < 2 || !total) return;
+    var r = rRandom() * 360, acc = 0, win = ents[ents.length - 1];
+    for (var i = 0; i < ents.length; i++){ var span = ents[i].n / total * 360; if (r < acc + span){ win = ents[i]; break; } acc += span; }
+    var g = rWheel.querySelector('.spin'); if (!g) return;
+    var dur = reduceMotion ? 0.6 : 7, from = rRot;
+    var to = from - (((from % 360) + 360) % 360) + 360 * (reduceMotion ? 1 : 7) + (360 - r);
+    rRot = to; rSpinning = true; rSpin.disabled = true;
+    g.style.transition = 'transform ' + dur + 's cubic-bezier(.12,.62,.08,1)';
+    requestAnimationFrame(function(){ g.style.transform = 'rotate(' + to + 'deg)'; });
+    rTicks(g, ents, total, dur);
+    setTimeout(function(){
+      rSpinning = false; g.style.transition = 'none';
+      var ctx = audioCtx(); if (ctx){ var out = ctx.createGain(); out.connect(ctx.destination); crash(ctx, ctx.currentTime + 0.02, 0.4); tada(ctx, ctx.currentTime + 0.04, true, out); }
+      rConfetti(80);
+      showRoulettePop(win);
+      renderRoulette();
+    }, dur * 1000 + 150);
+  }
+  if (rSpin) rSpin.addEventListener('click', spinRoulette);
+  if (rPop) $('#r-pop-ok').addEventListener('click', function(){ rPop.close(); });
+  (function(){
+    var g = document.getElementById('r-stars'); if (!g) return;
+    var h = ''; for (var i = 0; i < 60; i++) h += '<circle' + (i % 4 === 0 ? ' class="tw"' : '') + ' cx="' + ((i * 197) % 1280) + '" cy="' + ((i * 83) % 420) + '" r="' + (1 + (i % 3) * 0.6).toFixed(1) + '"/>';
+    g.innerHTML = h;
+    var p = g.closest('svg'); if (p) p.classList.add('stars-r');
+  })();
+  var yardWheel = $('#yard-wheel');
+  if (yardWheel){
+    yardWheel.innerHTML = yardWheelSVG();
+    yardWheel.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    yardWheel.addEventListener('click', function(){ location.hash = 'roulette'; });
+  }
+  function renderAdminRoulette(){
+    var box = document.getElementById('rt-rows'); if (!box) return;
+    var ents = rEntriesNow(), total = ents.reduce(function(a, e){ return a + e.n; }, 0);
+    ents.sort(function(a, b){ return a.name.localeCompare(b.name, 'ko'); });
+    var sum = document.getElementById('rt-sum'); if (sum) sum.textContent = '양 ' + ents.length + '마리 · 응모권 총 ' + total + '장';
+    var key = JSON.stringify(ents.map(function(e){ return [e.id, e.name, e.n]; }));
+    if (key === rtKey) return; rtKey = key;
+    box.replaceChildren();
+    ents.forEach(function(e){
+      var li = document.createElement('li');
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = e.name;
+      var ctl = document.createElement('span'); ctl.className = 'rt-ctl';
+      var mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.dataset.id = e.id; mi.dataset.d = '-1'; mi.disabled = e.n <= 1; mi.setAttribute('aria-label', e.name + ' 응모권 1장 빼기');
+      var b = document.createElement('b'); b.textContent = e.n + '장';
+      var pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.dataset.id = e.id; pl.dataset.d = '1'; pl.setAttribute('aria-label', e.name + ' 응모권 1장 더하기');
+      ctl.append(mi, b, pl); li.append(nm, ctl); box.appendChild(li);
+    });
+  }
+  function bindAdminRoulette(){
+    var box = document.getElementById('rt-rows');
+    if (!box || box.dataset.bound) return;
+    box.dataset.bound = '1';
+    box.addEventListener('click', function(e){
+      var bt = e.target.closest('button'); if (!bt || !isOwner || !db) return;
+      var id = bt.dataset.id, cur = Math.max(1, (tickets[id] | 0) || 1), nx = Math.max(1, Math.min(99, cur + (+bt.dataset.d)));
+      if (nx === cur) return;
+      tickets[id] = nx; rtKey = ''; renderAdminRoulette(); if (rouletteActive) renderRoulette();
+      db.collection('tickets').doc(id).set({ n: nx }).catch(function(){ busyStatus('응모권을 저장하지 못했어요. 다시 시도해 주세요.'); });
+    });
+    var inp = document.getElementById('rt-prize-in'), sv = document.getElementById('rt-prize-save');
+    inp.value = rPrize;
+    sv.addEventListener('click', async function(){
+      if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
+      sv.disabled = true;
+      try { await db.collection('roulette').doc('main').set({ prize: inp.value.trim().slice(0, 30), updatedAt: Date.now() }); busyStatus('룰렛 상품을 저장했어요.'); }
+      catch (e){ busyStatus('상품을 저장하지 못했어요. 다시 시도해 주세요.'); }
+      finally { sv.disabled = false; }
+    });
+    document.getElementById('rt-open').addEventListener('click', function(){
+      var ap = document.getElementById('admin-pop'); if (ap && ap.open) ap.close();
+      location.hash = 'roulette';
+    });
+    var rs = document.getElementById('rt-reset');
+    rs.addEventListener('click', async function(){
+      if (!isOwner || !db) return;
+      if (rs.dataset.armed !== '1'){
+        rs.dataset.armed = '1'; rs.textContent = '한 번 더 누르면 모두 1장이 돼요';
+        setTimeout(function(){ rs.dataset.armed = ''; rs.textContent = '응모권 모두 1장으로'; }, 4000);
+        return;
+      }
+      rs.dataset.armed = ''; rs.textContent = '응모권 모두 1장으로';
+      var ids = Object.keys(tickets).filter(function(k){ return (tickets[k] | 0) > 1; });
+      try { await Promise.all(ids.map(function(k){ tickets[k] = 1; return db.collection('tickets').doc(k).set({ n: 1 }); })); busyStatus('응모권을 모두 1장으로 바꿨어요.'); }
+      catch (e){ busyStatus('일부 응모권을 바꾸지 못했어요. 다시 시도해 주세요.'); }
+      rtKey = ''; renderAdminRoulette(); if (rouletteActive) renderRoulette();
+    });
+    renderAdminRoulette();
+  }
+  setInterval(function(){ if (rouletteActive) renderRoulette(); renderAdminRoulette(); }, 1000);
   function awardConfetti(count){
     if (reduceMotion) return;
     var colors = ['#F2C230', '#FFFFFF', '#2F7D3A', '#74C0FC', '#FFA94D'];
@@ -2166,6 +2448,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     bindAdminPrize();
     bindAdminWolf();
     bindAdminAward();
+    bindAdminRoulette();
     if (awardActive) renderAward();
     if (isOwner){
       db.collection('awards').onSnapshot(function(snap){
@@ -2197,6 +2480,15 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       heartDocs = snap.docs.filter(function(d){ return d.exists; });
       recountHearts();
       render();
+    }, function(){});
+    db.collection('tickets').onSnapshot(function(snap){
+      var t = {}; snap.docs.forEach(function(d){ if (d.exists){ var x = d.data() || {}; t[d.id] = x.n | 0; } });
+      tickets = t; rtKey = ''; if (rouletteActive) renderRoulette(); renderAdminRoulette();
+    }, function(){});
+    db.collection('roulette').onSnapshot(function(snap){
+      var d = snap.docs.find(function(x){ return x.id === 'main'; });
+      rPrize = d ? String((d.data() || {}).prize || '') : '';
+      var inp = document.getElementById('rt-prize-in'); if (inp && document.activeElement !== inp) inp.value = rPrize;
     }, function(){});
     db.collection('prizes').onSnapshot(function(snap){
       prizes = snap.docs.map(function(d){
@@ -2254,6 +2546,17 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <div class="aw-actions">
         <button type="button" class="btn primary" id="aa-save">명단 저장</button>
         <button type="button" class="btn" id="aa-open">시상식 열기</button>
+      </div>
+    </section>
+    <section class="ap-sec" id="admin-roulette">
+      <h3 class="ap-h">양 룰렛</h3>
+      <p class="ap-hint">목장에 들어온 양은 기본 1장이에요. 게임에서 받은 만큼 늘려주세요.</p>
+      <div class="rt-prize"><input type="text" id="rt-prize-in" maxlength="30" placeholder="룰렛 상품 이름" autocomplete="off"><button type="button" class="btn" id="rt-prize-save">저장</button></div>
+      <p class="ap-sum" id="rt-sum"></p>
+      <ul class="rt-rows" id="rt-rows"></ul>
+      <div class="aw-actions">
+        <button type="button" class="btn primary" id="rt-open">룰렛 열기</button>
+        <button type="button" class="btn" id="rt-reset">응모권 모두 1장으로</button>
       </div>
     </section>
     <section class="ap-sec">

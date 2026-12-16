@@ -408,6 +408,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .r-pop-k{display:inline-block; margin:0 0 10px; padding:3px 18px; border-radius:999px; background:#F2C230; color:#1F1F22; font-weight:800; font-size:20px}
 .r-pop-art{width:min(70vw,240px); margin:0 auto}
 .r-pop-art svg{display:block; width:100%; height:auto}
+.r-pop-art.photo{width:min(72vw,300px); border-radius:16px; overflow:hidden; aspect-ratio:1}
+.r-pop-art.photo img{display:block; width:100%; height:100%; object-fit:cover}
 .r-pop-prize{margin:10px 0 2px; font-size:17px; font-weight:700; color:var(--muted)}
 .r-pop-prize:empty{display:none}
 .r-pop-name{margin:0 0 18px; font-weight:800; font-size:clamp(30px,8vw,44px); line-height:1.2; color:var(--ink); overflow-wrap:anywhere}
@@ -2177,7 +2179,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   function showRoulettePop(win){
     if (!rPop) return;
-    $('#r-pop-art').innerHTML = giftPileSVG();
+    var art = $('#r-pop-art'), src = window.PRIZE_IMG && window.PRIZE_IMG.roulette;
+    if (src){ var im = document.createElement('img'); im.src = src; im.alt = rPrize || '룰렛 상품'; art.replaceChildren(im); art.classList.add('photo'); }
+    else { art.innerHTML = giftPileSVG(); art.classList.remove('photo'); }
     $('#r-pop-prize').textContent = rPrize || '';
     $('#r-pop-name').textContent = win.name;
     if (!rPop.open) rPop.showModal();

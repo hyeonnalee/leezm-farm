@@ -609,7 +609,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <button type="button" class="yard-gift" id="yard-gift" aria-label="시상식 선물상자">
       <span class="yg-tip" hidden>목장주님이 시상식에서 열어요!</span>
     </button>
-    <button type="button" class="yard-wheel" id="yard-wheel" aria-label="양 룰렛 보러 가기"></button>
+    <button type="button" class="yard-wheel" id="yard-wheel" aria-label="행운의 룰렛 보러 가기"></button>
   </div>
 </main>
 
@@ -693,7 +693,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <svg class="r-stars" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FFFFFF" id="r-stars"></g><circle cx="1180" cy="70" r="26" fill="#FFF1BF"/><circle cx="1193" cy="61" r="23" fill="#1B2B57"/></svg>
   <div class="r-ground" aria-hidden="true"></div>
   <div class="r-bar"><a href="#farm">목장으로 돌아가기</a></div>
-  <header class="r-head"><h1>양 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p></header>
+  <header class="r-head"><h1>행운의 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p></header>
   <div class="r-stage">
     <div class="r-left">
       <div class="r-wheel" id="r-wheel"></div>
@@ -2063,7 +2063,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   });
   bgmSync();
 
-  /* ---------- 양 룰렛 ---------- */
+  /* ---------- 행운의 룰렛 ---------- */
   var viewRoulette = $('#view-roulette'), rouletteActive = false, tickets = {}, rPrize = '', rSpinning = false, rRot = 0, rEntries = [], rKey = '', rtKey = '';
   var rWheel = $('#r-wheel'), rSpin = $('#r-spin'), rNote = $('#r-note'), rList = $('#r-list'), rSum = $('#r-sum'), rPop = $('#r-pop');
   var R_PAL = ['#D7262F', '#F5ECD7', '#2F7D3A', '#F2C230', '#A51C24', '#FFFFFF', '#256040', '#E8A33D'];
@@ -2132,7 +2132,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.n]; }));
     if (key !== rKey){
       rKey = key;
-      rWheel.innerHTML = '<svg viewBox="0 -8 240 248" role="img" aria-label="양 룰렛">' + wheelSVG(rEntries, true) + '</svg>';
+      rWheel.innerHTML = '<svg viewBox="0 -8 240 248" role="img" aria-label="행운의 룰렛">' + wheelSVG(rEntries, true) + '</svg>';
       var g = rWheel.querySelector('.spin'); if (g) g.style.transform = 'rotate(' + rRot + 'deg)';
       var rows = rEntries.map(function(e, i){ return { e: e, c: rColor(i, rEntries.length) }; });
       rows.sort(function(a, b){ return b.e.n - a.e.n; });
@@ -2556,7 +2556,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     </div>
     <div class="ad-panel" data-panel="roulette" hidden>
     <section class="ap-sec" id="admin-roulette">
-      <h3 class="ap-h">양 룰렛</h3>
+      <h3 class="ap-h">행운의 룰렛</h3>
       <p class="ap-hint">목장에 들어온 양은 기본 1장이에요. 게임에서 받은 만큼 늘려주세요.</p>
       <div class="rt-prize"><input type="text" id="rt-prize-in" maxlength="30" placeholder="룰렛 상품 이름" autocomplete="off"><button type="button" class="btn" id="rt-prize-save">저장</button></div>
       <p class="ap-sum" id="rt-sum"></p>

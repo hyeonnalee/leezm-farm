@@ -317,6 +317,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .gift-svg{display:block; width:100%; height:auto; overflow:visible}
 .g-result.is-prize .g-r-art{overflow:visible}
 #admin-pop{width:min(94vw,420px); max-height:88vh; overflow:auto}
+.ad-tabs{display:flex; gap:4px; background:var(--input); border-radius:999px; padding:4px; margin:2px 0 16px}
+.ad-tabs button{flex:1; appearance:none; border:0; background:none; color:var(--muted); font:inherit; font-size:14px; font-weight:700; padding:7px 4px; border-radius:999px; cursor:pointer; white-space:nowrap}
+.ad-tabs button.on{background:var(--red); color:#FFFFFF}
+.ad-tabs button:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 .ap-sec{margin:0 0 18px}
 .ap-h{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:18px; margin:4px 0 8px}
 .ap-n{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:13px; color:var(--muted)}
@@ -2281,6 +2285,15 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     renderAdminRoulette();
   }
   setInterval(function(){ if (rouletteActive) renderRoulette(); renderAdminRoulette(); }, 1000);
+  (function(){
+    var tabs = document.querySelector('.ad-tabs'); if (!tabs) return;
+    tabs.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-tab]'); if (!b) return;
+      var t = b.dataset.tab;
+      tabs.querySelectorAll('button[data-tab]').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+      document.querySelectorAll('.ad-panel').forEach(function(p){ p.hidden = p.dataset.panel !== t; });
+    });
+  })();
   function awardConfetti(count){
     if (reduceMotion) return;
     var colors = ['#F2C230', '#FFFFFF', '#2F7D3A', '#74C0FC', '#FFA94D'];
@@ -2521,7 +2534,64 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="pop-actions"><button type="button" class="btn primary" id="admin-login">로그인</button></div>
   </div>
   <div id="admin-out" hidden>
-    <p class="pop-q">관리자로 로그인되어 있어요. 모든 양을 눌러 내보낼 수 있어요.</p>
+    <div class="ad-tabs" role="tablist" aria-label="관리 메뉴">
+      <button type="button" role="tab" data-tab="gift" aria-selected="true" class="on">선물상자</button>
+      <button type="button" role="tab" data-tab="roulette" aria-selected="false">룰렛</button>
+      <button type="button" role="tab" data-tab="wolf" aria-selected="false">늑대 정하기</button>
+      <button type="button" role="tab" data-tab="manage" aria-selected="false">관리</button>
+    </div>
+    <div class="ad-panel" data-panel="gift">
+    <section class="ap-sec" id="admin-award">
+      <h3 class="ap-h">시상 명단</h3>
+      <p class="ap-hint">선물상자 안에 들어갈 명단이에요. 발표는 아래 등수부터 한 명씩 해요.</p>
+      <p class="aa-sub">개인</p>
+      <div class="aa-grid" id="aa-personal"></div>
+      <p class="aa-sub">팀</p>
+      <div class="aa-grid" id="aa-team"></div>
+      <div class="aw-actions">
+        <button type="button" class="btn primary" id="aa-save">명단 저장</button>
+        <button type="button" class="btn" id="aa-open">시상식 열기</button>
+      </div>
+    </section>
+    </div>
+    <div class="ad-panel" data-panel="roulette" hidden>
+    <section class="ap-sec" id="admin-roulette">
+      <h3 class="ap-h">양 룰렛</h3>
+      <p class="ap-hint">목장에 들어온 양은 기본 1장이에요. 게임에서 받은 만큼 늘려주세요.</p>
+      <div class="rt-prize"><input type="text" id="rt-prize-in" maxlength="30" placeholder="룰렛 상품 이름" autocomplete="off"><button type="button" class="btn" id="rt-prize-save">저장</button></div>
+      <p class="ap-sum" id="rt-sum"></p>
+      <ul class="rt-rows" id="rt-rows"></ul>
+      <div class="aw-actions">
+        <button type="button" class="btn primary" id="rt-open">룰렛 열기</button>
+        <button type="button" class="btn" id="rt-reset">응모권 모두 1장으로</button>
+      </div>
+    </section>
+    </div>
+    <div class="ad-panel" data-panel="wolf" hidden>
+    <section class="ap-sec">
+      <h3 class="ap-h">늑대 정하기</h3>
+      <p class="ap-hint">팀마다 목장에 들어온 양 중 1명을 랜덤으로 늑대로 정해요. 사장님과 운영진은 제외돼요.</p>
+      <ul class="ap-rows" id="aw-rows"></ul>
+      <p class="ap-sum" id="aw-unmatched"></p>
+      <div class="aw-actions">
+        <button type="button" class="btn primary" id="aw-assign">팀별 늑대 랜덤으로 정하기</button>
+        <button type="button" class="btn" id="aw-clear">늑대 모두 해제</button>
+      </div>
+    </section>
+    </div>
+    <div class="ad-panel" data-panel="manage" hidden>
+    <h3 class="ap-h">양 관리</h3>
+    <p class="ap-hint">목장의 양을 한 번에 내보내거나 관리자에서 로그아웃해요.</p>
+    <div class="admin-clear-box" id="admin-clear-box">
+      <button type="button" class="btn" id="admin-clear">양 모두 내보내기</button>
+    </div>
+    <div id="admin-clear-confirm" hidden>
+      <p class="pop-q">목장의 양 <b id="admin-clear-n">0</b>마리를 모두 내보낼까요? 메시지와 하트도 함께 사라지고 되돌릴 수 없어요.</p>
+      <div class="pop-actions"><button type="button" class="btn" id="admin-clear-cancel">취소</button><button type="button" class="btn primary" id="admin-clear-ok">모두 내보내기</button></div>
+    </div>
+    <div class="pop-actions"><button type="button" class="btn" id="admin-logout">로그아웃</button></div>
+    </div>
+    <div class="ad-legacy" hidden>
     <section class="ap-sec" id="admin-prize">
       <h3 class="ap-h">상품 관리</h3>
       <div class="ap-add">
@@ -2540,48 +2610,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <ul class="ap-rows" id="ap-draws"></ul>
       <button type="button" class="g-reset" id="ap-reset" hidden>상품 뽑기 처음부터 다시</button>
     </section>
-    <section class="ap-sec" id="admin-award">
-      <h3 class="ap-h">시상 명단</h3>
-      <p class="ap-hint">선물상자 안에 들어갈 명단이에요. 발표는 아래 등수부터 한 명씩 해요.</p>
-      <p class="aa-sub">개인</p>
-      <div class="aa-grid" id="aa-personal"></div>
-      <p class="aa-sub">팀</p>
-      <div class="aa-grid" id="aa-team"></div>
-      <div class="aw-actions">
-        <button type="button" class="btn primary" id="aa-save">명단 저장</button>
-        <button type="button" class="btn" id="aa-open">시상식 열기</button>
-      </div>
-    </section>
-    <section class="ap-sec" id="admin-roulette">
-      <h3 class="ap-h">양 룰렛</h3>
-      <p class="ap-hint">목장에 들어온 양은 기본 1장이에요. 게임에서 받은 만큼 늘려주세요.</p>
-      <div class="rt-prize"><input type="text" id="rt-prize-in" maxlength="30" placeholder="룰렛 상품 이름" autocomplete="off"><button type="button" class="btn" id="rt-prize-save">저장</button></div>
-      <p class="ap-sum" id="rt-sum"></p>
-      <ul class="rt-rows" id="rt-rows"></ul>
-      <div class="aw-actions">
-        <button type="button" class="btn primary" id="rt-open">룰렛 열기</button>
-        <button type="button" class="btn" id="rt-reset">응모권 모두 1장으로</button>
-      </div>
-    </section>
-    <section class="ap-sec">
-      <h3 class="ap-h">늑대 정하기</h3>
-      <p class="ap-hint">팀마다 목장에 들어온 양 중 1명을 랜덤으로 늑대로 정해요. 사장님과 운영진은 제외돼요.</p>
-      <ul class="ap-rows" id="aw-rows"></ul>
-      <p class="ap-sum" id="aw-unmatched"></p>
-      <div class="aw-actions">
-        <button type="button" class="btn primary" id="aw-assign">팀별 늑대 랜덤으로 정하기</button>
-        <button type="button" class="btn" id="aw-clear">늑대 모두 해제</button>
-      </div>
-    </section>
-    <h3 class="ap-h">양 관리</h3>
-    <div class="admin-clear-box" id="admin-clear-box">
-      <button type="button" class="btn" id="admin-clear">양 모두 내보내기</button>
     </div>
-    <div id="admin-clear-confirm" hidden>
-      <p class="pop-q">목장의 양 <b id="admin-clear-n">0</b>마리를 모두 내보낼까요? 메시지와 하트도 함께 사라지고 되돌릴 수 없어요.</p>
-      <div class="pop-actions"><button type="button" class="btn" id="admin-clear-cancel">취소</button><button type="button" class="btn primary" id="admin-clear-ok">모두 내보내기</button></div>
-    </div>
-    <div class="pop-actions"><button type="button" class="btn" id="admin-logout">로그아웃</button></div>
   </div>
   <p class="pop-status" id="admin-status" aria-live="polite"></p>
 </dialog>

@@ -126,6 +126,20 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 }
 .field{position:relative; overflow:hidden; height:100%; background:var(--field)}
 .walker{touch-action:none}
+.farm-stage{position:relative; max-width:1400px; margin:0 auto}
+.farm-tools{position:absolute; top:12px; right:12px; z-index:30; display:flex; gap:8px}
+.tool-btn{appearance:none; border:0; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:#1F1F22; display:grid; place-items:center; cursor:pointer; padding:0}
+.tool-btn svg{width:20px; height:20px}
+.tool-btn[aria-pressed="true"]{background:var(--red); color:#FFFFFF}
+.tool-btn:focus-visible{outline:3px solid var(--red); outline-offset:2px}
+.fs-btn .ic-cmp{display:none}
+body.farm-full .fs-btn .ic-exp{display:none}
+body.farm-full .fs-btn .ic-cmp{display:block}
+body.farm-full .farm-tools{position:fixed; z-index:30001; top:14px; right:14px}
+body.farm-full #view-toggle{display:none}
+.msg-list{padding-top:56px}
+.swipe-toast{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:30; background:rgba(31,31,34,.86); color:#FFFFFF; font-weight:700; font-size:15px; padding:12px 18px; border-radius:999px; white-space:nowrap; pointer-events:none; animation:toastInOut 3.2s ease forwards}
+@keyframes toastInOut{0%{opacity:0} 12%{opacity:1} 85%{opacity:1} 100%{opacity:0}}
 .walker .who{display:none !important}
 .m-only{display:none}
 .farm-bar h1{user-select:none; -webkit-user-select:none}
@@ -627,10 +641,16 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div>
       <h1>리즘 목장</h1>
       <p class="count" id="count">양 <b>0</b>마리가 놀고 있어요</p>
-      <p class="hint">양을 누르면 하트를 보낼 수 있어요. 끌어서 옮길 수도 있어요.<span class="m-only"> 좌우로 밀면 목장을 더 볼 수 있어요.</span></p>
+      <p class="hint">양을 누르면 하트를 보낼 수 있어요. 끌어서 옮길 수도 있어요.</p>
     </div>
-    <div class="bar-links"><button type="button" class="full-btn" id="full-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>전체 화면</button><button type="button" class="view-toggle" id="view-toggle" aria-pressed="false">리스트로 보기</button><a href="#write">메시지 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
+    <div class="bar-links"><a href="#write">메시지 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
   </div>
+  <div class="farm-stage">
+  <div class="farm-tools">
+    <button type="button" class="tool-btn" id="view-toggle" aria-pressed="false" aria-label="리스트로 보기" title="리스트로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button type="button" class="tool-btn fs-btn" id="full-btn" aria-label="전체 화면" title="전체 화면"><svg class="ic-exp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ic-cmp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+  </div>
+  <div class="swipe-toast" id="swipe-toast" hidden>좌우로 스와이프하여 양들을 구경하세요</div>
   <div class="field-scroll" id="field-scroll">
   <div class="field" id="field">
     <button type="button" class="full-exit" id="full-exit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>전체 화면 끝내기</button>
@@ -667,6 +687,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <ul id="msg-ul"></ul>
     <p class="msg-empty" id="msg-empty" hidden>아직 목장에 양이 없어요.</p>
   </section>
+  </div>
 </main>
 
 <main class="gacha" id="view-gacha" hidden>
@@ -1216,7 +1237,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function fsEl(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
   function setFull(on){
     document.body.classList.toggle('farm-full', on);
-    if (fullExit) fullExit.hidden = !on;
+    if (fullExit) fullExit.hidden = true;
+    if (fullBtn){ var fl = on ? '전체 화면 끝내기' : '전체 화면'; fullBtn.setAttribute('aria-label', fl); fullBtn.title = fl; }
     setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80);
   }
   function enterFull(){
@@ -1232,7 +1254,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function onFsChange(){ if (!fsEl() && document.body.classList.contains('farm-full')) setFull(false); }
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
-  if (fullBtn) fullBtn.addEventListener('click', enterFull);
+  if (fullBtn) fullBtn.addEventListener('click', function(){ if (document.body.classList.contains('farm-full')) exitFull(); else enterFull(); });
   if (fullExit){ fullExit.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); fullExit.addEventListener('click', exitFull); }
   window.addEventListener('hashchange', function(){
     if (location.hash !== '#farm'){ if (document.body.classList.contains('farm-full')) setFull(false); }
@@ -2444,14 +2466,20 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   function centerFarm(){
     if (!fieldScroll || farmCentered) return;
     var d = fieldScroll.scrollWidth - fieldScroll.clientWidth;
-    if (d > 4 && fieldScroll.clientWidth > 0){ fieldScroll.scrollLeft = d / 2; farmCentered = true; }
+    if (d > 4 && fieldScroll.clientWidth > 0){ fieldScroll.scrollLeft = d / 2; farmCentered = true; showSwipeToast(); }
+  }
+  function showSwipeToast(){
+    var t = document.getElementById('swipe-toast'); if (!t || !fieldScroll) return;
+    t.hidden = false;
+    setTimeout(function(){ t.hidden = true; }, 3300);
+    setTimeout(function(){ fieldScroll.addEventListener('scroll', function hide(){ t.hidden = true; fieldScroll.removeEventListener('scroll', hide); }); }, 500);
   }
   function setListMode(on){
     listMode = !!on;
     try { localStorage.setItem('leezm-list-mode', listMode ? '1' : '0'); } catch (e){}
     if (msgListEl) msgListEl.hidden = !listMode;
     if (fieldScroll) fieldScroll.hidden = listMode;
-    if (viewToggle){ viewToggle.textContent = listMode ? '목장으로 보기' : '리스트로 보기'; viewToggle.setAttribute('aria-pressed', String(listMode)); }
+    if (viewToggle){ var lb = listMode ? '목장으로 보기' : '리스트로 보기'; viewToggle.setAttribute('aria-label', lb); viewToggle.title = lb; viewToggle.setAttribute('aria-pressed', String(listMode)); }
     var fb = document.getElementById('full-btn'); if (fb) fb.hidden = listMode;
     if (listMode){ mlKey = ''; renderMsgList(); }
     else setTimeout(function(){ measureAll(); walkers.forEach(pickTarget); centerFarm(); }, 30);

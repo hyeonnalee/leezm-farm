@@ -136,6 +136,8 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 .farm-tools{position:absolute; top:12px; right:12px; z-index:30; display:flex; gap:8px}
 .tool-btn{appearance:none; border:0; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:#1F1F22; display:grid; place-items:center; cursor:pointer; padding:0}
 .tool-btn svg{width:20px; height:20px}
+.tool-btn.has-lb{width:auto; display:inline-flex; align-items:center; gap:6px; padding:0 16px 0 12px; border-radius:999px; font:inherit; font-size:14px; font-weight:700; white-space:nowrap}
+.tool-btn.has-lb svg{width:18px; height:18px}
 .tool-btn[aria-pressed="true"]{background:var(--red); color:#FFFFFF}
 .tool-btn:focus-visible{outline:3px solid var(--red); outline-offset:2px}
 .fs-btn .ic-cmp{display:none}
@@ -665,7 +667,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   </div>
   <div class="farm-stage">
   <div class="farm-tools">
-    <button type="button" class="tool-btn" id="view-toggle" aria-pressed="false" aria-label="목록으로 보기" title="목록으로 보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button type="button" class="tool-btn has-lb" id="view-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tool-lb" id="view-toggle-lb">목록으로 보기</span></button>
     <button type="button" class="tool-btn fs-btn" id="full-btn" aria-label="전체 화면" title="전체 화면"><svg class="ic-exp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ic-cmp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
   </div>
   <div class="swipe-toast" id="swipe-toast" hidden>좌우로 스와이프하여 양들을 구경하세요</div>
@@ -2501,7 +2503,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     try { localStorage.setItem('leezm-list-mode', listMode ? '1' : '0'); } catch (e){}
     if (msgListEl) msgListEl.hidden = !listMode;
     if (fieldScroll) fieldScroll.hidden = listMode;
-    if (viewToggle){ var lb = listMode ? '목장으로 보기' : '목록으로 보기'; viewToggle.setAttribute('aria-label', lb); viewToggle.title = lb; viewToggle.setAttribute('aria-pressed', String(listMode)); }
+    if (viewToggle){ var lb = listMode ? '목장으로 보기' : '목록으로 보기'; var lbEl = document.getElementById('view-toggle-lb'); if (lbEl) lbEl.textContent = lb; viewToggle.setAttribute('aria-pressed', String(listMode)); }
     var fb = document.getElementById('full-btn'); if (fb) fb.hidden = listMode;
     if (listMode){ mlKey = ''; renderMsgList(); }
     else setTimeout(function(){ measureAll(); walkers.forEach(pickTarget); centerFarm(); }, 30);

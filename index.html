@@ -171,6 +171,11 @@ body.farm-full #view-toggle{display:none}
 .ml-txt{flex:1; min-width:0}
 .ml-nick{margin:0; font-size:13px; color:var(--red); font-weight:700}
 .ml-msg{margin:2px 0 0; font-size:17px; font-weight:700; overflow-wrap:anywhere}
+.msg-list ul.admin{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.ml-tk{display:inline-flex; align-items:center; gap:4px; flex:none; background:#FFFFFF; border-radius:999px; padding:3px}
+.ml-tk button{appearance:none; border:0; width:28px; height:28px; border-radius:50%; background:var(--input); color:var(--ink); font:inherit; font-size:17px; font-weight:800; line-height:1; cursor:pointer}
+.ml-tk button:disabled{opacity:.35; cursor:default}
+.ml-tk b{min-width:30px; text-align:center; font-size:14px; color:var(--red)}
 .msg-empty{text-align:center; color:var(--muted); margin:40px 0}
 .heart-btn{appearance:none; border:0; border-radius:999px; background:#FFE3E5; color:var(--red); font:inherit; font-weight:800; font-size:15px; padding:6px 14px; cursor:pointer; flex:none; white-space:nowrap}
 .heart-btn:active{transform:scale(.94)}
@@ -2459,6 +2464,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   setInterval(function(){
     if (rouletteActive) renderRoulette(); renderAdminRoulette();
+    if (farmActive && listMode) renderMsgList();
     if (farmActive && !listMode) centerFarm();
     var yg = document.getElementById('yard-gift'), yw = document.getElementById('yard-wheel');
     if (yg && yg.hidden === !!isOwner) yg.hidden = !isOwner;
@@ -2483,23 +2489,42 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!listMode || !msgUl) return;
     var ordered = docs.slice().sort(function(a, b){ return ((b.data() || {}).createdAt || 0) - ((a.data() || {}).createdAt || 0); });
     var rows = [];
-    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, hk: w.hk, on: (myCounts[w.hk] | 0) > 0, wool: w.wool }); });
+    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', real: isOwner ? (w.realName || '') : '', tk: Math.max(1, (tickets[d.id] | 0) || 1), boss: isBossW(w), text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, hk: w.hk, on: (myCounts[w.hk] | 0) > 0, wool: w.wool }); });
+    msgUl.classList.toggle('admin', !!isOwner);
     var em = document.getElementById('msg-empty'); if (em) em.hidden = rows.length > 0;
-    var key = JSON.stringify(rows.map(function(r){ return [r.id, r.nick, r.text, r.hc, r.on]; }));
+    var key = JSON.stringify(rows.map(function(r){ return [r.id, r.nick, r.real, r.tk, r.boss, r.text, r.hc, r.on]; }) + (isOwner ? 'A' : ''));
     if (key === mlKey) return; mlKey = key;
     msgUl.replaceChildren();
     rows.forEach(function(r){
       var li = document.createElement('li');
       var sh = document.createElement('span'); sh.className = 'ml-sheep'; sh.innerHTML = sheepSVG(r.wool);
       var tx = document.createElement('div'); tx.className = 'ml-txt';
-      var nk = document.createElement('p'); nk.className = 'ml-nick'; nk.textContent = r.nick;
+      var nk = document.createElement('p'); nk.className = 'ml-nick'; nk.textContent = r.nick + (r.real ? ' (' + r.real + ')' : '');
       var ms = document.createElement('p'); ms.className = 'ml-msg'; ms.textContent = r.text;
       tx.append(nk, ms);
       var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'heart-btn'; hb.dataset.id = r.id; paintHeart(hb, r.hk); hb.setAttribute('aria-label', r.nick + '에게 하트 ' + (r.on ? '취소하기' : '보내기') + ', 지금 ' + r.hc + '개');
-      li.append(sh, tx, hb); msgUl.appendChild(li);
+      li.append(sh, tx);
+      if (isOwner && !r.boss){
+        var tc = document.createElement('span'); tc.className = 'ml-tk';
+        var mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.dataset.tid = r.id; mi.dataset.d = '-1'; mi.disabled = r.tk <= 1; mi.setAttribute('aria-label', (r.real || r.nick) + ' 응모권 1장 빼기');
+        var tb = document.createElement('b'); tb.textContent = r.tk + '장';
+        var pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.dataset.tid = r.id; pl.dataset.d = '1'; pl.setAttribute('aria-label', (r.real || r.nick) + ' 응모권 1장 더하기');
+        tc.append(mi, tb, pl); li.appendChild(tc);
+      }
+      li.appendChild(hb); msgUl.appendChild(li);
     });
   }
-  if (msgUl) msgUl.addEventListener('click', function(e){ var b = e.target.closest('.heart-btn'); if (!b) return; var w = walkers.get(b.dataset.id); if (w) addHeart(w.hk, b); });
+  if (msgUl) msgUl.addEventListener('click', function(e){
+    var tbt = e.target.closest('.ml-tk button');
+    if (tbt){
+      if (!isOwner || !db) return;
+      var id = tbt.dataset.tid, cur = Math.max(1, (tickets[id] | 0) || 1), nx = Math.max(1, Math.min(99, cur + (+tbt.dataset.d)));
+      if (nx === cur) return;
+      tickets[id] = nx; rtKey = ''; mlKey = ''; renderMsgList(); renderAdminRoulette(); if (rouletteActive) renderRoulette();
+      db.collection('tickets').doc(id).set({ n: nx }).catch(function(){ busyStatus('응모권을 저장하지 못했어요. 다시 시도해 주세요.'); });
+      return;
+    }
+    var b = e.target.closest('.heart-btn'); if (!b) return; var w = walkers.get(b.dataset.id); if (w) addHeart(w.hk, b); });
   var popHeartBtn = document.getElementById('pop-heart');
   if (popHeartBtn) popHeartBtn.addEventListener('click', function(){ var w = popId && walkers.get(popId); if (w) addHeart(w.hk, popHeartBtn); });
   function centerFarm(){

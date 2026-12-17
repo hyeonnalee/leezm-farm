@@ -94,6 +94,7 @@ a{color:inherit}
 .msg-box textarea{display:block; padding-bottom:30px}
 .msg-box .len{position:absolute; right:14px; bottom:10px; pointer-events:none}
 .row.row-end{justify-content:flex-end}
+.pub-note{margin:4px 0 -6px; font-size:13px; color:var(--muted); text-align:right}
 .send{
   appearance:none; background:var(--red); color:var(--on-red); border:0; border-radius:999px;
   padding:12px 26px; font:inherit; font-weight:700; cursor:pointer;
@@ -614,7 +615,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="hero-inner">
       <p class="kicker">2026 리즘 송년회</p>
       <h1>리즘인들의 내년 목표는?</h1>
-      <p class="lead">내년에 꼭 이루고싶은 목표를 작성해주세요.<span class="lead-note">*남기신 메시지는 목장 내 리즘인들에게 모두 공유됩니다.</span></p>
+      <p class="lead">내년에 꼭 이루고 싶은 목표를 남겨 주세요.</p>
     </div>
     <div class="march" aria-hidden="true"><div class="march-track" id="march"></div></div>
   </header>
@@ -623,18 +624,20 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="compose">
       <div>
         <label for="name">이름</label>
-        <input id="name" type="text" maxlength="12" autocomplete="off" placeholder="이름" aria-describedby="name-hint">
-        <p class="name-hint" id="name-hint">운영진 식별을 위한 자리 이름표에 적힌 이름을 적어주세요. 목장에서는 랜덤 별명으로 보여요.</p>
+        <input id="name" type="text" maxlength="12" autocomplete="off" placeholder="이름표에 적힌 이름" aria-describedby="name-hint">
+        <p class="name-hint" id="name-hint">운영진 확인에만 사용되고, 목장에서는 랜덤 별명으로 보여요.</p>
       </div>
       <div>
-        <label for="msg">메시지</label>
+        <label for="msg">나의 목표</label>
         <div class="msg-box">
-          <textarea id="msg" maxlength="10" placeholder="2027 붉은 양의 해에 이루고싶은 목표를 적어주세요. 좋은 일이 있을지도?"></textarea>
+          <textarea id="msg" maxlength="10" placeholder="예: 매일 운동하기" aria-describedby="msg-hint"></textarea>
           <span class="len" id="len">0 / 10</span>
         </div>
+        <p class="name-hint" id="msg-hint">10자 이내로 입력해 주세요.</p>
       </div>
+      <p class="pub-note">*남긴 목표는 목장에서 모든 리즘인이 볼 수 있어요.</p>
       <div class="row row-end">
-        <button type="button" class="send" id="send">양 풀어놓기</button>
+        <button type="button" class="send" id="send">목표 남기기</button>
       </div>
       <p class="status" id="status" aria-live="polite">목장 문을 여는 중…</p>
       <p class="note" id="note" hidden></p>
@@ -966,7 +969,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       var data = mine.data() || {};
       if (!msgIn.value) msgIn.value = String(data.text || '');
       var rn = ''; try { rn = localStorage.getItem('leezm-myname') || ''; } catch (e){} if (rn) nameIn.value = rn;
-      sendBtn.textContent = '메시지 수정하기';
+      sendBtn.textContent = '목표 수정하기';
       updateLen();
     }
     prefilled = true;

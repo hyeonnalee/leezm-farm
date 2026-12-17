@@ -157,6 +157,7 @@ body.farm-full #view-toggle{display:none}
 .msg-empty{text-align:center; color:var(--muted); margin:40px 0}
 .heart-btn{appearance:none; border:0; border-radius:999px; background:#FFE3E5; color:var(--red); font:inherit; font-weight:800; font-size:15px; padding:6px 14px; cursor:pointer; flex:none; white-space:nowrap}
 .heart-btn:active{transform:scale(.94)}
+.heart-btn.on{background:var(--red); color:#FFFFFF}
 .heart-btn:focus-visible{outline:2px solid var(--red); outline-offset:2px}
 .pop-heart-row{display:flex; justify-content:flex-start; margin:-6px 0 16px}
 .pop-heart-row .heart-btn{font-size:17px; padding:8px 18px}
@@ -1333,9 +1334,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       var x = d.data() || {}, c = x.counts;
       if (!c || typeof c !== 'object'){ c = {}; var ids = x.ids || {}; Object.keys(ids).forEach(function(k){ if (ids[k]) c[k] = 1; }); }
       if (d.id === myId){ mineSeen = true; if (heartPending) c = myCounts; else myCounts = Object.assign({}, c); }
-      Object.keys(c).forEach(function(k){ heartCount[k] = (heartCount[k] || 0) + (c[k] | 0); });
+      Object.keys(c).forEach(function(k){ if ((c[k] | 0) > 0) heartCount[k] = (heartCount[k] || 0) + 1; });
     });
-    if (!mineSeen && heartPending) Object.keys(myCounts).forEach(function(k){ heartCount[k] = (heartCount[k] || 0) + (myCounts[k] | 0); });
+    if (!mineSeen && heartPending) Object.keys(myCounts).forEach(function(k){ if ((myCounts[k] | 0) > 0) heartCount[k] = (heartCount[k] || 0) + 1; });
   }
   function floatHeart(btn){
     var b = btn.getBoundingClientRect(); if (!b.width) return;
@@ -1345,16 +1346,17 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     host.appendChild(f);
     setTimeout(function(){ f.remove(); }, 950);
   }
-  function heartText(hk){ return '♥ ' + (heartCount[hk] || 0); }
+  function heartText(hk){ return ((myCounts[hk] | 0) > 0 ? '♥ ' : '♡ ') + (heartCount[hk] || 0); }
+  function paintHeart(b, hk){ var on = (myCounts[hk] | 0) > 0; b.textContent = heartText(hk); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function refreshHeartUI(){
-    if (popId){ var w = walkers.get(popId), b = document.getElementById('pop-heart'); if (w && b) b.textContent = heartText(w.hk); }
+    if (popId){ var w = walkers.get(popId), b = document.getElementById('pop-heart'); if (w && b) paintHeart(b, w.hk); }
     renderMsgList();
   }
   function addHeart(hk, btn){
     if (!db || !myId || !hk) return;
-    myCounts[hk] = (myCounts[hk] | 0) + 1; heartPending = true;
-    heartCount[hk] = (heartCount[hk] || 0) + 1;
-    if (btn) floatHeart(btn);
+    var had = (myCounts[hk] | 0) > 0; heartPending = true;
+    if (had){ delete myCounts[hk]; heartCount[hk] = Math.max(0, (heartCount[hk] || 0) - 1); }
+    else { myCounts[hk] = 1; heartCount[hk] = (heartCount[hk] || 0) + 1; if (btn) floatHeart(btn); }
     refreshHeartUI();
     clearTimeout(heartTimer);
     heartTimer = setTimeout(async function(){
@@ -1392,7 +1394,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!d || !db) return;
     popId = w.id;
     popWho.textContent = (w.nameShown || '리즘인') + (isOwner && w.realName ? ' · ' + w.realName : '');
-    var ph = document.getElementById('pop-heart'); if (ph) ph.textContent = heartText(w.hk);
+    var ph = document.getElementById('pop-heart'); if (ph) paintHeart(ph, w.hk);
     popMsg.textContent = String((d.data() || {}).text || '');
     popEditBtn.hidden = !mine;
     $('#pop-remove').hidden = !isOwner;
@@ -2445,9 +2447,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!listMode || !msgUl) return;
     var ordered = docs.slice().sort(function(a, b){ return ((b.data() || {}).createdAt || 0) - ((a.data() || {}).createdAt || 0); });
     var rows = [];
-    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, wool: w.wool }); });
+    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, hk: w.hk, on: (myCounts[w.hk] | 0) > 0, wool: w.wool }); });
     var em = document.getElementById('msg-empty'); if (em) em.hidden = rows.length > 0;
-    var key = JSON.stringify(rows.map(function(r){ return [r.id, r.nick, r.text, r.hc]; }));
+    var key = JSON.stringify(rows.map(function(r){ return [r.id, r.nick, r.text, r.hc, r.on]; }));
     if (key === mlKey) return; mlKey = key;
     msgUl.replaceChildren();
     rows.forEach(function(r){
@@ -2457,7 +2459,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       var nk = document.createElement('p'); nk.className = 'ml-nick'; nk.textContent = r.nick;
       var ms = document.createElement('p'); ms.className = 'ml-msg'; ms.textContent = r.text;
       tx.append(nk, ms);
-      var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'heart-btn'; hb.dataset.id = r.id; hb.textContent = '♥ ' + r.hc; hb.setAttribute('aria-label', r.nick + '에게 하트 보내기, 지금 ' + r.hc + '개');
+      var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'heart-btn'; hb.dataset.id = r.id; paintHeart(hb, r.hk); hb.setAttribute('aria-label', r.nick + '에게 하트 ' + (r.on ? '취소하기' : '보내기') + ', 지금 ' + r.hc + '개');
       li.append(sh, tx, hb); msgUl.appendChild(li);
     });
   }

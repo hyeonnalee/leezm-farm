@@ -655,7 +655,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <p class="count" id="count">양 <b>0</b>마리가 놀고 있어요</p>
       <p class="hint">양을 누르면 하트를 보낼 수 있어요. 끌어서 옮길 수도 있어요.</p>
     </div>
-    <div class="bar-links"><a href="#write">메시지 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
+    <div class="bar-links"><a href="#write" id="write-link">목표 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
   </div>
   <div class="farm-stage">
   <div class="farm-tools">
@@ -1323,6 +1323,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var n = ordered.length;
     countEl.replaceChildren('양 ', Object.assign(document.createElement('b'), { textContent: String(n) }), '마리가 놀고 있어요');
     toFarm.textContent = n ? '목장 구경하기 (양 ' + n + '마리)' : '목장 구경하기';
+    var wl = document.getElementById('write-link'); if (wl) wl.textContent = (myId && docs.some(function(d){ return d.id === myId; })) ? '목표 수정하기' : '목표 남기기';
     emptyEl.hidden = n > 0;
     loaded = true;
     renderAdminWolf();

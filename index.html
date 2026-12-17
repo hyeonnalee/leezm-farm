@@ -132,6 +132,15 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 }
 .field{position:relative; overflow:hidden; height:100%; background:var(--field)}
 .walker{touch-action:none}
+.walker.drop{animation:sheepDrop 1.25s both}
+@keyframes sheepDrop{
+  0%{translate:0 var(--dropY, -600px); animation-timing-function:cubic-bezier(.5,0,1,.6)}
+  60%{translate:0 0; animation-timing-function:cubic-bezier(0,.4,.5,1)}
+  74%{translate:0 -34px; animation-timing-function:cubic-bezier(.5,0,1,.6)}
+  86%{translate:0 0; animation-timing-function:cubic-bezier(0,.4,.5,1)}
+  93%{translate:0 -9px; animation-timing-function:cubic-bezier(.5,0,1,.6)}
+  100%{translate:0 0}
+}
 .farm-stage{position:relative; max-width:1400px; margin:0 auto}
 .farm-tools{position:absolute; top:12px; right:12px; z-index:30; display:flex; gap:8px}
 .tool-btn{appearance:none; border:0; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:#1F1F22; display:grid; place-items:center; cursor:pointer; padding:0}
@@ -1193,10 +1202,16 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var b = bounds(w);
     OB = obstacle();
     if (w.entering){
-      w.x = -w.w; w.y = b.minY + Math.random() * (b.maxY - b.minY);
-      w.tx = 20 + Math.random() * Math.max(0, b.maxX * 0.5); w.ty = w.y; w.path = null;
-      if (OB && (hitAt(w, w.tx, w.ty) || !segFree(w, w.x, w.y, w.tx, w.ty))) pickTarget(w);
+      for (var k2 = 0; k2 < 40; k2++){ w.x = Math.random() * b.maxX; w.y = b.minY + Math.random() * (b.maxY - b.minY); if (!hitAt(w, w.x, w.y)) break; }
       w.entering = false;
+      w.pauseUntil = now + (reduceMotion ? 0 : 1500);
+      pickTarget(w);
+      if (!reduceMotion){
+        var el = w.el;
+        el.style.setProperty('--dropY', (-(w.y + (w.h || 160) + 60)).toFixed(0) + 'px');
+        el.classList.remove('drop'); void el.offsetWidth; el.classList.add('drop');
+        el.addEventListener('animationend', function done(e){ if (e.target !== el) return; el.classList.remove('drop'); el.removeEventListener('animationend', done); });
+      }
     } else {
       for (var k = 0; k < 40; k++){ w.x = Math.random() * b.maxX; w.y = b.minY + Math.random() * (b.maxY - b.minY); if (!hitAt(w, w.x, w.y)) break; }
       w.pauseUntil = now + Math.random() * 3000;

@@ -451,15 +451,18 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .r-head h1{margin:0; font-size:clamp(40px,7vw,64px); color:#FFFFFF}
 .r-head p{margin:6px 0 0; opacity:.85}
 .r-stage{margin:0 auto}
-.roulette{--rw:min(1100px, 96vw, calc((100vh - 230px) * 1.6))}
+.roulette{--rw:min(1000px, calc((100vh - 250px) / 0.92), calc((100vw - 480px) / 0.613))}
 .r-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:0 0 14px}
 .r-spin.alt{background:#FFFFFF; color:var(--red)}
-.r-wheel-wrap{position:relative; width:100%; height:calc(var(--rw) * 0.6); overflow:hidden}
-.r-wheel-wrap .r-wheel{position:absolute; left:50%; top:0; width:var(--rw); transform:translateX(-50%)}
-.r-stage .r-card{max-width:900px; margin:18px auto 0; max-height:none}
-.r-stage .r-list{columns:3}
+.r-main{display:flex; gap:32px; justify-content:center; align-items:flex-start}
+.r-wheel-wrap{position:relative; flex:none; width:calc(var(--rw) * 0.613); height:calc(var(--rw) * 0.92); overflow:hidden}
+.r-wheel-wrap .r-wheel{position:absolute; right:0; top:0; width:var(--rw)}
+.r-stage .r-card{flex:0 1 380px; min-width:260px; margin:0; max-height:calc(var(--rw) * 0.92); overflow:auto}
+.r-stage .r-list{columns:1}
 .r-ground{display:none}
-@media (max-width:720px){ .roulette{--rw:min(170vw, calc((100svh - 230px) * 1.6))} .r-stage .r-list{columns:1} .r-spin{font-size:18px; padding:12px 28px} }
+@media (max-width:720px){ .roulette{--rw:min(150vw, calc((100svh - 200px) / 0.92))}
+ .r-main{flex-direction:column; align-items:center; gap:18px}
+ .r-stage .r-card{flex:none; width:100%; max-height:none} .r-stage .r-list{columns:1} .r-spin{font-size:18px; padding:12px 28px} }
 .r-left{display:flex; flex-direction:column; align-items:center}
 .r-wheel{width:min(92vw,600px,70vh)}
 .r-wheel svg{display:block; width:100%; height:auto; overflow:visible}
@@ -789,8 +792,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <button type="button" class="r-spin" id="r-spin-main">1등 상 뽑기</button>
       <button type="button" class="r-spin alt" id="r-spin-rest">남은 상품 뽑기</button>
     </div>
-    <div class="r-wheel-wrap"><div class="r-wheel" id="r-wheel"></div></div>
-    <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">응모 현황</h2><p class="r-sum" id="r-sum"></p><ul class="r-list" id="r-list"></ul></section>
+    <div class="r-main">
+      <div class="r-wheel-wrap"><div class="r-wheel" id="r-wheel"></div></div>
+      <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">응모 현황</h2><p class="r-sum" id="r-sum"></p><ul class="r-list" id="r-list"></ul></section>
+    </div>
   </div>
 </main>
 
@@ -2273,7 +2278,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.n]; }));
     if (key !== rKey){
       rKey = key;
-      rWheel.innerHTML = '<svg viewBox="0 -8 240 248" role="img" aria-label="행운의 룰렛">' + wheelSVG(rEntries, true) + '</svg>';
+      rWheel.innerHTML = '<svg viewBox="4 14 248 228" role="img" aria-label="행운의 룰렛"><g transform="rotate(90 120 128)">' + wheelSVG(rEntries, true) + '</g></svg>';
       var g = rWheel.querySelector('.spin'); if (g) g.style.transform = 'rotate(' + rRot + 'deg)';
       var rows = rEntries.map(function(e, i){ return { e: e, c: rColor(i, rEntries.length) }; });
       rows.sort(function(a, b){ return b.e.n - a.e.n; });

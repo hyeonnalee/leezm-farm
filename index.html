@@ -1950,10 +1950,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 시상식 ---------- */
   var viewAward = $('#view-award'), awardActive = false, awardTab = 'personal', awardBusy = false;
-  var awards = { personal: ['', '', ''], team: ['', '', '', '', '', ''] };
-  var A_RANKS = { personal: [1, 2, 3], team: [1, 2, 3, 4, 5, 6] };
+  var awards = { personal: [''], team: ['', '', '', '', '', ''] };
+  var A_RANKS = { personal: [1], team: [1, 2, 3, 4, 5, 6] };
   var A_PRIZES = {
-    personal: ['다이슨 헤어드라이어', '풀리오 종아리 마사지기', 'JBL GO 5 블루투스 스피커'],
+    personal: ['DJI Osmo Pocket 3 크리에이터 콤보 짐벌카메라'],
     team: ['네스프레소 버츄오 팝', '1등급 한우 구이', '까사스디후알도 엑스트라버진 올리브오일', '룩트 플레이버 버터 2종', '러쉬 샴푸바', '댄케이크 싱글서브 버터쿠키 18입']
   };
   var A_KEY = 'leezm-award-v2', awardShown = loadAwardShown();
@@ -2607,13 +2607,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
         box.append(lb, inp);
       }
     }
-    build(document.getElementById('aa-personal'), 'personal', 3, '이름 (여러 명은 쉼표로)');
+    build(document.getElementById('aa-personal'), 'personal', 1, '이름');
     build(document.getElementById('aa-team'), 'team', 6, '예: 3팀');
     save.addEventListener('click', async function(){
       if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
       save.disabled = true;
       try {
-        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 3), team: readAwardInputs('team', 6), updatedAt: Date.now() });
+        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 1), team: readAwardInputs('team', 6), updatedAt: Date.now() });
         busyStatus('시상 명단을 저장했어요.');
       } catch (e){ busyStatus('명단을 저장하지 못했어요. 다시 시도해 주세요.'); }
       finally { save.disabled = false; }
@@ -2697,7 +2697,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       db.collection('awards').onSnapshot(function(snap){
         var d = snap.docs.find(function(x){ return x.id === 'main'; }), x = d ? (d.data() || {}) : {};
         function arr(a, n){ var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(a) && typeof a[i] === 'string' ? a[i] : ''); return out; }
-        awards = { personal: arr(x.personal, 3), team: arr(x.team, 6) };
+        awards = { personal: arr(x.personal, 1), team: arr(x.team, 6) };
         fillAwardInputs();
         if (awardActive) renderAward();
       }, function(){});

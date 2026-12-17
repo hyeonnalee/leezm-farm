@@ -1999,7 +1999,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', dr + '등 ' + (on ? '다시 보기' : '발표하기'));
       var rk = document.createElement('span'); rk.className = 'a-rank'; rk.textContent = dr + '등';
       var tx = document.createElement('span'); tx.className = 'a-txt';
-      var pz = document.createElement('span'); pz.className = 'a-prize'; pz.textContent = A_PRIZES[awardTab][r - 1] || '';
+      var pz = document.createElement('span'); pz.className = 'a-prize'; pz.textContent = on ? (A_PRIZES[awardTab][r - 1] || '') : ''; pz.hidden = !on;
       var nm = document.createElement('span'); nm.className = 'a-name'; nm.textContent = on ? (list[r - 1] || '(미정)') : '?';
       tx.append(pz, nm); li.append(rk, tx); aBoard.appendChild(li);
     }

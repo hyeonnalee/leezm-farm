@@ -451,18 +451,21 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 .r-head h1{margin:0; font-size:clamp(40px,7vw,64px); color:#FFFFFF}
 .r-head p{margin:6px 0 0; opacity:.85}
 .r-stage{margin:0 auto}
-.roulette{--rw:min(1000px, calc((100vh - 250px) / 0.92), calc((100vw - 480px) / 0.613))}
+.roulette{--rw:min(1100px, calc((100vh - 200px) / 0.919), calc(100vw - 460px))}
 .r-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:0 0 14px}
 .r-spin.alt{background:#FFFFFF; color:var(--red)}
-.r-main{display:flex; gap:32px; justify-content:center; align-items:flex-start}
-.r-wheel-wrap{position:relative; flex:none; width:calc(var(--rw) * 0.613); height:calc(var(--rw) * 0.92); overflow:hidden}
-.r-wheel-wrap .r-wheel{position:absolute; right:0; top:0; width:var(--rw)}
-.r-stage .r-card{flex:0 1 380px; min-width:260px; margin:0; max-height:calc(var(--rw) * 0.92); overflow:auto}
+.r-main{display:grid; grid-template-columns:auto minmax(260px, 380px); grid-template-rows:auto 1fr; grid-template-areas:"wheel act" "wheel card"; gap:16px 32px; justify-content:center; align-items:start}
+.r-main .r-actions{grid-area:act; margin:0; flex-wrap:nowrap}
+.r-main .r-spin{flex:1 1 0; padding:14px 10px; font-size:18px; white-space:nowrap}
+.r-wheel-wrap{grid-area:wheel; position:relative; width:var(--rw); height:calc(var(--rw) * 0.919)}
+.r-wheel-wrap .r-wheel{width:100%}
+.r-stage .r-card{grid-area:card; margin:0; max-height:calc(var(--rw) * 0.919 - 72px); overflow:auto}
 .r-stage .r-list{columns:1}
 .r-ground{display:none}
-@media (max-width:720px){ .roulette{--rw:min(150vw, calc((100svh - 200px) / 0.92))}
- .r-main{flex-direction:column; align-items:center; gap:18px}
- .r-stage .r-card{flex:none; width:100%; max-height:none} .r-stage .r-list{columns:1} .r-spin{font-size:18px; padding:12px 28px} }
+@media (max-width:720px){ .roulette{--rw:min(calc(100vw - 32px), calc((100svh - 260px) / 0.919))}
+ .r-main{grid-template-columns:1fr; grid-template-rows:auto; grid-template-areas:"act" "wheel" "card"; justify-items:center; gap:14px}
+ .r-main .r-actions{width:100%}
+ .r-stage .r-card{width:100%; max-height:none} .r-stage .r-list{columns:1} .r-spin{font-size:18px; padding:12px 28px} }
 .r-left{display:flex; flex-direction:column; align-items:center}
 .r-wheel{width:min(92vw,600px,70vh)}
 .r-wheel svg{display:block; width:100%; height:auto; overflow:visible}
@@ -788,11 +791,11 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <header class="r-head"><h1>행운의 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p></header>
   <p class="r-note" id="r-note" hidden>행운의 룰렛은 관리자만 볼 수 있어요.</p>
   <div class="r-stage" hidden>
-    <div class="r-actions">
-      <button type="button" class="r-spin" id="r-spin-main">1등 상 뽑기</button>
-      <button type="button" class="r-spin alt" id="r-spin-rest">남은 상품 뽑기</button>
-    </div>
     <div class="r-main">
+      <div class="r-actions">
+        <button type="button" class="r-spin" id="r-spin-main">1등 상 뽑기</button>
+        <button type="button" class="r-spin alt" id="r-spin-rest">남은 상품 뽑기</button>
+      </div>
       <div class="r-wheel-wrap"><div class="r-wheel" id="r-wheel"></div></div>
       <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">응모 현황</h2><p class="r-sum" id="r-sum"></p><ul class="r-list" id="r-list"></ul></section>
     </div>
@@ -2229,7 +2232,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       if (labels && e.name){
         var am = (a0 + a1) / 2, flip = Math.cos(am + (off || 0)) < 0, deg = am * 180 / Math.PI + (flip ? 180 : 0);
         var dark = c === '#F5ECD7' || c === '#FFFFFF' || c === '#F2C230' || c === '#E8A33D';
-        var fs = Math.max(4.2, Math.min(8, (a1 - a0) * R * 0.62));
+        var fs = Math.max(4.2, Math.min(off ? 11 : 8, (a1 - a0) * R * 0.62));
         txt += '<text x="' + (flip ? cx - R * 0.9 : cx + R * 0.9) + '" y="' + cy + '" transform="rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')" text-anchor="' + (flip ? 'start' : 'end') + '" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="800" fill="' + (dark ? '#1F1F22' : '#FFFFFF') + '">' + rEsc(e.name) + '</text>';
       }
       if (n > 1) pegs += '<circle cx="' + (cx + (R + 1) * Math.cos(a0)).toFixed(2) + '" cy="' + (cy + (R + 1) * Math.sin(a0)).toFixed(2) + '" r="' + (labels ? 2 : 3.6) + '" fill="#F2C230"/>';

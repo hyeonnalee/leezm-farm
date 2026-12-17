@@ -90,6 +90,10 @@ a{color:inherit}
 .compose input:disabled,.compose textarea:disabled{opacity:.6}
 .row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
 .len{font-size:13px; color:var(--muted)}
+.msg-box{position:relative}
+.msg-box textarea{display:block; padding-bottom:30px}
+.msg-box .len{position:absolute; right:14px; bottom:10px; pointer-events:none}
+.row.row-end{justify-content:flex-end}
 .send{
   appearance:none; background:var(--red); color:var(--on-red); border:0; border-radius:999px;
   padding:12px 26px; font:inherit; font-weight:700; cursor:pointer;
@@ -624,10 +628,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       </div>
       <div>
         <label for="msg">메시지</label>
-        <textarea id="msg" maxlength="10" placeholder="2027 붉은 양의 해에 이루고싶은 목표를 적어주세요. 좋은 일이 있을지도? (10자 이내)"></textarea>
+        <div class="msg-box">
+          <textarea id="msg" maxlength="10" placeholder="2027 붉은 양의 해에 이루고싶은 목표를 적어주세요. 좋은 일이 있을지도?"></textarea>
+          <span class="len" id="len">0 / 10</span>
+        </div>
       </div>
-      <div class="row">
-        <span class="len" id="len">0 / 10</span>
+      <div class="row row-end">
         <button type="button" class="send" id="send">양 풀어놓기</button>
       </div>
       <p class="status" id="status" aria-live="polite">목장 문을 여는 중…</p>

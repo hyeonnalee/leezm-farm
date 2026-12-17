@@ -2215,7 +2215,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   var R_PAL = ['#D7262F', '#F5ECD7', '#2F7D3A', '#F2C230', '#A51C24', '#FFFFFF', '#256040', '#E8A33D'];
   function rColor(i, n){ var c = R_PAL[i % R_PAL.length]; if (i === n - 1 && n > 1 && c === R_PAL[0]) c = R_PAL[2]; return c; }
   function rEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function wheelSVG(entries, labels){
+  function wheelSVG(entries, labels, off){
     var R = 100, cx = 120, cy = 128, total = 0, a0 = -Math.PI / 2, segs = '', txt = '', pegs = '', n = entries.length;
     entries.forEach(function(e){ total += e.n; });
     if (!total) total = 1;
@@ -2227,7 +2227,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
         segs += '<path d="M' + cx + ' ' + cy + ' L' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + R + ' ' + R + ' 0 ' + ((a1 - a0) > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="' + c + '"/>';
       }
       if (labels && e.name){
-        var am = (a0 + a1) / 2, flip = Math.cos(am) < 0, deg = am * 180 / Math.PI + (flip ? 180 : 0);
+        var am = (a0 + a1) / 2, flip = Math.cos(am + (off || 0)) < 0, deg = am * 180 / Math.PI + (flip ? 180 : 0);
         var dark = c === '#F5ECD7' || c === '#FFFFFF' || c === '#F2C230' || c === '#E8A33D';
         var fs = Math.max(4.2, Math.min(8, (a1 - a0) * R * 0.62));
         txt += '<text x="' + (flip ? cx - R * 0.9 : cx + R * 0.9) + '" y="' + cy + '" transform="rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')" text-anchor="' + (flip ? 'start' : 'end') + '" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="800" fill="' + (dark ? '#1F1F22' : '#FFFFFF') + '">' + rEsc(e.name) + '</text>';
@@ -2278,7 +2278,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.n]; }));
     if (key !== rKey){
       rKey = key;
-      rWheel.innerHTML = '<svg viewBox="4 14 248 228" role="img" aria-label="행운의 룰렛"><g transform="rotate(90 120 128)">' + wheelSVG(rEntries, true) + '</g></svg>';
+      rWheel.innerHTML = '<svg viewBox="4 14 248 228" role="img" aria-label="행운의 룰렛"><g transform="rotate(90 120 128)">' + wheelSVG(rEntries, true, Math.PI / 2) + '</g></svg>';
       var g = rWheel.querySelector('.spin'); if (g) g.style.transform = 'rotate(' + rRot + 'deg)';
       var rows = rEntries.map(function(e, i){ return { e: e, c: rColor(i, rEntries.length) }; });
       rows.sort(function(a, b){ return b.e.n - a.e.n; });

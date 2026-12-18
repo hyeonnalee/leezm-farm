@@ -718,17 +718,17 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
 @media (prefers-reduced-motion:reduce){ .fw-s,.fw-cs,.fw-hs{animation:none} }
 #view-award, #view-award *, dialog.pop.a-pop, dialog.pop.a-pop *{text-shadow:none !important}
 /* ===== 행운의 룰렛 (그린 & 레드 테마) ===== */
-#view-roulette.roulette{--rw:min(1100px, calc((100vh - 250px) / 1.033), calc(100vw - 420px)); font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif; color:#F7E8CB;
+#view-roulette.roulette{--r-gap:clamp(24px,3vw,48px); --r-cardw:320px; --rw:min(1100px, calc((100vh - 250px) / 1.033), calc(100vw - 420px)); font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif; color:#F7E8CB;
   background:radial-gradient(ellipse 120% 80% at 50% 40%, rgba(0,0,0,0), rgba(0,0,0,.35)), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 64px, rgba(0,0,0,.05) 64px 128px), #0E3B22;
   padding:18px clamp(16px,3vw,48px) 32px}
 #view-roulette .r-stars, #view-roulette .r-ground{display:none}
 #view-roulette .r-bar{max-width:none}
 #view-roulette .r-bar a{color:#F7E8CB; font-size:var(--fs-stage-sm)}
-#view-roulette .r-head{position:relative; text-align:center; margin:30px 0 18px; padding:0 clamp(70px,11vw,150px)}
+#view-roulette .r-head{position:relative; text-align:center; margin:30px 0 18px; padding:0 calc(clamp(70px,11vw,150px) + var(--r-gap) + var(--r-cardw)) 0 clamp(70px,11vw,150px)}
 #view-roulette .r-head h1{font-family:"Gasoek One","Noto Sans KR",sans-serif; font-weight:400; font-size:var(--fs-display); line-height:1.15; letter-spacing:0; color:#F7E8CB}
 #view-roulette .r-head p{margin:6px 0 0; font-size:var(--fs-stage-md); opacity:.8}
 .r-deco-stars{position:absolute; right:0; top:-6px; width:clamp(90px,10vw,140px); height:auto; pointer-events:none}
-#view-roulette .r-main{grid-template-columns:auto minmax(240px, 320px); gap:14px clamp(24px,3vw,48px); justify-content:center}
+#view-roulette .r-main{grid-template-columns:var(--rw) var(--r-cardw); gap:14px var(--r-gap); justify-content:center}
 #view-roulette .r-wheel-wrap{height:calc(var(--rw) * 1.033)}
 #view-roulette .r-wheel svg text{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif}
 #view-roulette .r-actions{display:none !important}
@@ -754,7 +754,7 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
 #view-roulette .r-list .nm{font-weight:800; color:#F7E8CB}
 #view-roulette .r-list .tk{color:#F7E8CB; font-weight:700; text-align:right}
 #view-roulette .r-list .pc{color:#F7E8CB; font-size:var(--fs-stage-md); text-align:right; min-width:0}
-@media (max-width:720px){ #view-roulette.roulette{--rw:min(calc(100vw - 32px), calc((100svh - 240px) / 1.033))} #view-roulette .r-main{grid-template-areas:"wheel" "card"} #view-roulette .r-head{padding:0 60px} #view-roulette .r-card{max-height:none} }
+@media (max-width:720px){ #view-roulette.roulette{--rw:min(calc(100vw - 32px), calc((100svh - 240px) / 1.033))} #view-roulette .r-main{grid-template-columns:minmax(0,var(--rw)); grid-template-areas:"wheel" "card"} #view-roulette .r-head{padding:0 60px} #view-roulette .r-card{max-height:none} }
 dialog.pop.r-pop{background:#F7E8CB; color:#0E3B22; border-radius:18px; box-shadow:0 30px 70px rgba(0,20,10,.55), inset 0 0 0 1px #fff7e4}
 dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 .r-pop .r-pop-k{background:#B81C1C; color:#F7E8CB; font-family:"Noto Sans KR",sans-serif}

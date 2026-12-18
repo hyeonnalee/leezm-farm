@@ -2465,7 +2465,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
   function isStaffW(w){ var n = String((w && w.realName) || '').replace(/\s/g, ''); return !!n && STAFF.indexOf(n) >= 0; }
   function rEntriesNow(all){
     var out = [];
-    walkers.forEach(function(w, id){ if (isBossW(w) || isStaffW(w) || (!all && rWinners.indexOf(id) >= 0)) return; var nk = w.nameShown || '양', rl = isOwner ? (w.realName || '') : ''; out.push({ id: id, name: rl || nk, label: rl ? nk + ' (' + rl + ')' : nk, n: Math.max(1, (tickets[id] | 0) || 1) }); });
+    walkers.forEach(function(w, id){ if (isBossW(w) || isStaffW(w) || (!all && rWinners.indexOf(id) >= 0)) return; var nk = w.nameShown || '양', rl = isOwner ? (w.realName || '') : ''; out.push({ id: id, name: rl || nk, label: rl || nk, n: Math.max(1, (tickets[id] | 0) || 1) }); });
     return out;
   }
   function rB(v){ var b = document.createElement('b'); b.textContent = String(v); return b; }

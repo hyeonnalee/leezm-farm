@@ -153,6 +153,9 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 body.farm-full .fs-btn .ic-exp{display:none}
 body.farm-full .fs-btn .ic-cmp{display:block}
 body.farm-full .farm-tools{position:fixed; z-index:30001; top:14px; right:14px}
+.farm-admin{position:absolute; top:12px; left:12px; z-index:30; display:flex; gap:8px}
+.farm-admin[hidden]{display:none}
+body.farm-full .farm-admin{position:fixed; z-index:30001; top:14px; left:14px}
 body.farm-full #view-toggle{display:none}
 .msg-list{padding-top:56px}
 .farm-stage .msg-list{padding-left:20px; padding-right:20px}
@@ -686,6 +689,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div class="bar-links"><a href="#write" id="write-link">목표 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
   </div>
   <div class="farm-stage">
+  <div class="farm-admin" id="farm-admin" hidden>
+    <button type="button" class="tool-btn has-lb" id="go-award"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19v-3.5h-19z"/><path d="M12 5.5v15"/><path d="M12 5.5C10.5 2.5 7 2.8 7.4 4.8 7.7 6 10 5.5 12 5.5zM12 5.5c1.5-3 5-2.7 4.6-.7C16.3 6 14 5.5 12 5.5z"/></svg><span class="tool-lb">시상식</span></button>
+    <button type="button" class="tool-btn has-lb" id="go-roulette"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M12 4.5v17M3.5 13h17M6 7l12 12M18 7L6 19"/><path d="M9.5 1.8h5L12 5z" fill="currentColor"/><circle cx="12" cy="13" r="2" fill="currentColor"/></svg><span class="tool-lb">행운의 룰렛</span></button>
+  </div>
   <div class="farm-tools">
     <button type="button" class="tool-btn has-lb" id="view-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tool-lb" id="view-toggle-lb">목록으로 보기</span></button>
     <button type="button" class="tool-btn fs-btn" id="full-btn" aria-label="전체 화면" title="전체 화면"><svg class="ic-exp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ic-cmp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
@@ -1996,11 +2003,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 시상식 ---------- */
   var viewAward = $('#view-award'), awardActive = false, awardTab = 'personal', awardBusy = false;
-  var awards = { personal: [''], team: ['', '', ''] };
-  var A_RANKS = { personal: [1], team: [1, 2, 3] };
+  var awards = { personal: ['', '', '', ''], team: ['', '', '', ''] }, pPrizes = ['', '', '', ''];
+  function prizeOf(kind, slot){ if (kind === 'personal' && slot > 1) return pPrizes[slot - 1] || ''; return A_PRIZES[kind][slot - 1] || ''; }
+  var A_RANKS = { personal: [1, 2, 3, 4], team: [1, 2, 3, 4] };
   var A_PRIZES = {
     personal: ['DJI Osmo Pocket 3 크리에이터 콤보 짐벌카메라'],
-    team: ['네스프레소 버츄오 팝', '삼성 JBL GO 5 포터블 블루투스 스피커', '까사스디후알도 올리브유 엑스트라버진 올리브오일']
+    team: ['네스프레소 버츄오 팝', '삼성 JBL GO 5 포터블 블루투스 스피커', '까사스디후알도 올리브유 엑스트라버진 올리브오일', '댄케이크 싱글서브 버터쿠키 18입']
   };
   var A_KEY = 'leezm-award-v2', awardShown = loadAwardShown();
   var aBox = $('#a-box'), aBoard = $('#a-board'), aHint = $('#a-hint'), aReset = $('#a-reset'), aStage = $('#a-stage'), aLocked = $('#a-locked');
@@ -2039,19 +2047,20 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     aBoard.replaceChildren();
     aBoard.classList.toggle('busy', awardBusy);
     for (var r = 1; r <= n; r++){
+      if (team && r === 4) continue;
       var on = done.indexOf(r) >= 0;
       var dr = A_RANKS[awardTab][r - 1] || r;
       var li = document.createElement('li'); li.className = (on ? 'shown ' : '') + 'r' + dr; li.dataset.rank = String(r);
       li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', dr + '등 ' + (on ? '다시 보기' : '발표하기'));
       var rk = document.createElement('span'); rk.className = 'a-rank'; rk.textContent = dr + '등';
       var tx = document.createElement('span'); tx.className = 'a-txt';
-      var pz = document.createElement('span'); pz.className = 'a-prize'; pz.textContent = on ? (A_PRIZES[awardTab][r - 1] || '') : ''; pz.hidden = !on;
+      var pz = document.createElement('span'); pz.className = 'a-prize'; pz.textContent = on ? prizeOf(awardTab, r) : ''; pz.hidden = !on;
       var nm = document.createElement('span'); nm.className = 'a-name'; nm.textContent = on ? (list[r - 1] || '(미정)') : '?';
       tx.append(pz, nm); li.append(rk, tx); aBoard.appendChild(li);
     }
     var filled = list.some(function(x){ return !!x; });
     aBox.classList.toggle('open', done.length > 0 && !awardBusy);
-    aBox.disabled = true;
+    aBox.disabled = !team;
     aReset.hidden = done.length === 0;
     if (!filled) aHint.textContent = '관리자 화면에서 시상 명단을 먼저 넣어주세요.';
     else if (awardBusy) aHint.textContent = '두구두구두구…';
@@ -2480,8 +2489,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (farmActive && listMode) renderMsgList();
     if (farmActive && !listMode) centerFarm();
     var yg = document.getElementById('yard-gift'), yw = document.getElementById('yard-wheel');
-    if (yg && yg.hidden === !!isOwner) yg.hidden = !isOwner;
-    if (yw && yw.hidden === !!isOwner) yw.hidden = !isOwner;
+    if (yg && !yg.hidden) yg.hidden = true;
+    if (yw && !yw.hidden) yw.hidden = true;
+    var fa = document.getElementById('farm-admin'); if (fa && fa.hidden === !!isOwner) fa.hidden = !isOwner;
     var wt = document.getElementById('rt-winners');
     if (wt){
       var wn = rWinners.map(function(id){ var w = walkers.get(id); return w ? ((isOwner && w.realName) || w.nameShown) : ''; }).filter(Boolean);
@@ -2489,6 +2499,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     }
   }, 1000);
   document.addEventListener('click', function(e){
+    var ga = e.target.closest && e.target.closest('#go-award, #go-roulette');
+    if (ga){ if (document.body.classList.contains('farm-full')){ var fb0 = document.getElementById('full-btn'); if (fb0) fb0.click(); } location.hash = ga.id === 'go-award' ? 'award' : 'roulette'; return; }
     var b = e.target.closest && e.target.closest('#rt-winners-reset'); if (!b || !isOwner) return;
     if (b.dataset.armed !== '1'){ b.dataset.armed = '1'; b.textContent = '한 번 더 누르면 초기화돼요'; setTimeout(function(){ b.dataset.armed = ''; b.textContent = '당첨자 초기화'; }, 4000); return; }
     b.dataset.armed = ''; b.textContent = '당첨자 초기화';
@@ -2600,12 +2612,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   function showAwardPop(kind, slot){
     if (!aPop) return;
-    var dr = A_RANKS[kind][slot - 1] || slot, prize = A_PRIZES[kind][slot - 1] || '';
+    var dr = A_RANKS[kind][slot - 1] || slot, prize = prizeOf(kind, slot);
     aPop.className = 'pop a-pop r' + dr;
-    $('#a-pop-rank').textContent = (kind === 'team' ? '팀 ' : '개인 ') + dr + '등';
+    $('#a-pop-rank').textContent = (kind === 'team' ? '팀 ' : '개인 ') + (kind === 'team' && dr === 4 ? '4~6' : dr) + '등';
     var img = $('#a-pop-img'), box = img.parentNode;
-    box.hidden = false; img.onerror = function(){ box.hidden = true; };
-    img.alt = prize; img.src = (window.PRIZE_IMG && window.PRIZE_IMG[kind + '-' + dr]) || ('prizes/' + kind + '-' + dr + '.jpg');
+    var pimg = window.PRIZE_IMG && window.PRIZE_IMG[kind + '-' + dr];
+    box.hidden = !pimg; img.onerror = function(){ box.hidden = true; };
+    img.alt = prize; if (pimg) img.src = pimg; else img.removeAttribute('src');
     $('#a-pop-prize').textContent = prize;
     $('#a-pop-name').textContent = awards[kind][slot - 1] || '(미정)';
     if (!aPop.open) aPop.showModal();
@@ -2630,6 +2643,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     }, ms);
   }
   aBoard.addEventListener('click', function(e){ var li = e.target.closest('li'); if (li) revealSlot(+li.dataset.rank); });
+  var aBoxTap = 0;
+  aBox.addEventListener('click', function(){
+    if (awardTab !== 'team' || awardBusy || !isOwner) return;
+    var now = Date.now();
+    if (now - aBoxTap < 650){ aBoxTap = 0; revealSlot(4); } else aBoxTap = now;
+  });
   aBoard.addEventListener('keydown', function(e){
     if (e.key !== 'Enter' && e.key !== ' ') return;
     var li = e.target.closest('li'); if (li){ e.preventDefault(); revealSlot(+li.dataset.rank); }
@@ -2660,6 +2679,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     ['personal', 'team'].forEach(function(kind){
       awards[kind].forEach(function(val, i){ var el = document.getElementById('aa-' + kind + '-' + i); if (el && document.activeElement !== el) el.value = val; });
     });
+    pPrizes.forEach(function(val, i){ var el = i ? document.getElementById('aa-pprize-' + i) : null; if (el && document.activeElement !== el) el.value = val; });
   }
   function bindAdminAward(){
     var save = document.getElementById('aa-save');
@@ -2669,18 +2689,21 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       box.replaceChildren();
       for (var i = 0; i < n; i++){
         var id = 'aa-' + kind + '-' + i;
-        var lb = document.createElement('label'); lb.htmlFor = id; lb.textContent = (A_RANKS[kind][i] || (i + 1)) + '등';
+        var lb = document.createElement('label'); lb.htmlFor = id; lb.textContent = (kind === 'team' && i === 3) ? '4~6등' : (A_RANKS[kind][i] || (i + 1)) + '등';
         var inp = document.createElement('input'); inp.type = 'text'; inp.id = id; inp.maxLength = 40; inp.autocomplete = 'off'; inp.placeholder = ph;
         box.append(lb, inp);
       }
     }
-    build(document.getElementById('aa-personal'), 'personal', 1, '이름');
-    build(document.getElementById('aa-team'), 'team', 3, '예: 3팀');
+    build(document.getElementById('aa-personal'), 'personal', 4, '이름');
+    build(document.getElementById('aa-team'), 'team', 4, '예: 3팀');
+    var t46 = document.getElementById('aa-team-3'); if (t46) t46.placeholder = '예: 4팀, 5팀, 6팀';
+    var ppBox = document.getElementById('aa-pprize');
+    if (ppBox){ ppBox.replaceChildren(); for (var pi = 1; pi < 4; pi++){ var plb = document.createElement('label'); plb.htmlFor = 'aa-pprize-' + pi; plb.textContent = (pi + 1) + '등 상품'; var pin = document.createElement('input'); pin.type = 'text'; pin.id = 'aa-pprize-' + pi; pin.maxLength = 40; pin.autocomplete = 'off'; pin.placeholder = '상품 이름'; ppBox.append(plb, pin); } }
     save.addEventListener('click', async function(){
       if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
       save.disabled = true;
       try {
-        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 1), team: readAwardInputs('team', 3), updatedAt: Date.now() });
+        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 4), team: readAwardInputs('team', 4), pprizes: ['', 1, 2, 3].map(function(i){ var el = i ? document.getElementById('aa-pprize-' + i) : null; return el ? el.value.trim().slice(0, 40) : ''; }), updatedAt: Date.now() });
         busyStatus('시상 명단을 저장했어요.');
       } catch (e){ busyStatus('명단을 저장하지 못했어요. 다시 시도해 주세요.'); }
       finally { save.disabled = false; }
@@ -2764,7 +2787,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       db.collection('awards').onSnapshot(function(snap){
         var d = snap.docs.find(function(x){ return x.id === 'main'; }), x = d ? (d.data() || {}) : {};
         function arr(a, n){ var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(a) && typeof a[i] === 'string' ? a[i] : ''); return out; }
-        awards = { personal: arr(x.personal, 1), team: arr(x.team, 3) };
+        awards = { personal: arr(x.personal, 4), team: arr(x.team, 4) }; pPrizes = arr(x.pprizes, 4);
         fillAwardInputs();
         if (awardActive) renderAward();
       }, function(){});
@@ -2841,7 +2864,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <p class="ap-hint">선물상자 안에 들어갈 명단이에요. 발표는 아래 등수부터 한 명씩 해요.</p>
       <p class="aa-sub">개인</p>
       <div class="aa-grid" id="aa-personal"></div>
-      <p class="aa-sub">팀</p>
+      <p class="aa-sub">개인 2~4등 상품 <small style="font-weight:400; opacity:.7">(당일 입력)</small></p>
+      <div class="aa-grid" id="aa-pprize"></div>
+      <p class="aa-sub">팀 <small style="font-weight:400; opacity:.7">(4~6등은 시상식 화면의 선물상자를 두 번 누르면 발표돼요)</small></p>
       <div class="aa-grid" id="aa-team"></div>
       <div class="aw-actions">
         <button type="button" class="btn primary" id="aa-save">명단 저장</button>

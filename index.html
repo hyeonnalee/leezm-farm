@@ -6,7 +6,7 @@
 <title>리즘인들의 내년 목표는?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@600;700;800;900&family=Nanum+Myeongjo:wght@700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="prizes.js?v=1218a" defer></script>
 <style>
@@ -713,6 +713,44 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
 .a-pop .pop-actions .btn.primary{background:#07503a; color:#f7e8cb; box-shadow:none}
 @media (prefers-reduced-motion:reduce){ .fw-s,.fw-cs,.fw-hs{animation:none} }
 #view-award, #view-award *, dialog.pop.a-pop, dialog.pop.a-pop *{text-shadow:none !important}
+/* ===== 행운의 룰렛 (그린 & 레드 테마) ===== */
+#view-roulette.roulette{--rw:min(1100px, calc((100vh - 170px) / 1.033), calc(100vw - 420px)); font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif; color:#F7E8CB;
+  background:radial-gradient(ellipse 120% 80% at 50% 40%, rgba(0,0,0,0), rgba(0,0,0,.35)), repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 64px, rgba(0,0,0,.05) 64px 128px), #0E3B22;
+  padding:18px clamp(16px,3vw,48px) 32px}
+#view-roulette .r-stars, #view-roulette .r-ground{display:none}
+#view-roulette .r-bar{max-width:none}
+#view-roulette .r-bar a{color:#F7E8CB; font-size:14px}
+#view-roulette .r-head{position:relative; text-align:left; margin:4px 0 14px; padding-right:140px}
+#view-roulette .r-head h1{font-family:"Nanum Myeongjo",serif; font-weight:800; font-style:italic; font-size:clamp(40px,6vw,84px); line-height:1.1; letter-spacing:-.02em; color:#F7E8CB}
+#view-roulette .r-head p{margin:6px 0 0; font-size:15px; opacity:.8}
+.r-deco-stars{position:absolute; right:0; top:-6px; width:clamp(90px,10vw,140px); height:auto; pointer-events:none}
+#view-roulette .r-main{grid-template-columns:auto minmax(240px, 320px); gap:14px clamp(24px,3vw,48px); justify-content:center}
+#view-roulette .r-wheel-wrap{height:calc(var(--rw) * 1.033)}
+#view-roulette .r-wheel svg text{font-family:"Nanum Myeongjo",serif}
+#view-roulette .r-actions{flex-direction:column; gap:8px}
+#view-roulette .r-spin{width:100%; border-radius:999px; font-family:inherit; font-weight:800; font-size:17px; padding:12px 10px; background:#B81C1C; color:#F7E8CB; box-shadow:inset 0 0 0 1.5px rgba(247,232,203,.7)}
+#view-roulette .r-spin.alt{background:transparent; color:#F7E8CB; box-shadow:inset 0 0 0 1.5px rgba(247,232,203,.7)}
+#view-roulette .r-spin:not(:disabled):hover{filter:brightness(1.1)}
+#view-roulette .r-card{background:none; color:#F7E8CB; border-radius:0; padding:0; max-height:calc(var(--rw) * 1.033 - 130px)}
+#view-roulette .r-card h2{font-family:"Nanum Myeongjo",serif; font-weight:800; font-size:clamp(28px,2.6vw,40px); margin:4px 0 2px; color:#F7E8CB}
+#view-roulette .r-sum{color:rgba(247,232,203,.7); margin:0 0 10px; font-size:13px}
+#view-roulette .r-sum b{color:#F7E8CB}
+.r-thead{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; padding:8px 2px; border-top:1px solid rgba(247,232,203,.6); border-bottom:1px solid rgba(247,232,203,.6); font-size:12px; font-weight:700; letter-spacing:.08em; color:rgba(247,232,203,.85)}
+.r-thead span:not(:first-child){text-align:right}
+#view-roulette .r-list{columns:1}
+#view-roulette .r-list li{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; align-items:center; padding:8px 2px; border-bottom:1px solid rgba(247,232,203,.28); font-family:"Nanum Myeongjo",serif; font-size:17px}
+#view-roulette .r-list .dot{display:none}
+#view-roulette .r-list .nm{font-weight:800; color:#F7E8CB}
+#view-roulette .r-list .tk{color:#F7E8CB; font-weight:700; text-align:right}
+#view-roulette .r-list .pc{color:#F7E8CB; font-size:15px; text-align:right; min-width:0}
+@media (max-width:720px){ #view-roulette.roulette{--rw:min(calc(100vw - 32px), calc((100svh - 240px) / 1.033))} #view-roulette .r-head{padding-right:90px} #view-roulette .r-card{max-height:none} }
+dialog.pop.r-pop{background:#F7E8CB; color:#0E3B22; border-radius:18px; box-shadow:0 30px 70px rgba(0,20,10,.55), inset 0 0 0 1px #fff7e4}
+dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
+.r-pop .r-pop-k{background:#B81C1C; color:#F7E8CB; font-family:"Noto Sans KR",sans-serif}
+.r-pop .r-pop-prize{color:#6B4A1E}
+.r-pop .r-pop-name{font-family:"Nanum Myeongjo",serif; font-weight:800; color:#0E3B22}
+.r-pop .pop-actions .btn.primary{background:#1E5631; color:#F7E8CB}
+
 </style>
 </head>
 <body>
@@ -909,7 +947,7 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
   <svg class="r-stars" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FFFFFF" id="r-stars"></g><circle cx="1180" cy="70" r="26" fill="#FFF1BF"/><circle cx="1193" cy="61" r="23" fill="#1B2B57"/></svg>
   <div class="r-ground" aria-hidden="true"></div>
   <div class="r-bar"><a href="#farm">목장으로 돌아가기</a></div>
-  <header class="r-head"><h1>행운의 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p></header>
+  <header class="r-head"><h1>행운의 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p><svg class="r-deco-stars" viewBox="0 0 140 110" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(58 0) scale(.82)" fill="#C9A24E"/><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(10 40) scale(.5)" fill="#B81C1C"/></svg></header>
   <p class="r-note" id="r-note" hidden>행운의 룰렛은 관리자만 볼 수 있어요.</p>
   <div class="r-stage" hidden>
     <div class="r-main">
@@ -918,7 +956,7 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
         <button type="button" class="r-spin alt" id="r-spin-rest">남은 상품 뽑기</button>
       </div>
       <div class="r-wheel-wrap"><div class="r-wheel" id="r-wheel"></div></div>
-      <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">응모 현황</h2><p class="r-sum" id="r-sum"></p><ul class="r-list" id="r-list"></ul></section>
+      <section class="r-card" aria-labelledby="r-card-title"><h2 id="r-card-title">참가자</h2><p class="r-sum" id="r-sum"></p><div class="r-thead" aria-hidden="true"><span>이름</span><span>응모권</span><span>확률</span></div><ul class="r-list" id="r-list"></ul></section>
     </div>
   </div>
 </main>
@@ -2353,8 +2391,8 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
   /* ---------- 행운의 룰렛 ---------- */
   var viewRoulette = $('#view-roulette'), rouletteActive = false, tickets = {}, rPrize = '', rSpinning = false, rRot = 0, rEntries = [], rKey = '', rtKey = '', rWinners = [], rMode = 'main';
   var rWheel = $('#r-wheel'), rSpin = $('#r-spin-main'), rSpin2 = $('#r-spin-rest'), rNote = $('#r-note'), rList = $('#r-list'), rSum = $('#r-sum'), rPop = $('#r-pop');
-  var R_PAL = ['#D7262F', '#F5ECD7', '#2F7D3A', '#F2C230', '#A51C24', '#FFFFFF', '#256040', '#E8A33D'];
-  function rColor(i, n){ var c = R_PAL[i % R_PAL.length]; if (i === n - 1 && n > 1 && c === R_PAL[0]) c = R_PAL[2]; return c; }
+  var R_PAL = ['#B81C1C', '#F3DDB5', '#1E5631'];
+  function rColor(i, n){ var c = R_PAL[i % R_PAL.length]; if (i === n - 1 && n > 1 && c === R_PAL[0]) c = R_PAL[1]; return c; }
   function rEsc(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function wheelSVG(entries, labels, off){
     var R = 100, cx = 120, cy = 128, total = 0, a0 = -Math.PI / 2, segs = '', txt = '', pegs = '', n = entries.length;
@@ -2369,17 +2407,17 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
       }
       if (labels && e.name){
         var am = (a0 + a1) / 2, flip = Math.cos(am + (off || 0)) < 0, deg = am * 180 / Math.PI + (flip ? 180 : 0);
-        var dark = c === '#F5ECD7' || c === '#FFFFFF' || c === '#F2C230' || c === '#E8A33D';
-        var fs = Math.max(4.2, Math.min(off ? 11 : 8, (a1 - a0) * R * 0.62));
-        txt += '<text x="' + (flip ? cx - R * 0.9 : cx + R * 0.9) + '" y="' + cy + '" transform="rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')" text-anchor="' + (flip ? 'start' : 'end') + '" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="800" fill="' + (dark ? '#1F1F22' : '#FFFFFF') + '">' + rEsc(e.name) + '</text>';
+        var dark = c === '#F3DDB5' || c === '#F5ECD7' || c === '#FFFFFF';
+        var fs = Math.max(4.2, Math.min(labels ? 12 : 8, (a1 - a0) * R * 0.62));
+        txt += '<text x="' + (flip ? cx - R * 0.9 : cx + R * 0.9) + '" y="' + cy + '" transform="rotate(' + deg.toFixed(2) + ' ' + cx + ' ' + cy + ')" text-anchor="' + (flip ? 'start' : 'end') + '" dominant-baseline="central" font-size="' + fs.toFixed(1) + '" font-weight="800" fill="' + (dark ? '#1E5631' : '#F7E8CB') + '">' + rEsc(e.name) + '</text>';
       }
-      if (n > 1) pegs += '<circle cx="' + (cx + (R + 1) * Math.cos(a0)).toFixed(2) + '" cy="' + (cy + (R + 1) * Math.sin(a0)).toFixed(2) + '" r="' + (labels ? 2 : 3.6) + '" fill="#F2C230"/>';
+      if (n > 1 && !labels) pegs += '<circle cx="' + (cx + (R + 1) * Math.cos(a0)).toFixed(2) + '" cy="' + (cy + (R + 1) * Math.sin(a0)).toFixed(2) + '" r="' + (labels ? 2 : 3.6) + '" fill="#F2C230"/>';
       a0 = a1;
     });
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 7) + '" fill="#FFFFFF"/>'
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 9) + '" fill="#F3DDB5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 9) + '" fill="none" stroke="#1E5631" stroke-width="1.4"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 4.5) + '" fill="none" stroke="#1E5631" stroke-width="1.2"/>'
       + '<g class="spin" style="transform-box:view-box; transform-origin:' + cx + 'px ' + cy + 'px">' + segs + txt + pegs + '</g>'
-      + '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="#1F1F22"/><circle cx="' + cx + '" cy="' + cy + '" r="13" fill="#F5ECD7"/><circle cx="' + cx + '" cy="' + cy + '" r="5" fill="#D7262F"/>'
-      + '<path d="M' + cx + ' ' + (cy - R + 14) + ' L' + (cx - 9) + ' ' + (cy - R - 12) + ' A12 12 0 1 1 ' + (cx + 9) + ' ' + (cy - R - 12) + ' Z" fill="#D7262F"/><circle cx="' + cx + '" cy="' + (cy - R - 20) + '" r="4.5" fill="#FFFFFF"/>';
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="#1E5631" stroke="#F3DDB5" stroke-width="2.2"/><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(' + (cx - 9) + ' ' + (cy - 9) + ') scale(.18)" fill="#F7E8CB"/>'
+      + '<path d="M' + (cx - 9) + ' ' + (cy - R - 14) + ' L' + (cx + 9) + ' ' + (cy - R - 14) + ' L' + cx + ' ' + (cy - R + 4) + ' Z" fill="#F3DDB5" stroke="#1E5631" stroke-width="1.6" stroke-linejoin="round"/>';
   }
   function yardWheelSVG(){
     var e = []; for (var i = 0; i < 10; i++) e.push({ n: 1 });
@@ -2421,7 +2459,7 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
     var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.label, e.n]; }));
     if (key !== rKey){
       rKey = key;
-      rWheel.innerHTML = '<svg viewBox="4 14 248 228" role="img" aria-label="행운의 룰렛"><g transform="rotate(90 120 128)">' + wheelSVG(rEntries, true, Math.PI / 2) + '</g></svg>';
+      rWheel.innerHTML = '<svg viewBox="0 -8 240 248" role="img" aria-label="행운의 룰렛">' + wheelSVG(rEntries, true) + '</svg>';
       var g = rWheel.querySelector('.spin'); if (g) g.style.transform = 'rotate(' + rRot + 'deg)';
       var rows = rEntries.map(function(e, i){ return { e: e, c: rColor(i, rEntries.length) }; });
       rows.sort(function(a, b){ return b.e.n - a.e.n; });

@@ -69,7 +69,7 @@ a{color:inherit}
 .hero{background:var(--red); color:#FFFFFF; overflow:hidden; position:relative}
 .hero-inner{max-width:620px; margin:0 auto; padding:56px 22px 0}
 .hero .kicker{margin:0 0 12px; font-size:16px; opacity:.85; letter-spacing:.02em}
-.hero h1{font-size:clamp(40px,8.5vw,66px); margin:0 0 14px}
+.hero h1{font-size:clamp(28px,6.6vw,46px); line-height:1.28; margin:0 0 12px; word-break:keep-all}
 .hero .lead{margin:0; opacity:.92; max-width:30em}
 .lead-note{display:block; margin-top:8px; font-size:.78em; opacity:.85}
 .march{position:relative; height:clamp(110px,22vw,170px); margin-top:28px}
@@ -636,8 +636,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   <header class="hero">
     <div class="hero-inner">
       <p class="kicker">2026 리즘 송년회</p>
-      <h1>리즘인들의 내년 목표는?</h1>
-      <p class="lead">내년에 꼭 이루고 싶은 목표를 남겨 주세요.</p>
+      <h1>2027 붉은 양의 해,<br>이루고 싶은 목표를 적어주세요.</h1>
+      <p class="lead">좋은 일이 있을지도?</p>
     </div>
     <div class="march" aria-hidden="true"><div class="march-track" id="march"></div></div>
   </header>
@@ -652,10 +652,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <div>
         <label for="msg">나의 목표</label>
         <div class="msg-box">
-          <textarea id="msg" maxlength="10" placeholder="예: 매일 운동하기" aria-describedby="msg-hint"></textarea>
+          <textarea id="msg" maxlength="10" placeholder="예: 매일 운동하기"></textarea>
           <span class="len" id="len">0 / 10</span>
         </div>
-        <p class="name-hint" id="msg-hint">10자 이내로 입력해 주세요.</p>
       </div>
       <p class="pub-note">*남긴 목표는 목장에서 모든 리즘인이 볼 수 있어요.</p>
       <div class="row row-end">

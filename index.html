@@ -1171,6 +1171,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
     }
   }
 
+  var TEST_N = (function(){ var m = location.search.match(/[?&]test=(\d+)/); return m ? Math.min(80, +m[1]) : 0; })();
   var NICKS = ['날뛰는', '부끄러운', '뽀송한', '신난', '호기심 많은', '졸린', '배고픈', '수줍은', '용감한', '느긋한', '반짝이는', '폭신한', '씩씩한', '엉뚱한', '다정한', '춤추는', '노래하는', '꿈꾸는', '행복한', '설레는', '깜찍한', '똑똑한', '산책하는', '낮잠 자는', '웃음 많은', '동글동글한', '부지런한', '장난꾸러기', '멋쟁이', '수다쟁이', '느림보', '힘센', '명랑한', '포근한', '곱슬곱슬한', '재빠른', '상냥한', '배부른', '빛나는', '꼬마'];
   function makeNick(){
     var used = {}; docs.forEach(function(d){ var n = (d.data() || {}).name; if (n) used[n] = 1; });
@@ -2958,6 +2959,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 
     db.collection('messages').onSnapshot(function(snap){
       docs = snap.docs.filter(function(d){ return d.exists; });
+      if (TEST_N && docs.length < TEST_N){ var TG = ['매일 운동하기', '책 20권 읽기', '영어 회화 마스터하기', '저축 1000만원', '마라톤 완주', '건강하자', '여행 3번 가기', '기타 배우기', '금연 성공', '요리 10가지', '일찍 자기', '자격증 따기', '물 2L 마시기', '가족과 시간 보내기', '다이어트 성공!']; for (var ti = docs.length; ti < TEST_N; ti++){ (function(i){ var dd = { author: 'test-' + i, name: NICKS[i % NICKS.length] + ' 양', nick: true, text: TG[i % TG.length], createdAt: 1 + i, updatedAt: 1 + i }; docs.push({ id: 'test-' + i, exists: true, data: function(){ return dd; } }); })(ti); } }
       if (!snap.metadata.fromCache){
         if (loadTimer){ clearTimeout(loadTimer); loadTimer = null; }
         if (statusEl.textContent === '목장 문을 여는 중…' || /네트워크/.test(statusEl.textContent)) setStatus('');

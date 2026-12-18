@@ -769,6 +769,14 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 .back-link:hover{opacity:.8}
 #view-roulette .r-card{overflow-x:hidden; overflow-y:auto}
 #view-roulette .r-list .nm{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* 목록 보기: 헤더 고정 */
+body:not(.farm-full) .farm:has(#msg-list:not([hidden])) .farm-bar{position:sticky; top:0; z-index:35; background:var(--bg); margin:0 calc(-1 * var(--gut)); padding:14px var(--gut) 6px}
+body:not(.farm-full) .farm:has(#msg-list:not([hidden])) .farm-bar .hint{display:none}
+body:not(.farm-full) .farm:has(#msg-list:not([hidden])) .farm-tools{position:sticky; top:calc(var(--bar-h,0px) - 1px); right:auto; z-index:34; justify-content:flex-end; background:var(--bg); padding:6px var(--gut) 12px}
+body:not(.farm-full) .farm:has(#msg-list:not([hidden])) .msg-list{padding-top:4px}
+body:not(.farm-full) .farm:has(#msg-list:not([hidden])) #full-btn{display:none}
+body.farm-full .msg-list:not([hidden]){background:var(--bg)}
+@media (max-width:720px){ .bgm-btn{display:none !important} }
 </style>
 </head>
 <body>
@@ -2372,7 +2380,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
       bgmNext = bgmLoopStart + BGM_EV[bgmIdx].b * BEAT;
     }
   }
-  function bgmPlaying(){ return bgmStarted && !bgmOff && location.hash !== '#award' && location.hash !== '#roulette'; }
+  function bgmPlaying(){ return bgmStarted && !bgmOff && !(window.matchMedia && window.matchMedia('(max-width:720px)').matches) && location.hash !== '#award' && location.hash !== '#roulette'; }
   function bgmSync(){
     if (bgmBtn){
       var on = bgmStarted && !bgmOff;
@@ -2667,6 +2675,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 
   /* ---------- 리스트로 보기 · 모바일 가로 스크롤 · 로고 3번 클릭 ---------- */
   var listMode = false, mlKey = '', farmCentered = false;
+  (function(){ var fbar = document.querySelector('.farm-bar'); if (!fbar || !window.ResizeObserver) return; new ResizeObserver(function(){ document.documentElement.style.setProperty('--bar-h', fbar.offsetHeight + 'px'); }).observe(fbar); })();
   var viewToggle = document.getElementById('view-toggle'), msgListEl = document.getElementById('msg-list'), msgUl = document.getElementById('msg-ul'), fieldScroll = document.getElementById('field-scroll');
   function renderMsgList(){
     if (!listMode || !msgUl) return;

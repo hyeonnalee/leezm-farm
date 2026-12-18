@@ -106,8 +106,8 @@ a{color:inherit}
 .to-farm{display:inline-block; margin-top:28px; color:var(--red); text-underline-offset:4px}
 
 /* 목장 페이지 */
-.farm{padding:20px 20px 24px}
-.farm-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; max-width:1400px; margin:0 auto 14px}
+.farm{--gut:24px; padding:20px var(--gut) 24px}
+.farm-bar{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; max-width:none; margin:0 0 14px}
 .farm-bar h1{font-size:clamp(28px,5vw,44px); margin:0; color:var(--red)}
 .farm-bar .count{margin:0; color:var(--muted)}
 .farm-bar .count b{color:var(--red); font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-weight:800; font-size:1.3em}
@@ -141,8 +141,8 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
   93%{translate:0 -9px; animation-timing-function:cubic-bezier(.5,0,1,.6)}
   100%{translate:0 0}
 }
-.farm-stage{position:relative; max-width:none; margin:0 -20px}
-.farm-tools{position:absolute; top:12px; right:12px; z-index:30; display:flex; gap:8px}
+.farm-stage{position:relative; max-width:none; margin:0 calc(-1 * var(--gut))}
+.farm-tools{position:absolute; top:12px; right:var(--gut); z-index:30; display:flex; gap:8px}
 .tool-btn{appearance:none; border:0; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:#1F1F22; display:grid; place-items:center; cursor:pointer; padding:0}
 .tool-btn svg{width:20px; height:20px}
 .tool-btn.has-lb{width:auto; display:inline-flex; align-items:center; gap:6px; padding:0 16px 0 12px; border-radius:999px; font:inherit; font-size:14px; font-weight:700; white-space:nowrap}
@@ -153,12 +153,13 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 body.farm-full .fs-btn .ic-exp{display:none}
 body.farm-full .fs-btn .ic-cmp{display:block}
 body.farm-full .farm-tools{position:fixed; z-index:30001; top:14px; right:14px}
-.farm-admin{position:absolute; top:12px; left:12px; z-index:30; display:flex; gap:8px}
+.farm-admin{position:absolute; top:12px; left:var(--gut); z-index:30; display:flex; gap:8px}
+.farm-stage:has(#msg-list:not([hidden])) .tool-btn:not([aria-pressed="true"]){background:#F2F2F4}
 .farm-admin[hidden]{display:none}
 body.farm-full .farm-admin{position:fixed; z-index:30001; top:14px; left:14px}
 body.farm-full #view-toggle{display:none}
 .msg-list{padding-top:56px}
-.farm-stage .msg-list{padding-left:20px; padding-right:20px}
+.farm-stage .msg-list{padding-left:var(--gut); padding-right:var(--gut)}
 .swipe-toast{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:30; background:rgba(31,31,34,.86); color:#FFFFFF; font-weight:700; font-size:15px; padding:12px 18px; border-radius:999px; white-space:nowrap; pointer-events:none; animation:toastInOut 3.2s ease forwards}
 @keyframes toastInOut{0%{opacity:0} 12%{opacity:1} 85%{opacity:1} 100%{opacity:0}}
 .walker .who{display:none !important}
@@ -167,7 +168,7 @@ body.farm-full #view-toggle{display:none}
 .view-toggle{appearance:none; border:2px solid var(--red); border-radius:999px; background:transparent; color:var(--red); font:inherit; font-size:14px; font-weight:700; padding:4px 12px; cursor:pointer}
 .view-toggle[aria-pressed="true"]{background:var(--red); color:#FFFFFF}
 .view-toggle:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
-.msg-list{max-width:1100px; margin:0 auto}
+.msg-list{max-width:none; margin:0}
 .msg-list ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px}
 .msg-list li{display:flex; align-items:center; gap:12px; background:var(--input); border-radius:16px; padding:10px 12px}
 .ml-sheep{width:46px; flex:none}
@@ -624,8 +625,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   .body{width:calc(var(--w,90px) * .75)}
   .bubble{font-size:13px; padding:6px 10px}
   .shepherd .body{width:78px}
-  .farm{padding:14px 10px 16px}
-  .farm-stage{margin:0 -10px}
+  .farm{--gut:14px; padding:14px var(--gut) 16px}
 }
 </style>
 </head>

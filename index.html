@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script src="prizes.js?v=1217b" defer></script>
+<script src="prizes.js?v=1218a" defer></script>
 <style>
 :root{
   --bg:#FFFFFF; --ink:#1F1F22; --muted:#6B6B72; --red:#D7262F; --on-red:#FFFFFF;
@@ -174,9 +174,10 @@ body.farm-full #view-toggle{display:none}
 .ml-sheep{width:46px; flex:none}
 .ml-sheep svg{display:block; width:100%; height:auto}
 .ml-txt{flex:1; min-width:0}
-.ml-nick{margin:0; font-size:13px; color:var(--red); font-weight:700}
+.ml-nick{margin:0; font-size:13px; color:var(--red); font-weight:700; overflow-wrap:anywhere}
+.ml-act{display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px}
 .ml-msg{margin:2px 0 0; font-size:17px; font-weight:700; overflow-wrap:anywhere}
-.msg-list ul.admin{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+.msg-list ul.admin{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
 .ml-tk{display:inline-flex; align-items:center; gap:4px; flex:none; background:#FFFFFF; border-radius:999px; padding:3px}
 .ml-tk button{appearance:none; border:0; width:28px; height:28px; border-radius:50%; background:var(--input); color:var(--ink); font:inherit; font-size:17px; font-weight:800; line-height:1; cursor:pointer}
 .ml-tk button:disabled{opacity:.35; cursor:default}
@@ -2316,9 +2317,11 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       + gBox(8, 104, 56, 48, '#24553A', '#163826', R, RD) + gBox(84, 94, 74, 58, R, RD, GO, GOD) + gBox(172, 110, 58, 42, R, RD, GR, GRD)
       + '</svg>';
   }
+  var STAFF = ['이은지', '임지승', '이현나', '김정원'];
+  function isStaffW(w){ var n = String((w && w.realName) || '').replace(/\s/g, ''); return !!n && STAFF.indexOf(n) >= 0; }
   function rEntriesNow(all){
     var out = [];
-    walkers.forEach(function(w, id){ if (isBossW(w) || (!all && rWinners.indexOf(id) >= 0)) return; var nk = w.nameShown || '양', rl = isOwner ? (w.realName || '') : ''; out.push({ id: id, name: rl || nk, label: rl ? nk + ' (' + rl + ')' : nk, n: Math.max(1, (tickets[id] | 0) || 1) }); });
+    walkers.forEach(function(w, id){ if (isBossW(w) || isStaffW(w) || (!all && rWinners.indexOf(id) >= 0)) return; var nk = w.nameShown || '양', rl = isOwner ? (w.realName || '') : ''; out.push({ id: id, name: rl || nk, label: rl ? nk + ' (' + rl + ')' : nk, n: Math.max(1, (tickets[id] | 0) || 1) }); });
     return out;
   }
   function rB(v){ var b = document.createElement('b'); b.textContent = String(v); return b; }
@@ -2521,8 +2524,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!listMode || !msgUl) return;
     var ordered = docs.slice().sort(function(a, b){ return ((b.data() || {}).createdAt || 0) - ((a.data() || {}).createdAt || 0); });
     var rows = [];
-    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', real: isOwner ? (w.realName || '') : '', tk: Math.max(1, (tickets[d.id] | 0) || 1), boss: isBossW(w), text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, hk: w.hk, on: (myCounts[w.hk] | 0) > 0, wool: w.wool }); });
+    ordered.forEach(function(d){ var w = walkers.get(d.id); if (!w) return; rows.push({ id: d.id, nick: w.nameShown || '양', real: isOwner ? (w.realName || '') : '', tk: Math.max(1, (tickets[d.id] | 0) || 1), boss: isBossW(w), staff: isStaffW(w), text: String((d.data() || {}).text || ''), hc: heartCount[w.hk] || 0, hk: w.hk, on: (myCounts[w.hk] | 0) > 0, wool: w.wool }); });
     msgUl.classList.toggle('admin', !!isOwner);
+    rows.sort(function(a, b){ return b.hc - a.hc; });
     var em = document.getElementById('msg-empty'); if (em) em.hidden = rows.length > 0;
     var key = JSON.stringify(rows.map(function(r){ return [r.id, r.nick, r.real, r.tk, r.boss, r.text, r.hc, r.on]; }) + (isOwner ? 'A' : ''));
     if (key === mlKey) return; mlKey = key;
@@ -2535,15 +2539,16 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       var ms = document.createElement('p'); ms.className = 'ml-msg'; ms.textContent = r.text;
       tx.append(nk, ms);
       var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'heart-btn'; hb.dataset.id = r.id; paintHeart(hb, r.hk); hb.setAttribute('aria-label', r.nick + '에게 하트 ' + (r.on ? '취소하기' : '보내기') + ', 지금 ' + r.hc + '개');
+      var act = document.createElement('div'); act.className = 'ml-act';
       li.append(sh, tx);
-      if (isOwner && !r.boss){
+      if (isOwner && !r.boss && !r.staff){
         var tc = document.createElement('span'); tc.className = 'ml-tk';
         var mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.dataset.tid = r.id; mi.dataset.d = '-1'; mi.disabled = r.tk <= 1; mi.setAttribute('aria-label', (r.real || r.nick) + ' 응모권 1장 빼기');
         var tb = document.createElement('b'); tb.textContent = r.tk + '장';
         var pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.dataset.tid = r.id; pl.dataset.d = '1'; pl.setAttribute('aria-label', (r.real || r.nick) + ' 응모권 1장 더하기');
-        tc.append(mi, tb, pl); li.appendChild(tc);
+        tc.append(mi, tb, pl); act.appendChild(tc);
       }
-      li.appendChild(hb); msgUl.appendChild(li);
+      act.appendChild(hb); tx.appendChild(act); msgUl.appendChild(li);
     });
   }
   if (msgUl) msgUl.addEventListener('click', function(e){

@@ -127,7 +127,7 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
 .pop input{width:100%; font:inherit; color:var(--ink); background:var(--input); border:0; border-radius:12px; padding:12px 14px; margin:0 0 10px}
 .pop input:focus-visible{outline:2px solid var(--red); outline-offset:1px}
 .field-scroll{
-  position:relative; overflow:hidden; max-width:1400px; margin:0 auto; border-radius:24px; background:var(--field);
+  position:relative; overflow:hidden; max-width:none; margin:0; border-radius:0; background:var(--field);
   height:max(460px, calc(100vh - 140px)); height:max(460px, calc(100dvh - 140px));
 }
 .field{position:relative; overflow:hidden; height:100%; background:var(--field)}
@@ -141,7 +141,7 @@ body.farm-full .field-scroll{position:fixed; inset:0; max-width:none; height:aut
   93%{translate:0 -9px; animation-timing-function:cubic-bezier(.5,0,1,.6)}
   100%{translate:0 0}
 }
-.farm-stage{position:relative; max-width:1400px; margin:0 auto}
+.farm-stage{position:relative; max-width:none; margin:0 -20px}
 .farm-tools{position:absolute; top:12px; right:12px; z-index:30; display:flex; gap:8px}
 .tool-btn{appearance:none; border:0; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.92); color:#1F1F22; display:grid; place-items:center; cursor:pointer; padding:0}
 .tool-btn svg{width:20px; height:20px}
@@ -155,6 +155,7 @@ body.farm-full .fs-btn .ic-cmp{display:block}
 body.farm-full .farm-tools{position:fixed; z-index:30001; top:14px; right:14px}
 body.farm-full #view-toggle{display:none}
 .msg-list{padding-top:56px}
+.farm-stage .msg-list{padding-left:20px; padding-right:20px}
 .swipe-toast{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:30; background:rgba(31,31,34,.86); color:#FFFFFF; font-weight:700; font-size:15px; padding:12px 18px; border-radius:999px; white-space:nowrap; pointer-events:none; animation:toastInOut 3.2s ease forwards}
 @keyframes toastInOut{0%{opacity:0} 12%{opacity:1} 85%{opacity:1} 100%{opacity:0}}
 .walker .who{display:none !important}
@@ -187,7 +188,7 @@ body.farm-full #view-toggle{display:none}
 @keyframes fxUp{to{transform:translateY(-46px) scale(1.4); opacity:0}}
 @media (max-width:720px){
   .m-only{display:inline}
-  .field-scroll{overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; border-radius:18px}
+  .field-scroll{overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; border-radius:0}
   .field-scroll::-webkit-scrollbar{display:none}
   .field{width:max(250vw, 900px)}
   .bar-links{gap:10px; flex-wrap:wrap}
@@ -233,9 +234,14 @@ body.farm-full #view-toggle{display:none}
 }
 .bubble{
   position:relative; background:var(--bubble); color:var(--bubble-ink); border-radius:16px;
-  padding:8px 12px; margin:0 0 10px; font-size:14.5px; line-height:1.45;
+  padding:6px 6px 6px 12px; margin:0 0 10px; font-size:14.5px; line-height:1.45;
   max-width:none; text-align:center; white-space:nowrap; flex:none;
+  display:flex; align-items:center; gap:8px;
 }
+.bheart{appearance:none; border:0; border-radius:999px; background:#FFE3E5; color:#D7262F; font:inherit; font-size:12.5px; font-weight:800; line-height:1.4; padding:3px 9px; cursor:pointer; flex:none; white-space:nowrap}
+.bheart.on{background:#D7262F; color:#FFFFFF}
+.bheart:active{transform:scale(.92)}
+.bheart:focus-visible{outline:2px solid #D7262F; outline-offset:1px}
 .bubble .btext{display:block}
 .bubble .heart{
   appearance:none; border:0; background:none; display:block; margin:2px auto -2px; padding:0 10px;
@@ -612,6 +618,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   .bubble{font-size:13px; padding:6px 10px}
   .shepherd .body{width:78px}
   .farm{padding:14px 10px 16px}
+  .farm-stage{margin:0 -10px}
 }
 </style>
 </head>
@@ -652,8 +659,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       <div>
         <label for="msg">나의 목표</label>
         <div class="msg-box">
-          <textarea id="msg" maxlength="10" placeholder="예: 매일 운동하기"></textarea>
-          <span class="len" id="len">0 / 10</span>
+          <textarea id="msg" maxlength="15" placeholder="예: 매일 운동하기"></textarea>
+          <span class="len" id="len">0 / 15</span>
         </div>
       </div>
       <p class="pub-note">*남긴 목표는 목장에서 모든 리즘인이 볼 수 있어요.</p>
@@ -862,8 +869,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   </div>
   <div id="pop-editing" hidden>
     <label for="pop-text" class="pop-who" style="display:block; color:var(--muted)">메시지</label>
-    <textarea id="pop-text" maxlength="10"></textarea>
-    <span class="pop-len" id="pop-len">0 / 10</span>
+    <textarea id="pop-text" maxlength="15"></textarea>
+    <span class="pop-len" id="pop-len">0 / 15</span>
     <div class="pop-actions">
       <button type="button" class="btn" id="pop-edit-cancel">취소</button>
       <button type="button" class="btn primary" id="pop-save">저장하기</button>
@@ -982,7 +989,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     nameIn.disabled = true; msgIn.disabled = true; sendBtn.disabled = true;
     setNote(reason);
   }
-  function updateLen(){ lenEl.textContent = msgIn.value.length + ' / 10'; }
+  function updateLen(){ lenEl.textContent = msgIn.value.length + ' / 15'; }
   msgIn.addEventListener('input', updateLen);
 
   function prefillMine(){
@@ -1025,7 +1032,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var old = mine ? (mine.data() || {}) : {};
     var createdAt = old.createdAt || Date.now();
     var nick = (old.nick === true && typeof old.name === 'string' && old.name) ? old.name : makeNick();
-    var body = { author: myId, name: nick.slice(0, 12), nick: true, text: text.slice(0, 10), createdAt: createdAt, updatedAt: Date.now() };
+    var body = { author: myId, name: nick.slice(0, 12), nick: true, text: text.slice(0, 15), createdAt: createdAt, updatedAt: Date.now() };
     try { localStorage.setItem('leezm-myname', real); } catch (e){}
     sendBtn.disabled = true;
     setStatus('양을 목장으로 보내는 중…');
@@ -1062,6 +1069,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var bubble = document.createElement('div'); bubble.className = 'bubble';
     var btext = document.createElement('span'); btext.className = 'btext';
     bubble.appendChild(btext);
+    var bheart = document.createElement('button'); bheart.type = 'button'; bheart.className = 'bheart'; bheart.textContent = '♡ 0';
+    bubble.appendChild(bheart);
     var hh = hash(id); var wool = WOOLS[hh % WOOLS.length];
     var rr = hash(id + '#rare') % 19, rare = rr === 0 ? 'gold' : (rr === 1 ? 'rainbow' : '');
     if (rare === 'gold') wool = 'url(#w-gold)'; else if (rare === 'rainbow') wool = 'url(#w-rainbow)';
@@ -1070,11 +1079,13 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var who = document.createElement('p'); who.className = 'who';
     el.appendChild(bubble); el.appendChild(body); el.appendChild(who);
     var w = {
-      id: id, el: el, bubble: bubble, body: body, who: who,
+      id: id, el: el, bubble: bubble, bheart: bheart, body: body, who: who,
       x: null, y: null, tx: 0, ty: 0, w: 160, h: 160,
       speed: 22 + (hash(id) % 20), pauseUntil: 0, walking: false, left: false,
       entering: entering, frontUntil: 0
     };
+    bheart.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    bheart.addEventListener('click', function(e){ e.stopPropagation(); if (w.hk) addHeart(w.hk, bheart); });
     el.addEventListener('pointerdown', function(e){
       if (e.button !== undefined && e.button !== 0) return;
       if (w.x === null) return;
@@ -1388,7 +1399,9 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   function heartText(hk){ return ((myCounts[hk] | 0) > 0 ? '♥ ' : '♡ ') + (heartCount[hk] || 0); }
   function paintHeart(b, hk){ var on = (myCounts[hk] | 0) > 0; b.textContent = heartText(hk); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  function paintBubbleHearts(){ walkers.forEach(function(w){ if (w.bheart && w.hk){ var t0 = w.bheart.textContent; paintHeart(w.bheart, w.hk); w.bheart.setAttribute('aria-label', '하트 ' + (heartCount[w.hk] || 0) + '개'); if (t0 !== w.bheart.textContent) measure(w); } }); }
   function refreshHeartUI(){
+    paintBubbleHearts();
     if (popId){ var w = walkers.get(popId), b = document.getElementById('pop-heart'); if (w && b) paintHeart(b, w.hk); }
     renderMsgList();
   }
@@ -1453,10 +1466,10 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   });
   $('#pop-close').addEventListener('click', closePop);
   popEditBtn.addEventListener('click', function(){
-    popText.value = popMsg.textContent; popLen.textContent = popText.value.length + ' / 10';
+    popText.value = popMsg.textContent; popLen.textContent = popText.value.length + ' / 15';
     popMode('edit'); popText.focus();
   });
-  popText.addEventListener('input', function(){ popLen.textContent = popText.value.length + ' / 10'; });
+  popText.addEventListener('input', function(){ popLen.textContent = popText.value.length + ' / 15'; });
   $('#pop-edit-cancel').addEventListener('click', function(){ popMode('view'); });
   $('#pop-remove').addEventListener('click', function(){ popMode('remove'); });
   $('#pop-remove-cancel').addEventListener('click', function(){ popMode('view'); });
@@ -1472,7 +1485,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (!popId) return;
     popSave.disabled = true;
     try {
-      await db.collection('messages').doc(popId).update({ text: text.slice(0, 10), updatedAt: Date.now() });
+      await db.collection('messages').doc(popId).update({ text: text.slice(0, 15), updatedAt: Date.now() });
       closePop();
     } catch (e){ popError(e); }
     finally { popSave.disabled = false; }
@@ -1983,11 +1996,11 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
 
   /* ---------- 시상식 ---------- */
   var viewAward = $('#view-award'), awardActive = false, awardTab = 'personal', awardBusy = false;
-  var awards = { personal: [''], team: ['', '', '', '', '', ''] };
-  var A_RANKS = { personal: [1], team: [1, 2, 3, 4, 5, 6] };
+  var awards = { personal: [''], team: ['', '', ''] };
+  var A_RANKS = { personal: [1], team: [1, 2, 3] };
   var A_PRIZES = {
     personal: ['DJI Osmo Pocket 3 크리에이터 콤보 짐벌카메라'],
-    team: ['네스프레소 버츄오 팝', '삼성 JBL GO 5 포터블 블루투스 스피커', '까사스디후알도 올리브유 엑스트라버진 올리브오일', '댄케이크 싱글서브 버터쿠키 18입', '댄케이크 싱글서브 버터쿠키 18입', '댄케이크 싱글서브 버터쿠키 18입']
+    team: ['네스프레소 버츄오 팝', '삼성 JBL GO 5 포터블 블루투스 스피커', '까사스디후알도 올리브유 엑스트라버진 올리브오일']
   };
   var A_KEY = 'leezm-award-v2', awardShown = loadAwardShown();
   var aBox = $('#a-box'), aBoard = $('#a-board'), aHint = $('#a-hint'), aReset = $('#a-reset'), aStage = $('#a-stage'), aLocked = $('#a-locked');
@@ -2462,6 +2475,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     renderAdminRoulette();
   }
   setInterval(function(){
+    paintBubbleHearts();
     if (rouletteActive) renderRoulette(); renderAdminRoulette();
     if (farmActive && listMode) renderMsgList();
     if (farmActive && !listMode) centerFarm();
@@ -2661,12 +2675,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       }
     }
     build(document.getElementById('aa-personal'), 'personal', 1, '이름');
-    build(document.getElementById('aa-team'), 'team', 6, '예: 3팀');
+    build(document.getElementById('aa-team'), 'team', 3, '예: 3팀');
     save.addEventListener('click', async function(){
       if (!isOwner || !db){ busyStatus('관리자로 로그인해야 할 수 있어요.'); return; }
       save.disabled = true;
       try {
-        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 1), team: readAwardInputs('team', 6), updatedAt: Date.now() });
+        await db.collection('awards').doc('main').set({ personal: readAwardInputs('personal', 1), team: readAwardInputs('team', 3), updatedAt: Date.now() });
         busyStatus('시상 명단을 저장했어요.');
       } catch (e){ busyStatus('명단을 저장하지 못했어요. 다시 시도해 주세요.'); }
       finally { save.disabled = false; }
@@ -2750,7 +2764,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       db.collection('awards').onSnapshot(function(snap){
         var d = snap.docs.find(function(x){ return x.id === 'main'; }), x = d ? (d.data() || {}) : {};
         function arr(a, n){ var out = []; for (var i = 0; i < n; i++) out.push(Array.isArray(a) && typeof a[i] === 'string' ? a[i] : ''); return out; }
-        awards = { personal: arr(x.personal, 1), team: arr(x.team, 6) };
+        awards = { personal: arr(x.personal, 1), team: arr(x.team, 3) };
         fillAwardInputs();
         if (awardActive) renderAward();
       }, function(){});

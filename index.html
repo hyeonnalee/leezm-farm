@@ -6,7 +6,7 @@
 <title>리즘인들의 내년 목표는?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@600;700;800;900&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@600;700;800;900&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="prizes.js?v=1218a" defer></script>
 <style>
@@ -720,35 +720,42 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
 #view-roulette .r-stars, #view-roulette .r-ground{display:none}
 #view-roulette .r-bar{max-width:none}
 #view-roulette .r-bar a{color:#F7E8CB; font-size:14px}
-#view-roulette .r-head{position:relative; text-align:left; margin:4px 0 14px; padding-right:140px}
-#view-roulette .r-head h1{font-family:"Nanum Myeongjo",serif; font-weight:800; font-style:italic; font-size:clamp(40px,6vw,84px); line-height:1.1; letter-spacing:-.02em; color:#F7E8CB}
+#view-roulette .r-head{position:relative; text-align:center; margin:30px 0 18px; padding:0 clamp(70px,11vw,150px)}
+#view-roulette .r-head h1{font-family:inherit; font-weight:900; font-size:clamp(40px,6vw,84px); line-height:1.1; letter-spacing:-.05em; color:#F7E8CB}
 #view-roulette .r-head p{margin:6px 0 0; font-size:15px; opacity:.8}
 .r-deco-stars{position:absolute; right:0; top:-6px; width:clamp(90px,10vw,140px); height:auto; pointer-events:none}
 #view-roulette .r-main{grid-template-columns:auto minmax(240px, 320px); gap:14px clamp(24px,3vw,48px); justify-content:center}
 #view-roulette .r-wheel-wrap{height:calc(var(--rw) * 1.033)}
-#view-roulette .r-wheel svg text{font-family:"Nanum Myeongjo",serif}
+#view-roulette .r-wheel svg text{font-family:"Noto Sans KR","Pretendard Variable",Pretendard,sans-serif}
+#view-roulette .r-actions{display:none !important}
+#view-roulette .r-main{grid-template-rows:auto; grid-template-areas:"wheel card"; align-items:center}
+.r-hub{cursor:pointer; outline:none}
+.r-hub .hub-ring{fill:none; stroke:#F3DDB5; stroke-width:1.4; opacity:.9; transform-box:fill-box; transform-origin:center; animation:hubPulse 1.6s ease-out infinite}
+.r-hub:hover .hub-core, .r-hub:focus-visible .hub-core{fill:#2A7043}
+.r-wheel.spinning .r-hub{cursor:default} .r-wheel.spinning .r-hub .hub-ring{animation:none; opacity:0}
+@keyframes hubPulse{0%{transform:scale(1); opacity:.9} 100%{transform:scale(1.6); opacity:0}}
 #view-roulette .r-actions{flex-direction:column; gap:8px}
 #view-roulette .r-spin{width:100%; border-radius:999px; font-family:inherit; font-weight:800; font-size:17px; padding:12px 10px; background:#B81C1C; color:#F7E8CB; box-shadow:inset 0 0 0 1.5px rgba(247,232,203,.7)}
 #view-roulette .r-spin.alt{background:transparent; color:#F7E8CB; box-shadow:inset 0 0 0 1.5px rgba(247,232,203,.7)}
 #view-roulette .r-spin:not(:disabled):hover{filter:brightness(1.1)}
-#view-roulette .r-card{background:none; color:#F7E8CB; border-radius:0; padding:0; max-height:calc(var(--rw) * 1.033 - 130px)}
-#view-roulette .r-card h2{font-family:"Nanum Myeongjo",serif; font-weight:800; font-size:clamp(28px,2.6vw,40px); margin:4px 0 2px; color:#F7E8CB}
+#view-roulette .r-card{background:none; color:#F7E8CB; border-radius:0; padding:0; max-height:calc(var(--rw) * 1.033)}
+#view-roulette .r-card h2{font-family:inherit; font-weight:800; font-size:clamp(28px,2.6vw,40px); margin:4px 0 2px; color:#F7E8CB}
 #view-roulette .r-sum{color:rgba(247,232,203,.7); margin:0 0 10px; font-size:13px}
 #view-roulette .r-sum b{color:#F7E8CB}
 .r-thead{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; padding:8px 2px; border-top:1px solid rgba(247,232,203,.6); border-bottom:1px solid rgba(247,232,203,.6); font-size:12px; font-weight:700; letter-spacing:.08em; color:rgba(247,232,203,.85)}
 .r-thead span:not(:first-child){text-align:right}
 #view-roulette .r-list{columns:1}
-#view-roulette .r-list li{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; align-items:center; padding:8px 2px; border-bottom:1px solid rgba(247,232,203,.28); font-family:"Nanum Myeongjo",serif; font-size:17px}
+#view-roulette .r-list li{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; align-items:center; padding:8px 2px; border-bottom:1px solid rgba(247,232,203,.28); font-size:16px}
 #view-roulette .r-list .dot{display:none}
 #view-roulette .r-list .nm{font-weight:800; color:#F7E8CB}
 #view-roulette .r-list .tk{color:#F7E8CB; font-weight:700; text-align:right}
 #view-roulette .r-list .pc{color:#F7E8CB; font-size:15px; text-align:right; min-width:0}
-@media (max-width:720px){ #view-roulette.roulette{--rw:min(calc(100vw - 32px), calc((100svh - 240px) / 1.033))} #view-roulette .r-head{padding-right:90px} #view-roulette .r-card{max-height:none} }
+@media (max-width:720px){ #view-roulette.roulette{--rw:min(calc(100vw - 32px), calc((100svh - 240px) / 1.033))} #view-roulette .r-main{grid-template-areas:"wheel" "card"} #view-roulette .r-head{padding:0 60px} #view-roulette .r-card{max-height:none} }
 dialog.pop.r-pop{background:#F7E8CB; color:#0E3B22; border-radius:18px; box-shadow:0 30px 70px rgba(0,20,10,.55), inset 0 0 0 1px #fff7e4}
 dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 .r-pop .r-pop-k{background:#B81C1C; color:#F7E8CB; font-family:"Noto Sans KR",sans-serif}
 .r-pop .r-pop-prize{color:#6B4A1E}
-.r-pop .r-pop-name{font-family:"Nanum Myeongjo",serif; font-weight:800; color:#0E3B22}
+.r-pop .r-pop-name{font-family:"Noto Sans KR",sans-serif; font-weight:900; color:#0E3B22}
 .r-pop .pop-actions .btn.primary{background:#1E5631; color:#F7E8CB}
 
 </style>
@@ -2416,7 +2423,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
     });
     return '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 9) + '" fill="#F3DDB5"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 9) + '" fill="none" stroke="#1E5631" stroke-width="1.4"/><circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 4.5) + '" fill="none" stroke="#1E5631" stroke-width="1.2"/>'
       + '<g class="spin" style="transform-box:view-box; transform-origin:' + cx + 'px ' + cy + 'px">' + segs + txt + pegs + '</g>'
-      + '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="#1E5631" stroke="#F3DDB5" stroke-width="2.2"/><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(' + (cx - 9) + ' ' + (cy - 9) + ') scale(.18)" fill="#F7E8CB"/>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="15" fill="#1E5631" stroke="#F3DDB5" stroke-width="2.2"/><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(' + (cx - 9) + ' ' + (cy - 9) + ') scale(.18)" fill="#F7E8CB" pointer-events="none"/>' + (labels ? '<g class="r-hub" role="button" tabindex="0" aria-label="룰렛 돌리기"><circle class="hub-ring" cx="' + cx + '" cy="' + cy + '" r="16"/><circle class="hub-core" cx="' + cx + '" cy="' + cy + '" r="15" fill="#1E5631" fill-opacity=".001"/></g>' : '')
       + '<path d="M' + (cx - 9) + ' ' + (cy - R - 14) + ' L' + (cx + 9) + ' ' + (cy - R - 14) + ' L' + cx + ' ' + (cy - R + 4) + ' Z" fill="#F3DDB5" stroke="#1E5631" stroke-width="1.6" stroke-linejoin="round"/>';
   }
   function yardWheelSVG(){
@@ -2530,12 +2537,12 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
     var g = rWheel.querySelector('.spin'); if (!g) return;
     var dur = reduceMotion ? 0.6 : 7, from = rRot;
     var to = from - (((from % 360) + 360) % 360) + 360 * (reduceMotion ? 1 : 7) + (360 - r);
-    rRot = to; rSpinning = true; rSpin.disabled = rSpin2.disabled = true;
+    rRot = to; rSpinning = true; rSpin.disabled = rSpin2.disabled = true; rWheel.classList.add('spinning');
     g.style.transition = 'transform ' + dur + 's cubic-bezier(.12,.62,.08,1)';
     requestAnimationFrame(function(){ g.style.transform = 'rotate(' + to + 'deg)'; });
     rTicks(g, ents, total, dur);
     setTimeout(function(){
-      rSpinning = false; g.style.transition = 'none';
+      rSpinning = false; g.style.transition = 'none'; rWheel.classList.remove('spinning');
       var ctx = audioCtx(); if (ctx){ var out = ctx.createGain(); out.connect(ctx.destination); crash(ctx, ctx.currentTime + 0.02, 0.4); tada(ctx, ctx.currentTime + 0.04, true, out); }
       rConfetti(80);
       showRoulettePop(win, rMode);
@@ -2543,6 +2550,10 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
       saveRoulette();
       renderRoulette();
     }, dur * 1000 + 150);
+  }
+  if (rWheel){
+    var hubGo = function(e){ var h = e.target.closest && e.target.closest('.r-hub'); if (!h) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); spinRoulette(rWinners.length ? 'rest' : 'main'); };
+    rWheel.addEventListener('click', hubGo); rWheel.addEventListener('keydown', hubGo);
   }
   if (rSpin) rSpin.addEventListener('click', function(){ spinRoulette('main'); });
   if (rSpin2) rSpin2.addEventListener('click', function(){ spinRoulette('rest'); });

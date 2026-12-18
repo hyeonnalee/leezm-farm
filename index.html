@@ -1433,7 +1433,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var d = docs.find(function(x){ return x.id === w.id; });
     if (!d || !db) return;
     popId = w.id;
-    popWho.textContent = (w.nameShown || '리즘인') + (isOwner && w.realName ? ' · ' + w.realName : '');
+    popWho.textContent = (w.nameShown || '리즘인') + (isOwner && w.realName ? ' (' + w.realName + ')' : '');
     var ph = document.getElementById('pop-heart'); if (ph) paintHeart(ph, w.hk);
     popMsg.textContent = String((d.data() || {}).text || '');
     popEditBtn.hidden = !mine;
@@ -2289,7 +2289,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
   }
   function rEntriesNow(all){
     var out = [];
-    walkers.forEach(function(w, id){ if (isBossW(w) || (!all && rWinners.indexOf(id) >= 0)) return; out.push({ id: id, name: (isOwner && w.realName) || w.nameShown || '양', n: Math.max(1, (tickets[id] | 0) || 1) }); });
+    walkers.forEach(function(w, id){ if (isBossW(w) || (!all && rWinners.indexOf(id) >= 0)) return; var nk = w.nameShown || '양', rl = isOwner ? (w.realName || '') : ''; out.push({ id: id, name: rl || nk, label: rl ? nk + ' (' + rl + ')' : nk, n: Math.max(1, (tickets[id] | 0) || 1) }); });
     return out;
   }
   function rB(v){ var b = document.createElement('b'); b.textContent = String(v); return b; }
@@ -2299,7 +2299,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (rSpinning && !force) return;
     rEntries = rEntriesNow();
     var total = rEntries.reduce(function(a, e){ return a + e.n; }, 0);
-    var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.n]; }));
+    var key = JSON.stringify(rEntries.map(function(e){ return [e.id, e.name, e.label, e.n]; }));
     if (key !== rKey){
       rKey = key;
       rWheel.innerHTML = '<svg viewBox="4 14 248 228" role="img" aria-label="행운의 룰렛"><g transform="rotate(90 120 128)">' + wheelSVG(rEntries, true, Math.PI / 2) + '</g></svg>';
@@ -2310,7 +2310,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       rows.forEach(function(r){
         var li = document.createElement('li');
         var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = r.c;
-        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.e.name;
+        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = r.e.label || r.e.name;
         var tk = document.createElement('span'); tk.className = 'tk'; tk.textContent = r.e.n + '장';
         var pc = document.createElement('span'); pc.className = 'pc'; pc.textContent = (total ? r.e.n / total * 100 : 0).toFixed(1) + '%';
         li.append(dot, nm, tk, pc); rList.appendChild(li);
@@ -2359,7 +2359,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     if (src){ var im = document.createElement('img'); im.src = src; im.alt = rPrize || '룰렛 상품'; art.replaceChildren(im); art.classList.add('photo'); }
     else { art.innerHTML = giftPileSVG(); art.classList.remove('photo'); }
     $('#r-pop-prize').textContent = rest ? '' : (rPrize || '');
-    $('#r-pop-name').textContent = win.name;
+    $('#r-pop-name').textContent = win.label || win.name;
     if (!rPop.open) rPop.showModal();
   }
   function spinRoulette(mode){
@@ -2408,12 +2408,12 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     var ents = rEntriesNow(true), total = ents.reduce(function(a, e){ return a + e.n; }, 0);
     ents.sort(function(a, b){ return a.name.localeCompare(b.name, 'ko'); });
     var sum = document.getElementById('rt-sum'); if (sum) sum.textContent = '양 ' + ents.length + '마리 · 응모권 총 ' + total + '장';
-    var key = JSON.stringify(ents.map(function(e){ return [e.id, e.name, e.n]; }));
+    var key = JSON.stringify(ents.map(function(e){ return [e.id, e.name, e.label, e.n]; }));
     if (key === rtKey) return; rtKey = key;
     box.replaceChildren();
     ents.forEach(function(e){
       var li = document.createElement('li');
-      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = e.name;
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = e.label || e.name;
       var ctl = document.createElement('span'); ctl.className = 'rt-ctl';
       var mi = document.createElement('button'); mi.type = 'button'; mi.textContent = '−'; mi.dataset.id = e.id; mi.dataset.d = '-1'; mi.disabled = e.n <= 1; mi.setAttribute('aria-label', e.name + ' 응모권 1장 빼기');
       var b = document.createElement('b'); b.textContent = e.n + '장';

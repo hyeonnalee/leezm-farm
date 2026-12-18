@@ -688,7 +688,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     <div>
       <h1>리즘 목장</h1>
       <p class="count" id="count">양 <b>0</b>마리가 놀고 있어요</p>
-      <p class="hint">양을 누르면 하트를 보낼 수 있어요. 끌어서 옮길 수도 있어요.</p>
+      <p class="hint">말풍선의 하트를 눌러 응원해 주세요. 양을 끌어서 옮길 수도 있어요.</p>
     </div>
     <div class="bar-links"><a href="#write" id="write-link">목표 남기기</a><button type="button" class="admin-link" id="admin-link" hidden>관리자</button></div>
   </div>
@@ -1455,6 +1455,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
     popStatus.textContent = '';
   }
   function openPop(w){
+    if (!isOwner) return;
     var mine = !!myId && w.author === myId && (w.id === myId || isOwner);
     var d = docs.find(function(x){ return x.id === w.id; });
     if (!d || !db) return;

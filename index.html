@@ -746,10 +746,10 @@ dialog.pop.a-pop::backdrop{background:rgba(2,40,34,.75)}
 #view-roulette .r-card h2{font-family:inherit; font-weight:800; font-size:var(--fs-stage-xl); margin:4px 0 2px; color:#F7E8CB}
 #view-roulette .r-sum{color:rgba(247,232,203,.7); margin:0 0 10px; font-size:var(--fs-sm)}
 #view-roulette .r-sum b{color:#F7E8CB}
-.r-thead{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; padding:8px 2px; border-top:1px solid rgba(247,232,203,.6); border-bottom:1px solid rgba(247,232,203,.6); font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; color:rgba(247,232,203,.85)}
+.r-thead{display:grid; grid-template-columns:minmax(0,1fr) 72px 72px; gap:8px; padding:8px 2px; border-top:1px solid rgba(247,232,203,.6); border-bottom:1px solid rgba(247,232,203,.6); font-size:var(--fs-xs); font-weight:700; letter-spacing:.08em; color:rgba(247,232,203,.85)}
 .r-thead span:not(:first-child){text-align:right}
 #view-roulette .r-list{columns:1}
-#view-roulette .r-list li{display:grid; grid-template-columns:1fr 64px 56px; gap:8px; align-items:center; padding:8px 2px; border-bottom:1px solid rgba(247,232,203,.28); font-size:var(--fs-stage-md)}
+#view-roulette .r-list li{display:grid; grid-template-columns:minmax(0,1fr) 72px 72px; gap:8px; align-items:center; padding:8px 2px; border-bottom:1px solid rgba(247,232,203,.28); font-size:var(--fs-stage-md)}
 #view-roulette .r-list .dot{display:none}
 #view-roulette .r-list .nm{font-weight:800; color:#F7E8CB}
 #view-roulette .r-list .tk{color:#F7E8CB; font-weight:700; text-align:right}
@@ -762,6 +762,11 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 .r-pop .r-pop-name{font-family:"Noto Sans KR",sans-serif; font-weight:900; color:#0E3B22}
 .r-pop .pop-actions .btn.primary{background:#1E5631; color:#F7E8CB}
 
+.back-link{display:inline-flex; align-items:center; gap:2px; text-decoration:none !important; font-weight:700}
+.back-link svg{width:1.2em; height:1.2em; margin-left:-.25em; flex:none}
+.back-link:hover{opacity:.8}
+#view-roulette .r-card{overflow-x:hidden; overflow-y:auto}
+#view-roulette .r-list .nm{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -884,7 +889,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
     <svg class="g-deco tree" style="right:3%; bottom:2px; width:clamp(56px,7vw,100px)" viewBox="0 0 100 130"><rect class="trunk" x="44" y="110" width="12" height="18" rx="2"/><polygon class="leaf-dark" points="50,60 95,114 5,114"/><polygon class="leaf" points="50,34 86,82 14,82"/><polygon class="leaf-dark" points="50,12 76,52 24,52"/><circle class="ball" cx="34" cy="104" r="4.5"/><circle class="ball2" cx="62" cy="98" r="4"/><circle class="ball" cx="74" cy="108" r="4"/><circle class="ball2" cx="38" cy="74" r="3.5"/><circle class="ball" cx="60" cy="70" r="4"/><circle class="ball" cx="46" cy="44" r="3.5"/><polygon class="star" points="50,0 53.5,8 62,8.5 55.5,13.5 57.5,22 50,17.5 42.5,22 44.5,13.5 38,8.5 46.5,8"/></svg>
     <div class="g-fence"></div>
     <div class="gacha-bar">
-      <a href="#farm">목장으로 돌아가기</a>
+      <a href="#farm" class="back-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로 가기</a>
       <p class="g-count"><span id="g-left-label">남은 양</span> <b id="g-left">0</b><span id="g-left-unit">마리</span></p>
     </div>
     <nav class="g-tabs" aria-label="뽑기 종류" hidden><a href="#gacha" id="tab-sheep">양 뽑기</a><a href="#gacha-prize" id="tab-prize">상품 뽑기</a></nav>
@@ -934,7 +939,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 
 <main class="award" id="view-award" hidden>
   <div class="fw-deco" aria-hidden="true"><svg class="fw-g fw-g1" viewBox="0 0 300 306" aria-hidden="true"><defs><pattern id="fwp1" patternUnits="userSpaceOnUse" width="80" height="80"><circle cx="0" cy="0" r="28.3" fill="#d12720"/><circle cx="80" cy="0" r="28.3" fill="#d12720"/><circle cx="0" cy="80" r="28.3" fill="#d12720"/><circle cx="80" cy="80" r="28.3" fill="#d12720"/><circle cx="40" cy="40" r="28.3" fill="#d12720"/></pattern></defs><path d="M145 115 40 104 42 84 115 89 44 56 60 33 124 80 77 17 101 5 138 70 135 1Q149 -1 163 1L159 70 197 5 221 17 175 80 239 33 255 56 183 89 257 84 259 104 155 115Z" fill="#e9432d"/><rect y="110" width="300" height="196" rx="17" fill="#f6dfbb"/><rect y="110" width="300" height="196" rx="17" fill="url(#fwp1)"/><rect x="133" y="109" width="35" height="197" fill="#dc9f3d"/></svg><svg class="fw-g fw-g2" viewBox="0 0 300 306" aria-hidden="true"><defs><pattern id="fwp2" patternUnits="userSpaceOnUse" width="68" height="68" patternTransform="rotate(44)"><rect width="34" height="68" fill="#83acce"/></pattern></defs><path d="M145 115 40 104 42 84 115 89 44 56 60 33 124 80 77 17 101 5 138 70 135 1Q149 -1 163 1L159 70 197 5 221 17 175 80 239 33 255 56 183 89 257 84 259 104 155 115Z" fill="#f7e8cb"/><rect y="110" width="300" height="196" rx="17" fill="#923b2a"/><rect y="110" width="300" height="196" rx="17" fill="url(#fwp2)"/></svg><svg class="fw-g fw-g3" viewBox="0 0 300 306" aria-hidden="true"><defs><pattern id="fwp3" patternUnits="userSpaceOnUse" width="72" height="72"><path d="M36 5Q40 30 67 36Q40 42 36 67Q31 42 5 36Q31 30 36 5Z" fill="#f2cc89"/></pattern></defs><path d="M145 115 40 104 42 84 115 89 44 56 60 33 124 80 77 17 101 5 138 70 135 1Q149 -1 163 1L159 70 197 5 221 17 175 80 239 33 255 56 183 89 257 84 259 104 155 115Z" fill="#f8dfb5"/><rect y="110" width="300" height="196" rx="17" fill="#358d68"/><rect y="110" width="300" height="196" rx="17" fill="url(#fwp3)"/><rect x="133" y="109" width="35" height="197" fill="#f8dfb5"/></svg><svg class="fw-g fw-g4" viewBox="0 0 300 306" aria-hidden="true"><defs><pattern id="fwp4" patternUnits="userSpaceOnUse" width="96" height="96"><circle cx="24" cy="24" r="17" fill="#f9dfbb"/><circle cx="72" cy="72" r="17" fill="#f9dfbb"/></pattern></defs><path d="M145 115 40 104 42 84 115 89 44 56 60 33 124 80 77 17 101 5 138 70 135 1Q149 -1 163 1L159 70 197 5 221 17 175 80 239 33 255 56 183 89 257 84 259 104 155 115Z" fill="#388e65"/><rect y="110" width="300" height="196" rx="17" fill="#dd2c24"/><rect y="110" width="300" height="196" rx="17" fill="url(#fwp4)"/><rect x="133" y="109" width="35" height="197" fill="#388e65"/></svg><svg class="fw-s fw-s1 fw-lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#e9b653"/></svg><svg class="fw-s fw-s2 fw-lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#f7e8cb"/></svg><svg class="fw-s fw-s3 fw-sm" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#e9b653"/></svg><svg class="fw-s fw-s4 fw-sm" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#f7e8cb"/></svg><i class="fw-dot fw-lg" style="left:20%;top:22%"></i><i class="fw-dot fw-lg" style="left:95%;top:51%"></i><i class="fw-dot fw-lg" style="left:81%;top:70%"></i><i class="fw-dot fw-lg" style="left:20%;top:83%"></i></div>
-  <div class="award-bar"><a href="#farm">목장으로 돌아가기</a></div>
+  <div class="award-bar"><a href="#farm" class="back-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로 가기</a></div>
   <header class="award-head">
     <div class="fw-title"><svg class="fw-hs fw-hs1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#e9b653"/></svg><svg class="fw-hs fw-hs2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="#e9b653"/></svg><h1>2026 행운의 주인공은?</h1></div>
     <p class="fw-sub">함께여서 더 빛났던 우리의 한 해, 모두 고생 많으셨습니다.</p>
@@ -957,7 +962,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
 <main class="roulette" id="view-roulette" hidden>
   <svg class="r-stars" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#FFFFFF" id="r-stars"></g><circle cx="1180" cy="70" r="26" fill="#FFF1BF"/><circle cx="1193" cy="61" r="23" fill="#1B2B57"/></svg>
   <div class="r-ground" aria-hidden="true"></div>
-  <div class="r-bar"><a href="#farm">목장으로 돌아가기</a></div>
+  <div class="r-bar"><a href="#farm" class="back-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로 가기</a></div>
   <header class="r-head"><h1>행운의 룰렛</h1><p>모은 응모권만큼 칸이 커져요. 당첨은 완전 랜덤!</p><svg class="r-deco-stars" viewBox="0 0 140 110" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(58 0) scale(.82)" fill="#C9A24E"/><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" transform="translate(10 40) scale(.5)" fill="#B81C1C"/></svg></header>
   <p class="r-note" id="r-note" hidden>행운의 룰렛은 관리자만 볼 수 있어요.</p>
   <div class="r-stage" hidden>

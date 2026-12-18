@@ -2814,7 +2814,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       recountHearts();
       render();
     }, function(){});
-    db.collection('tickets').onSnapshot(function(snap){
+    if (isOwner) db.collection('tickets').onSnapshot(function(snap){
       var t = {}; snap.docs.forEach(function(d){ if (d.exists){ var x = d.data() || {}; t[d.id] = x.n | 0; } });
       tickets = t; rtKey = ''; if (rouletteActive) renderRoulette(); renderAdminRoulette();
     }, function(){});
@@ -2826,7 +2826,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       rKey = ''; if (rouletteActive) renderRoulette();
       var inp = document.getElementById('rt-prize-in'); if (inp && document.activeElement !== inp) inp.value = rPrize;
     }, function(){});
-    db.collection('prizes').onSnapshot(function(snap){
+    if (isOwner) db.collection('prizes').onSnapshot(function(snap){
       prizes = snap.docs.map(function(d){
         var x = d.data() || {};
         return { id: d.id, name: String(x.name || '상품'), total: Math.max(0, x.total | 0), left: Math.max(0, x.left | 0), createdAt: x.createdAt || 0 };
@@ -2834,7 +2834,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.42)}
       if (gachaActive) renderGacha();
       renderAdminPrize();
     }, function(){});
-    db.collection('prizeDraws').onSnapshot(function(snap){
+    if (isOwner) db.collection('prizeDraws').onSnapshot(function(snap){
       prizeDraws = snap.docs.map(function(d){ var x = d.data() || {}; return { id: d.id, name: String(x.name || '상품'), winner: String(x.winner || ''), at: x.at || 0 }; })
         .sort(function(a, b){ return b.at - a.at; });
       if (gachaActive) renderGacha();

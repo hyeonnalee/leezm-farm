@@ -1230,7 +1230,7 @@ dialog.pop.r-pop::backdrop{background:rgba(5,30,16,.75)}
     var hh = hash(id); var wool = WOOLS[hh % WOOLS.length];
     var rr = hash(id + '#rare') % 19, rare = rr === 0 ? 'gold' : (rr === 1 ? 'rainbow' : '');
     if (rare === 'gold') wool = 'url(#w-gold)'; else if (rare === 'rainbow') wool = 'url(#w-rainbow)';
-    var size = SIZES[hash(id + '#size') % SIZES.length];
+    var size = (function(){ var first = null, fc = Infinity; docs.forEach(function(d){ var c = (d.data() || {}).createdAt || Infinity; if (c < fc){ fc = c; first = d.id; } }); return id === first ? { k: 'xs', w: 31 } : SIZES[hash(id + '#size') % SIZES.length]; })();
     var body = document.createElement('div'); body.className = 'body'; body.innerHTML = sheepSVG(wool); body.style.setProperty('--w', size.w + 'px'); body.style.setProperty('--blink', (3.4 + (hh % 7) * 0.4) + 's'); body.style.setProperty('--blink-delay', ((hh % 40) / 10) + 's');
     var who = document.createElement('p'); who.className = 'who';
     el.appendChild(bubble); el.appendChild(body); el.appendChild(who);
